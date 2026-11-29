@@ -8,7 +8,6 @@ const ALLOWED = new Set(["https://hansolcpa.com", "https://www.hansolcpa.com"]);
 const OWNER_EMAIL = Deno.env.get("OWNER_EMAIL") ?? "hansolcpa@gmail.com";
 const MAIL_FROM = Deno.env.get("MAIL_FROM") ?? "Hansol CPA <info@hansolcpa.com>";
 const RESEND_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
-const BOOKING_URL = Deno.env.get("BOOKING_URL") ?? "https://hansolcpa.com/#consult";
 const FN_URL = `${Deno.env.get("SUPABASE_URL")}/functions/v1/intake`;
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
@@ -53,6 +52,7 @@ function evaluate(service: string, raw: Record<string, unknown>) {
   const answers: Record<string, string[]> = {};
   const docs: string[] = [...((RULES.base as Record<string, string[]>)[service] ?? [])];
   let urgent = false;
+  let conflict = false;
   for (const q of qs) {
     const given = Array.isArray(raw?.[q.id]) ? (raw[q.id] as unknown[]) : [raw?.[q.id]];
     const picked = q.opts.filter((o: any) => given.includes(o.v));
@@ -61,10 +61,11 @@ function evaluate(service: string, raw: Record<string, unknown>) {
     answers[q.id] = kept.map((o: any) => o.v);
     for (const o of kept) {
       if (o.urgent) urgent = true;
+      if (o.conflict) conflict = true;
       for (const d of o.docs) if (!docs.includes(d)) docs.push(d);
     }
   }
-  return { answers, docs, urgent };
+  return { answers, docs, urgent, conflict };
 }
 
 function answerLines(service: string, answers: Record<string, string[]>, lang: Lang): string {
@@ -92,9 +93,8 @@ function clientEmail(name: string, service: string, docs: string[], lang: Lang, 
       html: wrap(`<p>${esc(name)} 님, 안녕하세요.</p>
 <p><b>${esc(svc)}</b> 문의를 접수했습니다.${urgent ? " 회신 기한이 임박한 건으로 표시하여 우선 검토합니다." : ""}</p>
 ${list ? `<p>답변해 주신 내용을 기준으로, 상담 전에 아래 서류를 준비해 주시면 첫 통화에서 바로 구체적인 논의를 할 수 있습니다.</p><ol>${list}</ol>
-<p><b>서류는 이메일로 보내지 마십시오.</b> 계약 후 보안 업로드 링크를 보내 드립니다. 사회보장번호(SSN)도 이메일에 적지 마십시오.</p>` : ""}
-<p>다음 단계: 전화 상담을 예약해 주십시오. 상담료는 계약 시 수임료에서 차감합니다.</p>
-<p><a href="${esc(BOOKING_URL)}" style="background:#225a33;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:700">전화 상담 예약</a></p>`),
+<p><b>서류는 이메일로 보내지 마십시오.</b> 계약 후 서류를 안전하게 전달하는 방법을 안내해 드립니다. 사회보장번호(SSN)도 이메일에 적지 마십시오.</p>` : ""}
+<p>다음 단계: 통화 시간 확정과 결제 링크를 이메일로 보내 드립니다. 60일 이내에 계약하시면 상담료 전액을 수임료에서 차감합니다.</p>`),
     };
   }
   return {
@@ -102,9 +102,8 @@ ${list ? `<p>답변해 주신 내용을 기준으로, 상담 전에 아래 서�
     html: wrap(`<p>Hello ${esc(name)},</p>
 <p>We received your inquiry about <b>${esc(svc)}</b>.${urgent ? " We have marked it as time-sensitive and will review it first." : ""}</p>
 ${list ? `<p>Based on your answers, please have these documents ready before your call so we can get specific right away:</p><ol>${list}</ol>
-<p><b>Please do not email documents.</b> We send a secure upload link after engagement. Do not include your Social Security number in any email.</p>` : ""}
-<p>Next step: book your phone consultation. The consultation fee is credited toward your engagement fee.</p>
-<p><a href="${esc(BOOKING_URL)}" style="background:#225a33;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:700">Book a phone consultation</a></p>`),
+<p><b>Please do not email documents.</b> After engagement we tell you how to share documents securely. Do not include your Social Security number in any email.</p>` : ""}
+<p>Next step: we will email you to confirm a call time and send a payment link. The consultation fee is credited in full toward your engagement fee if you sign within 60 days.</p>`),
   };
 }
 
@@ -196,7 +195,7 @@ Deno.serve(async (req: Request) => {
   if (name.length < 2) return json({ ok: false, error: "name" }, 400, origin);
   if (!(service in RULES.services)) return json({ ok: false, error: "service" }, 400, origin);
 
-  const { answers, docs, urgent } = evaluate(service, body.answers ?? {});
+  const { answers, docs, urgent, conflict } = evaluate(service, body.answers ?? {});
   const { data: lead, error } = await db.from("leads").insert({
     name, email, phone: phone || null, lang, service, plan, answers, checklist: docs, message,
     status: urgent ? "urgent" : "new",
@@ -207,6 +206,8 @@ Deno.serve(async (req: Request) => {
   const svcEn = (RULES.services as any)[service].en;
   const docsEn = docs.map((d) => `<li>${esc((RULES.docs as any)[d].en)}</li>`).join("");
   const ownerHtml = wrap(`<p><b>${urgent ? "URGENT — " : ""}New inquiry</b></p>
+${conflict ? `<p style="background:#fdf5e4;border-left:4px solid #b98a2f;padding:10px 12px"><b>Conflict check (former IRS employment):</b> the client says an IRS employee already examined or contacted them on this matter. Before accepting, confirm you did not work on this matter or have official responsibility for it at the IRS (Circular 230 §10.25, 18 U.S.C. 207).</p>` : ""}
+<p><b>Next:</b> confirm a call time and send the client a payment link.</p>
 <p><b>${esc(name)}</b> · ${esc(email)}${phone ? " · " + esc(phone) : ""} · language: ${lang}</p>
 <p>Service: <b>${esc(svcEn)}</b>${plan ? " · Plan of interest: <b>" + esc(plan) + "</b>" : ""}</p>
 <ul>${answerLines(service, answers, "en")}</ul>
@@ -215,7 +216,7 @@ ${docsEn ? `<p><b>Documents automatically requested:</b></p><ol>${docsEn}</ol>` 
 
   await deliver([
     { lead_id: lead.id, to_email: email, subject: c.subject, body_html: c.html },
-    { lead_id: lead.id, to_email: OWNER_EMAIL, subject: `${urgent ? "[URGENT] " : ""}New inquiry: ${name} — ${svcEn}`, body_html: ownerHtml },
+    { lead_id: lead.id, to_email: OWNER_EMAIL, subject: `${urgent ? "[URGENT] " : ""}${conflict ? "[CONFLICT CHECK] " : ""}New inquiry: ${name} — ${svcEn}`, body_html: ownerHtml },
   ]);
   return json({ ok: true, id: lead.id, docs, urgent }, 200, origin);
 });
