@@ -81,7 +81,7 @@ const wrap = (inner: string) =>
   <div style="border-bottom:3px solid #225a33;padding:14px 0;font-weight:700;color:#225a33;font-size:18px">HANSOL CPA · 한솔회계법인</div>
   ${inner}
   <p style="font-size:12px;color:#777;border-top:1px solid #e6e9e4;padding-top:12px;margin-top:28px">
-  Hansol CPA LLC · 3235 Satellite Blvd NW, Bldg 400, Suite 300, Duluth, GA 30096 · (770) 232-1864<br>
+  Hansol CPA LLC · 4550 N Point Pkwy, Suite 200, Alpharetta, GA 30022 · (404) 941-6719<br>
   This message is general information, not tax advice for your situation. No client relationship exists until an engagement letter is signed.</p></div>`;
 
 function clientEmail(name: string, service: string, docs: string[], lang: Lang, urgent: boolean) {
