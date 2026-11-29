@@ -20,6 +20,14 @@
    "en": "Tax return preparation",
    "ko": "세금보고"
   },
+  "nonprofit": {
+   "en": "Nonprofit formation, tax-exempt status & filing",
+   "ko": "비영리단체 설립·면세 승인·신고"
+  },
+  "entity": {
+   "en": "Business entity registration, EIN & registered agent",
+   "ko": "법인 설립 등록·EIN·등록대리인"
+  },
   "unsure": {
    "en": "Not sure yet",
    "ko": "아직 잘 모르겠음"
@@ -43,7 +51,9 @@
   "filing": [
    "prior_returns"
   ],
-  "unsure": []
+  "unsure": [],
+  "nonprofit": [],
+  "entity": []
  },
  "questions": {
   "planning": [
@@ -591,7 +601,273 @@
     ]
    }
   ],
-  "unsure": []
+  "unsure": [],
+  "nonprofit": [
+   {
+    "id": "stage",
+    "multi": false,
+    "en": "Where is your organization now?",
+    "ko": "단체는 현재 어느 단계입니까?",
+    "opts": [
+     {
+      "v": "idea",
+      "en": "Not formed yet",
+      "ko": "아직 설립 전",
+      "docs": [
+       "org_plan"
+      ]
+     },
+     {
+      "v": "formed",
+      "en": "Formed, not yet tax-exempt",
+      "ko": "설립했으나 면세 승인 전",
+      "docs": [
+       "articles",
+       "bylaws",
+       "board_list",
+       "budget"
+      ]
+     },
+     {
+      "v": "exempt",
+      "en": "Already tax-exempt",
+      "ko": "이미 면세 승인 받음",
+      "docs": [
+       "determination_letter",
+       "prior_990s"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "need",
+    "multi": true,
+    "en": "What do you need?",
+    "ko": "무엇이 필요하십니까?",
+    "opts": [
+     {
+      "v": "apply",
+      "en": "Tax-exempt status application (Form 1023 / 1023-EZ)",
+      "ko": "면세 지위 신청 (Form 1023 / 1023-EZ)",
+      "docs": [
+       "org_plan",
+       "budget"
+      ]
+     },
+     {
+      "v": "consult",
+      "en": "Advice on keeping tax-exempt status",
+      "ko": "면세 지위 유지 자문",
+      "docs": [
+       "determination_letter"
+      ]
+     },
+     {
+      "v": "filing",
+      "en": "Annual return (Form 990 series)",
+      "ko": "연간 신고 (Form 990 계열)",
+      "docs": [
+       "financials_np",
+       "prior_990s"
+      ]
+     },
+     {
+      "v": "audit",
+      "en": "IRS audit or notice",
+      "ko": "IRS 감사 또는 통지서",
+      "docs": [
+       "irs_letter",
+       "prior_990s"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "receipts",
+    "multi": false,
+    "en": "Approximate gross receipts per year",
+    "ko": "연간 총수입 (대략)",
+    "opts": [
+     {
+      "v": "none",
+      "en": "Not started yet",
+      "ko": "아직 수입 없음",
+      "docs": []
+     },
+     {
+      "v": "u50",
+      "en": "Under $50,000",
+      "ko": "$50,000 미만",
+      "docs": []
+     },
+     {
+      "v": "50_200",
+      "en": "$50,000 – $200,000",
+      "ko": "$50,000 – $200,000",
+      "docs": []
+     },
+     {
+      "v": "200_1m",
+      "en": "$200,000 – $1 million",
+      "ko": "$200,000 – $100만",
+      "docs": []
+     },
+     {
+      "v": "1m",
+      "en": "Over $1 million",
+      "ko": "$100만 초과",
+      "docs": []
+     }
+    ]
+   },
+   {
+    "id": "prior_irs",
+    "multi": false,
+    "en": "Has an IRS employee already examined or contacted your organization about this matter?",
+    "ko": "이 건으로 이미 IRS 직원의 조사나 연락을 받았습니까?",
+    "opts": [
+     {
+      "v": "yes",
+      "en": "Yes",
+      "ko": "예",
+      "docs": [
+       "examiner_details"
+      ],
+      "conflict": true
+     },
+     {
+      "v": "no",
+      "en": "No",
+      "ko": "아니오",
+      "docs": []
+     },
+     {
+      "v": "na",
+      "en": "Not applicable",
+      "ko": "해당 없음",
+      "docs": []
+     }
+    ]
+   }
+  ],
+  "entity": [
+   {
+    "id": "need",
+    "multi": true,
+    "en": "What do you need?",
+    "ko": "무엇이 필요하십니까?",
+    "opts": [
+     {
+      "v": "choose",
+      "en": "Help choosing the entity type",
+      "ko": "법인 형태 선택 자문",
+      "docs": [
+       "business_purpose",
+       "owner_info"
+      ]
+     },
+     {
+      "v": "register",
+      "en": "Register a new entity in Georgia",
+      "ko": "조지아주 신규 법인 등록",
+      "docs": [
+       "business_purpose",
+       "owner_info"
+      ]
+     },
+     {
+      "v": "ein",
+      "en": "EIN (federal tax ID) application",
+      "ko": "EIN(연방 납세자번호) 신청",
+      "docs": [
+       "formation_docs",
+       "owner_info"
+      ]
+     },
+     {
+      "v": "agent",
+      "en": "Georgia registered agent service",
+      "ko": "조지아주 등록대리인 서비스",
+      "docs": [
+       "formation_docs"
+      ]
+     },
+     {
+      "v": "foreign",
+      "en": "Register an out-of-state company in Georgia",
+      "ko": "타주 법인의 조지아주 등록",
+      "docs": [
+       "formation_docs",
+       "good_standing"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "type",
+    "multi": false,
+    "en": "Which entity type are you considering?",
+    "ko": "어떤 법인 형태를 고려하고 계십니까?",
+    "opts": [
+     {
+      "v": "llc",
+      "en": "LLC",
+      "ko": "LLC",
+      "docs": []
+     },
+     {
+      "v": "scorp",
+      "en": "S corporation",
+      "ko": "S corporation",
+      "docs": []
+     },
+     {
+      "v": "ccorp",
+      "en": "C corporation",
+      "ko": "C corporation",
+      "docs": []
+     },
+     {
+      "v": "partnership",
+      "en": "Partnership",
+      "ko": "파트너십",
+      "docs": []
+     },
+     {
+      "v": "unsure",
+      "en": "Not sure",
+      "ko": "잘 모르겠음",
+      "docs": []
+     }
+    ]
+   },
+   {
+    "id": "owners",
+    "multi": false,
+    "en": "How many owners?",
+    "ko": "소유주는 몇 명입니까?",
+    "opts": [
+     {
+      "v": "1",
+      "en": "One",
+      "ko": "1명",
+      "docs": []
+     },
+     {
+      "v": "2_5",
+      "en": "Two to five",
+      "ko": "2–5명",
+      "docs": []
+     },
+     {
+      "v": "more",
+      "en": "More than five",
+      "ko": "5명 초과",
+      "docs": []
+     }
+    ]
+   }
+  ]
  },
  "docs": {
   "prior_returns": {
@@ -689,6 +965,54 @@
   "examiner_details": {
    "en": "Name of the IRS employee who examined or contacted you, and the tax years involved (shown on the IRS letter)",
    "ko": "조사 또는 연락한 IRS 직원의 이름과 해당 과세연도 (IRS 통지서에 기재됨)"
+  },
+  "org_plan": {
+   "en": "A short description of the planned activities, who will run the organization, and how it will be funded",
+   "ko": "계획 중인 활동, 운영자, 자금 조달 방법에 대한 간단한 설명"
+  },
+  "articles": {
+   "en": "Articles of incorporation filed with the state",
+   "ko": "주 정부에 제출한 설립 정관(Articles of incorporation)"
+  },
+  "bylaws": {
+   "en": "Bylaws adopted by the board",
+   "ko": "이사회가 채택한 내규(Bylaws)"
+  },
+  "board_list": {
+   "en": "Names and roles of officers and directors",
+   "ko": "임원과 이사의 이름 및 직책"
+  },
+  "budget": {
+   "en": "Current-year budget and projected budgets for the next two years",
+   "ko": "올해 예산과 향후 2년 예상 예산"
+  },
+  "determination_letter": {
+   "en": "IRS determination letter recognizing tax-exempt status",
+   "ko": "면세 지위를 인정한 IRS 결정서(determination letter)"
+  },
+  "prior_990s": {
+   "en": "Form 990 returns for the last 2 years",
+   "ko": "최근 2년 Form 990 신고서"
+  },
+  "financials_np": {
+   "en": "Financial statements or income and expense summary for the year",
+   "ko": "해당 연도 재무제표 또는 수입·지출 요약"
+  },
+  "owner_info": {
+   "en": "Name, address and ownership percentage of each owner (do not email Social Security numbers)",
+   "ko": "소유주별 이름, 주소, 지분율 (사회보장번호는 이메일로 보내지 마십시오)"
+  },
+  "business_purpose": {
+   "en": "Planned business name (with a backup) and a one-line description of the business",
+   "ko": "희망 상호(예비 상호 포함)와 사업 내용 한 줄 설명"
+  },
+  "formation_docs": {
+   "en": "Articles of organization or incorporation and the state filing number",
+   "ko": "설립 서류(Articles of organization/incorporation)와 주 정부 등록번호"
+  },
+  "good_standing": {
+   "en": "Certificate of good standing (existence) from your home state",
+   "ko": "설립 주의 존속 증명서(Certificate of good standing)"
   }
  }
 }

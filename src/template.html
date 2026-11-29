@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hansol CPA | 한솔회계법인 — Tax Planning by a Former IRS Revenue Agent</title>
-<meta name="description" content="Hansol CPA LLC (한솔회계법인), Alpharetta, Georgia. Tax planning for high-net-worth individuals, inheritance and gift tax planning, investment tax consulting and IRS audit advisory by a CPA and former IRS Revenue Agent. 한국어 상담 가능.">
+<meta name="description" content="Hansol CPA LLC (한솔회계법인), Alpharetta, Georgia. Tax planning for high-net-worth individuals, inheritance and gift tax planning, investment tax consulting, IRS audit advisory, nonprofit and tax-exempt services, and business entity registration by a CPA and former IRS Revenue Agent. 한국어 상담 가능.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
@@ -77,7 +77,7 @@
   @media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding-top:56px;padding-bottom:130px;gap:32px}}
 
   .tiles{position:relative;z-index:2;margin-top:-92px}
-  .tiles .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tiles .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .tile{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 18px 40px rgba(12,33,22,.14);border-top:4px solid var(--tc,var(--g2));transition:.2s;display:block}
   .tile:hover{transform:translateY(-4px)}
   .tile .n{font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:var(--tc,var(--g2));letter-spacing:1px}
@@ -97,7 +97,8 @@
   .card{--tc:var(--g2);border:1px solid var(--line);border-radius:18px;padding:30px 26px;background:#fff;transition:.25s;display:flex;flex-direction:column;position:relative;overflow:hidden}
   .card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--tc)}
   .card:hover{box-shadow:0 22px 44px rgba(12,33,22,.10);transform:translateY(-4px)}
-  .c1{--tc:var(--g2)}.c2{--tc:var(--clay)}.c3{--tc:var(--teal)}.c4{--tc:var(--navy)}
+  #services .grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){#services .grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){#services .grid{grid-template-columns:1fr}}
+  .c1{--tc:var(--g2)}.c2{--tc:var(--clay)}.c3{--tc:var(--teal)}.c4{--tc:var(--navy)}.c5{--tc:#6d4c7d}.c6{--tc:#8a6d1f}
   .icon{width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--tc,var(--g2)) 13%,#fff);display:grid;place-items:center;margin-bottom:18px;flex:none}
   .icon svg{width:26px;height:26px;stroke:var(--tc,var(--g2));fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .card h3{font-size:19.5px;margin-bottom:8px;line-height:1.35;color:var(--f8)}
@@ -275,10 +276,10 @@
     <div class="wrap hero-grid">
       <div class="rv">
         <div class="badge"><span class="en">CPA · Former IRS Revenue Agent</span><span class="ko">미국 공인회계사 · 전(前) IRS Revenue Agent(세무조사관)</span></div>
-        <h1><span class="en">Tax planning from a CPA who used to <em class="it">examine returns</em> for the IRS.</span><span class="ko">IRS에서 <span class="hl">세무조사</span>를 했던 회계사가 절세 플랜을 설계합니다</span></h1>
+        <h1><span class="en">Tax planning from a CPA and former IRS Revenue Agent who knows <em class="it">both sides</em>: clients and government.</span><span class="ko">고객과 정부, <span class="hl">양쪽을 모두 아는</span> 회계사이자 전 IRS Revenue Agent가 절세 플랜을 설계합니다</span></h1>
         <p class="lead">
-          <span class="en">Hansol CPA plans taxes for high-income and high-net-worth individuals: income tax, inheritance and gift tax, and the tax side of investment decisions. We also advise clients who are facing an IRS audit. English and Korean.</span>
-          <span class="ko">한솔회계법인은 고소득·고액자산가의 소득세, 상속·증여세, 투자 결정에 따르는 세금을 계획합니다. IRS 감사를 받게 된 고객에게 대응 자문도 제공합니다. 한국어와 영어로 상담합니다.</span>
+          <span class="en">Hansol CPA plans taxes for high-income and high-net-worth individuals: income tax, inheritance and gift tax, and the tax side of investment decisions. We also advise clients facing an IRS audit, and set up nonprofits and business entities. English and Korean.</span>
+          <span class="ko">한솔회계법인은 고소득·고액자산가의 소득세, 상속·증여세, 투자 결정에 따르는 세금을 계획합니다. IRS 감사 대응 자문과 비영리단체·사업체 설립도 돕습니다. 한국어와 영어로 상담합니다.</span>
         </p>
         <div class="btns">
           <a href="#inquiry" class="btn btn-gold"><span class="en">Start a 2-minute inquiry</span><span class="ko">2분 문의 시작하기</span></a>
@@ -301,6 +302,8 @@
       <a class="tile rv" href="#inquiry" data-svc="estate" style="--tc:var(--clay)"><span class="n">02</span><b><span class="en">Inheritance &amp; gift tax</span><span class="ko">상속·증여세</span></b><span class="s"><span class="en">Passing wealth to the next generation</span><span class="ko">다음 세대로의 자산 이전</span></span></a>
       <a class="tile rv" href="#inquiry" data-svc="investment" style="--tc:var(--teal)"><span class="n">03</span><b><span class="en">Investment tax</span><span class="ko">투자 세무</span></b><span class="s"><span class="en">The tax cost before you sign</span><span class="ko">계약 전 세금 계산</span></span></a>
       <a class="tile rv" href="#inquiry" data-svc="audit" style="--tc:var(--navy)"><span class="n">04</span><b><span class="en">IRS audit advisory</span><span class="ko">IRS 감사 대응</span></b><span class="s"><span class="en">Notices and examinations</span><span class="ko">통지서와 세무조사</span></span></a>
+      <a class="tile rv" href="#inquiry" data-svc="nonprofit" style="--tc:#6d4c7d"><span class="n">05</span><b><span class="en">Nonprofits &amp; tax-exempt status</span><span class="ko">비영리단체·면세 지위</span></b><span class="s"><span class="en">Application, annual filing, IRS audits</span><span class="ko">신청, 연간 신고, IRS 감사</span></span></a>
+      <a class="tile rv" href="#inquiry" data-svc="entity" style="--tc:#8a6d1f"><span class="n">06</span><b><span class="en">Entity setup &amp; registered agent</span><span class="ko">법인 설립·등록대리인</span></b><span class="s"><span class="en">Georgia registration, EIN, agent service</span><span class="ko">조지아주 등록, EIN, 등록대리인</span></span></a>
     </div>
   </div>
 
@@ -309,7 +312,7 @@
       <div class="sec-head">
         <div class="bar"></div>
         <h2><span class="en">What we do</span><span class="ko">업무 분야</span></h2>
-        <p><span class="en">Four areas of focus, plus the tax returns that go with them.</span><span class="ko">네 가지 전문 분야와 그에 따른 세금보고를 담당합니다.</span></p>
+        <p><span class="en">Six areas of focus, plus the tax returns that go with them.</span><span class="ko">여섯 가지 전문 분야와 그에 따른 세금보고를 담당합니다.</span></p>
       </div>
       <div class="grid">
         <div class="card c1 rv">
@@ -356,8 +359,30 @@
           </ul>
           <a class="more" href="#inquiry" data-svc="audit"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
         </div>
+        <div class="card c5 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+          <h3><span class="en">Nonprofit &amp; Tax-Exempt Services</span><span class="ko">비영리단체·면세 서비스</span></h3>
+          <p><span class="en">From the exemption application to the annual return, and help when the IRS asks questions.</span><span class="ko">면세 신청부터 매년 신고, IRS 문의 대응까지 돕습니다.</span></p>
+          <ul>
+            <li><span class="en">Tax-exempt status application (Form 1023, 1023-EZ) and consulting</span><span class="ko">면세 지위 신청 (Form 1023, 1023-EZ)과 자문</span></li>
+            <li><span class="en">Annual nonprofit returns (Form 990 series)</span><span class="ko">비영리단체 연간 신고 (Form 990 계열)</span></li>
+            <li><span class="en">Nonprofit IRS audit consulting</span><span class="ko">비영리단체 IRS 감사 대응 자문</span></li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="nonprofit"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+        </div>
+        <div class="card c6 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+          <h3><span class="en">Business Entity Setup</span><span class="ko">사업체 설립 등록</span></h3>
+          <p><span class="en">Choose the entity that fits your taxes, register it in Georgia and get your EIN.</span><span class="ko">세금에 맞는 법인 형태를 정하고, 조지아주에 등록하고, EIN을 받습니다.</span></p>
+          <ul>
+            <li><span class="en">Entity choice consulting (LLC, S corporation, C corporation)</span><span class="ko">법인 형태 자문 (LLC, S corporation, C corporation)</span></li>
+            <li><span class="en">Georgia entity registration and EIN application</span><span class="ko">조지아주 법인 등록과 EIN 신청</span></li>
+            <li><span class="en">Georgia registered agent service</span><span class="ko">조지아주 등록대리인(registered agent) 서비스</span></li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="entity"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+        </div>
       </div>
-      <p class="fine"><span class="en">We also prepare individual, business, trust and gift tax returns. Tax return preparation is included in every annual plan below.</span><span class="ko">개인·사업체·신탁·증여세 세금보고도 합니다. 아래 연간 플랜에는 모두 세금보고가 포함됩니다.</span></p>
+      <p class="fine"><span class="en">We also prepare individual, business, trust and gift tax returns. Tax return preparation is included in every annual plan below. We do not draft operating agreements, bylaws or other legal documents; for those we work alongside your attorney.</span><span class="ko">개인·사업체·신탁·증여세 세금보고도 합니다. 아래 연간 플랜에는 모두 세금보고가 포함됩니다. 운영계약서, 정관 등 법률 문서는 작성하지 않으며, 이 부분은 고객의 변호사와 협력합니다.</span></p>
     </div>
   </section>
 
@@ -451,7 +476,7 @@
         <div><b><span class="en">Annual renewal</span><span class="ko">연간 갱신</span></b><span><span class="en">Renew each year with a new engagement letter. We contact you before your plan year ends.</span><span class="ko">매년 새 계약서로 갱신합니다. 플랜 기간이 끝나기 전에 연락드립니다.</span></span></div>
         <div><b><span class="en">Your file carries over</span><span class="ko">자료 이월</span></b><span><span class="en">Each year starts from last year's file, so you only send what changed.</span><span class="ko">매년 전년도 자료에서 시작하므로 달라진 서류만 보내면 됩니다.</span></span></div>
       </div>
-      <p class="fine"><span class="en">Prices are starting fees. The final fee depends on the number of state returns, business and rental schedules, K-1s, foreign reporting forms and prior-year issues, and is agreed in writing before work begins. Published fees are honored for at least 30 days after any change. IRS audit advisory, business, trust and gift tax returns, and foreign account reporting are quoted after the consultation.</span><span class="ko">표시 금액은 시작 가격입니다. 최종 수임료는 주 세금보고서 수, 사업·임대 명세서, K-1, 해외 보고 서식, 이전 연도 문제에 따라 달라지며 업무 시작 전에 서면으로 확정합니다. 게시 요금을 변경해도 최소 30일간 기존 요금을 적용합니다. IRS 감사 자문, 사업체·신탁·증여세 신고, 해외 계좌 보고는 상담 후 견적을 드립니다.</span></p>
+      <p class="fine"><span class="en">Prices are starting fees. The final fee depends on the number of state returns, business and rental schedules, K-1s, foreign reporting forms and prior-year issues, and is agreed in writing before work begins. Published fees are honored for at least 30 days after any change. IRS audit advisory, business, trust and gift tax returns, foreign account reporting, nonprofit services, entity registration and registered agent service are quoted after the consultation.</span><span class="ko">표시 금액은 시작 가격입니다. 최종 수임료는 주 세금보고서 수, 사업·임대 명세서, K-1, 해외 보고 서식, 이전 연도 문제에 따라 달라지며 업무 시작 전에 서면으로 확정합니다. 게시 요금을 변경해도 최소 30일간 기존 요금을 적용합니다. IRS 감사 자문, 사업체·신탁·증여세 신고, 해외 계좌 보고, 비영리단체 서비스, 법인 설립 등록, 등록대리인 서비스는 상담 후 견적을 드립니다.</span></p>
     </div>
   </section>
 
