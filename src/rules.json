@@ -1,0 +1,124 @@
+{
+ "services": {
+  "planning": {"en": "Tax planning (high income / high net worth)", "ko": "고소득·고액자산가 절세 플랜"},
+  "estate": {"en": "Inheritance, gift & estate tax planning", "ko": "상속·증여세 플랜"},
+  "investment": {"en": "Investment tax consulting", "ko": "투자 관련 세무 컨설팅"},
+  "audit": {"en": "IRS audit or notice", "ko": "IRS 감사·통지서 대응"},
+  "filing": {"en": "Tax return preparation", "ko": "세금보고"},
+  "unsure": {"en": "Not sure yet", "ko": "아직 잘 모르겠음"}
+ },
+ "base": {
+  "planning": ["prior_returns"],
+  "estate": ["asset_list"],
+  "investment": ["prior_returns", "brokerage_1099"],
+  "audit": ["irs_letter", "return_under_exam"],
+  "filing": ["prior_returns"],
+  "unsure": []
+ },
+ "questions": {
+  "planning": [
+   {"id": "income", "multi": true, "en": "Where does your income come from?", "ko": "소득은 어디에서 발생합니까?", "opts": [
+    {"v": "w2", "en": "Salary (W-2)", "ko": "급여 (W-2)", "docs": ["w2_paystubs"]},
+    {"v": "business", "en": "Business I own", "ko": "본인 소유 사업체", "docs": ["business_financials", "k1s"]},
+    {"v": "rental", "en": "Rental real estate", "ko": "임대 부동산", "docs": ["rental_schedule"]},
+    {"v": "equity", "en": "Stock compensation (RSU, options)", "ko": "주식 보상 (RSU, 스톡옵션)", "docs": ["equity_statements"]},
+    {"v": "portfolio", "en": "Investment portfolio", "ko": "투자 포트폴리오", "docs": ["brokerage_1099"]},
+    {"v": "foreign", "en": "Foreign income or assets", "ko": "해외 소득 또는 자산", "docs": ["foreign_accounts"]}]},
+   {"id": "level", "multi": false, "en": "Approximate household income per year", "ko": "연간 가구 소득 (대략)", "opts": [
+    {"v": "u250", "en": "Under $250,000", "ko": "$250,000 미만", "docs": []},
+    {"v": "250_500", "en": "$250,000 – $500,000", "ko": "$250,000 – $500,000", "docs": []},
+    {"v": "500_1m", "en": "$500,000 – $1 million", "ko": "$500,000 – $100만", "docs": []},
+    {"v": "1m", "en": "Over $1 million", "ko": "$100만 초과", "docs": []}]},
+   {"id": "event", "multi": true, "en": "Anything major expected in the next 12 months?", "ko": "앞으로 12개월 안에 예상되는 큰 변화가 있습니까?", "opts": [
+    {"v": "sale", "en": "Selling a business or property", "ko": "사업체 또는 부동산 매각", "docs": ["sale_details"]},
+    {"v": "stock", "en": "Large stock sale", "ko": "대규모 주식 매도", "docs": ["sale_details", "brokerage_1099"]},
+    {"v": "retire", "en": "Retirement", "ko": "은퇴", "docs": ["retirement_statements"]},
+    {"v": "move", "en": "Moving to another state or country", "ko": "다른 주 또는 국가로 이주", "docs": ["residency_dates"]},
+    {"v": "none", "en": "Nothing major", "ko": "특별한 변화 없음", "docs": []}]}
+  ],
+  "estate": [
+   {"id": "goal", "multi": true, "en": "What are you trying to do?", "ko": "어떤 일을 계획하고 계십니까?", "opts": [
+    {"v": "children", "en": "Pass wealth to children or family", "ko": "자녀·가족에게 자산 이전", "docs": ["beneficiaries"]},
+    {"v": "gift", "en": "Make gifts now", "ko": "지금 증여", "docs": ["gift_history"]},
+    {"v": "inherit", "en": "I received or expect an inheritance", "ko": "상속을 받았거나 받을 예정", "docs": ["inheritance_docs"]},
+    {"v": "abroad", "en": "Family or assets outside the U.S. (e.g. Korea)", "ko": "미국 외 가족 또는 자산 (예: 한국)", "docs": ["foreign_accounts", "inheritance_docs"]},
+    {"v": "succession", "en": "Business succession", "ko": "사업 승계", "docs": ["business_ownership", "business_financials"]}]},
+   {"id": "size", "multi": false, "en": "Approximate total net worth", "ko": "총 순자산 (대략)", "opts": [
+    {"v": "u5", "en": "Under $5 million", "ko": "$500만 미만", "docs": []},
+    {"v": "5_15", "en": "$5 – $15 million", "ko": "$500만 – $1,500만", "docs": []},
+    {"v": "15_30", "en": "$15 – $30 million", "ko": "$1,500만 – $3,000만", "docs": []},
+    {"v": "30", "en": "Over $30 million", "ko": "$3,000만 초과", "docs": []}]},
+   {"id": "docs", "multi": false, "en": "Do you already have a will or trust?", "ko": "유언장이나 신탁(trust)이 이미 있습니까?", "opts": [
+    {"v": "yes", "en": "Yes", "ko": "예", "docs": ["estate_docs"]},
+    {"v": "no", "en": "No", "ko": "아니오", "docs": []},
+    {"v": "unsure", "en": "Not sure", "ko": "잘 모르겠음", "docs": []}]}
+  ],
+  "investment": [
+   {"id": "assets", "multi": true, "en": "What do you hold?", "ko": "어떤 자산을 보유하고 계십니까?", "opts": [
+    {"v": "stocks", "en": "Stocks, ETFs, mutual funds", "ko": "주식, ETF, 뮤추얼펀드", "docs": []},
+    {"v": "realestate", "en": "Investment real estate", "ko": "투자용 부동산", "docs": ["property_closing", "rental_schedule"]},
+    {"v": "private", "en": "Private funds or partnerships (K-1)", "ko": "사모펀드·파트너십 (K-1)", "docs": ["k1s"]},
+    {"v": "crypto", "en": "Crypto", "ko": "가상자산", "docs": ["crypto_records"]},
+    {"v": "concentrated", "en": "One large stock position", "ko": "특정 종목 집중 보유", "docs": ["equity_statements"]}]},
+   {"id": "action", "multi": false, "en": "What are you considering?", "ko": "무엇을 고려하고 계십니까?", "opts": [
+    {"v": "sell", "en": "Selling an appreciated asset", "ko": "가치가 오른 자산 매도", "docs": ["sale_details"]},
+    {"v": "buy", "en": "Buying real estate", "ko": "부동산 매입", "docs": []},
+    {"v": "1031", "en": "1031 exchange", "ko": "1031 교환", "docs": ["sale_details", "property_closing"]},
+    {"v": "review", "en": "A general tax review of my portfolio", "ko": "포트폴리오 전반의 세무 검토", "docs": []}]}
+  ],
+  "audit": [
+   {"id": "what", "multi": false, "en": "What did you receive?", "ko": "무엇을 받으셨습니까?", "opts": [
+    {"v": "notice", "en": "An IRS notice (CP2000 or similar)", "ko": "IRS 통지서 (CP2000 등)", "docs": []},
+    {"v": "exam", "en": "An IRS audit (examination) letter", "ko": "IRS 감사(examination) 통지", "docs": ["supporting_records"]},
+    {"v": "state", "en": "A state tax notice", "ko": "주(state) 세무 통지서", "docs": []},
+    {"v": "ongoing", "en": "I am already in an audit", "ko": "이미 감사가 진행 중", "docs": ["supporting_records", "irs_correspondence"]},
+    {"v": "worried", "en": "Nothing yet, but I am concerned", "ko": "아직 없지만 우려됨", "docs": []}]},
+   {"id": "years", "multi": false, "en": "How many tax years are involved?", "ko": "관련된 과세연도는 몇 개입니까?", "opts": [
+    {"v": "1", "en": "One year", "ko": "1개 연도", "docs": []},
+    {"v": "2_3", "en": "Two or three years", "ko": "2–3개 연도", "docs": []},
+    {"v": "more", "en": "More than three", "ko": "3개 연도 초과", "docs": []}]},
+   {"id": "deadline", "multi": false, "en": "When is the response deadline on the letter?", "ko": "통지서에 적힌 회신 기한은 언제입니까?", "opts": [
+    {"v": "soon", "en": "Within 30 days", "ko": "30일 이내", "docs": [], "urgent": true},
+    {"v": "later", "en": "More than 30 days away", "ko": "30일 이후", "docs": []},
+    {"v": "passed", "en": "Already passed", "ko": "이미 지남", "docs": [], "urgent": true},
+    {"v": "na", "en": "No deadline or not sure", "ko": "기한 없음 또는 모름", "docs": []}]}
+  ],
+  "filing": [
+   {"id": "type", "multi": true, "en": "Which returns do you need?", "ko": "어떤 세금보고가 필요합니까?", "opts": [
+    {"v": "individual", "en": "Individual (Form 1040)", "ko": "개인 (Form 1040)", "docs": ["w2_paystubs", "brokerage_1099"]},
+    {"v": "business", "en": "Business (LLC, S corporation, partnership)", "ko": "사업체 (LLC, S corporation, 파트너십)", "docs": ["business_financials", "business_ownership"]},
+    {"v": "trust", "en": "Trust or estate", "ko": "신탁 또는 유산(estate)", "docs": ["estate_docs"]},
+    {"v": "foreign", "en": "Foreign account reporting (FBAR, Form 8938)", "ko": "해외 계좌 보고 (FBAR, Form 8938)", "docs": ["foreign_accounts"]}]},
+   {"id": "prior", "multi": false, "en": "Who prepared last year's return?", "ko": "작년 세금보고는 누가 했습니까?", "opts": [
+    {"v": "self", "en": "I did", "ko": "본인이 직접", "docs": []},
+    {"v": "preparer", "en": "Another preparer", "ko": "다른 세무 대리인", "docs": []},
+    {"v": "unfiled", "en": "I have unfiled years", "ko": "미신고 연도가 있음", "docs": ["irs_correspondence"]}]}
+  ],
+  "unsure": []
+ },
+ "docs": {
+  "prior_returns": {"en": "Federal and state tax returns for the last 2 years (all pages)", "ko": "최근 2년 연방·주 세금보고서 (전체 페이지)"},
+  "w2_paystubs": {"en": "Latest W-2 and most recent pay stub", "ko": "최근 W-2와 최신 급여명세서"},
+  "k1s": {"en": "Schedule K-1s for the last 2 years", "ko": "최근 2년 Schedule K-1"},
+  "business_financials": {"en": "Business profit and loss statement and balance sheet (latest year and year to date)", "ko": "사업체 손익계산서와 재무상태표 (최근 연도 및 올해 누계)"},
+  "business_ownership": {"en": "Business ownership documents (operating agreement, ownership percentages)", "ko": "사업체 소유 관련 서류 (운영계약서, 지분율)"},
+  "rental_schedule": {"en": "Rental income and expense summary and depreciation schedule for each property", "ko": "부동산별 임대 수입·비용 요약과 감가상각 명세"},
+  "equity_statements": {"en": "Stock grant, vesting and exercise statements", "ko": "주식 부여·베스팅·행사 명세서"},
+  "brokerage_1099": {"en": "Year-end brokerage statements and Forms 1099", "ko": "증권 계좌 연말 명세서와 Form 1099"},
+  "foreign_accounts": {"en": "List of foreign accounts and assets with the highest balance during the year", "ko": "해외 계좌·자산 목록과 연중 최고 잔액"},
+  "sale_details": {"en": "For the planned sale: expected price, original cost and purchase date", "ko": "예정된 매각 건: 예상 매각가, 취득가, 취득일"},
+  "retirement_statements": {"en": "Retirement account statements (401(k), IRA, pension)", "ko": "은퇴 계좌 명세서 (401(k), IRA, 연금)"},
+  "residency_dates": {"en": "Planned move date and the states or countries involved", "ko": "이주 예정일과 관련 주 또는 국가"},
+  "asset_list": {"en": "List of assets and debts with approximate values and whose name each is in", "ko": "자산·부채 목록 (대략적 가액과 명의 포함)"},
+  "beneficiaries": {"en": "Names, ages and residency of the people you want to benefit", "ko": "자산을 물려줄 사람의 이름, 나이, 거주지"},
+  "gift_history": {"en": "Any gift tax returns filed before (Form 709)", "ko": "과거에 제출한 증여세 신고서 (Form 709)"},
+  "inheritance_docs": {"en": "Documents on the inheritance: what was received, from whom, when, and its value", "ko": "상속 관련 서류: 받은 재산, 피상속인, 시기, 가액"},
+  "estate_docs": {"en": "Copies of the will and trust documents", "ko": "유언장과 신탁 문서 사본"},
+  "property_closing": {"en": "Closing statements for each investment property", "ko": "투자 부동산별 클로징 명세서"},
+  "crypto_records": {"en": "Crypto transaction history export from each exchange or wallet", "ko": "거래소·지갑별 가상자산 거래 내역"},
+  "irs_letter": {"en": "Every IRS or state letter you received (all pages)", "ko": "받은 IRS·주 정부 통지서 전부 (전체 페이지)"},
+  "return_under_exam": {"en": "The tax return for each year in question", "ko": "해당 연도 세금보고서"},
+  "supporting_records": {"en": "Records for the items being questioned (receipts, bank statements, logs)", "ko": "지적된 항목의 증빙 (영수증, 은행 명세서, 기록)"},
+  "irs_correspondence": {"en": "Any earlier letters to or from the IRS on this matter", "ko": "이 건으로 IRS와 주고받은 이전 서신"}
+ }
+}

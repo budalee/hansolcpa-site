@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hansol CPA | 한솔회계법인 — Tax Planning by a Former IRS Revenue Agent</title>
+<meta name="description" content="Hansol CPA LLC (한솔회계법인), Duluth, Georgia. Tax planning for high-net-worth individuals, inheritance and gift tax planning, investment tax consulting and IRS audit advisory by a CPA and former IRS Revenue Agent. 한국어 상담 가능.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--g1:#6ab04c;--g2:#3f8f45;--g3:#225a33;--g4:#16321f;--ink:#2b2b2b;--gray:#6d6d6d;--line:#e3e8e1;--bg:#f6f8f5;--gold:#b98a2f}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);line-height:1.65;background:#fff;overflow-x:clip}
+  body.lang-ko{word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .en,.ko{display:none}
+  body.lang-en .en,body.lang-ko .ko{display:revert}
+  :focus-visible{outline:3px solid var(--g1);outline-offset:2px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;flex:none}
+  .brand img{height:40px}
+  .brand b{display:block;font-family:Montserrat,sans-serif;font-weight:800;color:var(--gray);font-size:19px;letter-spacing:.5px;line-height:1.1}
+  .brand span{font-size:12.5px;color:var(--gray);font-weight:700;letter-spacing:2px}
+  nav ul{display:flex;gap:22px;list-style:none;align-items:center}
+  nav a{font-size:15px;font-weight:500;color:#444}
+  nav a:hover{color:var(--g2)}
+  .lang-btn{border:1px solid var(--g2);color:var(--g2);background:none;border-radius:20px;padding:6px 14px;font-weight:600;font-size:13px;cursor:pointer}
+  .lang-btn:hover{background:var(--g2);color:#fff}
+  nav a.nav-cta{background:var(--g3);color:#fff;padding:9px 16px;border-radius:6px;font-weight:700;font-size:14px}
+  @media(max-width:900px){nav li.hide-m{display:none}}
+  @media(max-width:420px){.brand span{display:none}.brand b{font-size:16px}}
+
+  .btn{display:inline-block;padding:14px 26px;border-radius:6px;font-weight:700;font-size:15px;transition:.2s;border:2px solid transparent;cursor:pointer;text-align:center}
+  .btn-primary{background:var(--g3);color:#fff}.btn-primary:hover{background:var(--g2)}
+  .btn-ghost{border-color:var(--g3);color:var(--g3);background:transparent}.btn-ghost:hover{background:var(--g3);color:#fff}
+  .btn-light{background:#fff;color:var(--g3)}.btn-light:hover{background:#e9f1e6}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+
+  .hero{background:linear-gradient(135deg,#fff 0%,var(--bg) 55%,#e6f0e2 100%)}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-top:84px;padding-bottom:84px}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:8px 14px;border-radius:6px;font-size:13.5px;font-weight:700;color:var(--g3);margin-bottom:22px}
+  h1{font-family:Montserrat,'Noto Sans KR',sans-serif;font-size:clamp(31px,4.6vw,48px);line-height:1.16;color:var(--g3);font-weight:800;margin-bottom:20px;text-wrap:balance}
+  body.lang-ko h1{font-family:'Noto Sans KR',sans-serif;font-weight:700;line-height:1.3}
+  .lead{font-size:18px;color:#505050;max-width:600px;margin-bottom:30px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-mark{justify-self:center;width:min(300px,60vw);filter:drop-shadow(0 20px 30px rgba(34,90,51,.18))}
+  @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:56px}.hero-mark{width:120px;order:-1;justify-self:start}}
+
+  .strip{background:var(--g4);color:#dfe9e1}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:22px;padding-bottom:22px}
+  .strip div{font-size:14px;font-weight:500;padding-left:14px;border-left:2px solid var(--g1)}
+  .strip b{display:block;color:#fff;font-size:15px}
+  @media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}}
+
+  section{padding:84px 0}
+  .sec-head{text-align:center;margin-bottom:48px}
+  .sec-head h2,.h2{font-size:clamp(25px,3.4vw,33px);color:var(--g3);font-weight:700;margin-bottom:10px;line-height:1.3;text-wrap:balance}
+  .sec-head p{color:var(--gray);max-width:660px;margin:0 auto}
+  .bar{width:48px;height:4px;background:linear-gradient(90deg,var(--g1),var(--g3));margin:0 auto 18px;border-radius:2px}
+  .alt{background:var(--bg)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}
+  .card{border:1px solid var(--line);border-radius:10px;padding:28px 24px;background:#fff;transition:.2s;display:flex;flex-direction:column}
+  .card:hover{border-color:var(--g1);box-shadow:0 12px 28px rgba(34,90,51,.08)}
+  .icon{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--g1),var(--g3));display:grid;place-items:center;margin-bottom:16px;flex:none}
+  .icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:19px;margin-bottom:8px;line-height:1.35}
+  .card p{color:#5a5a5a;font-size:15px}
+  .card ul{margin:12px 0 0 18px;color:#4f4f4f;font-size:14.5px}
+  .card li{margin-bottom:4px}
+  .card .more{margin-top:auto;padding-top:16px;color:var(--g2);font-weight:700;font-size:14.5px}
+
+  .about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
+  .about p{color:#4d4d4d;margin-bottom:14px}
+  .points{list-style:none;display:grid;gap:12px}
+  .points li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--g2);padding:16px 18px;border-radius:6px}
+  .points b{display:block;color:var(--g3)}
+  .points span{font-size:14.5px;color:#555}
+  @media(max-width:820px){.about .wrap{grid-template-columns:1fr;gap:28px}}
+
+  .entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px}
+  .entry a{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px dashed var(--g2);border-radius:10px;padding:16px 20px;background:#fff}
+  .entry a:hover{background:#eef5ec}
+  .entry b{color:var(--g3)}.entry small{display:block;color:var(--gray);font-size:13px}
+  .entry .p{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;color:var(--g3);white-space:nowrap}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .tier{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 26px;display:flex;flex-direction:column;position:relative}
+  .tier.rec{border:2px solid var(--g2);box-shadow:0 16px 36px rgba(34,90,51,.12)}
+  .tier .tag{position:absolute;top:-13px;left:24px;background:var(--g2);color:#fff;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:12px}
+  .tier h3{font-size:21px;color:var(--g3)}
+  .tier .who{color:var(--gray);font-size:14px;min-height:44px;margin-top:4px}
+  .tier .price{font-family:Montserrat,sans-serif;font-weight:800;font-size:34px;color:var(--ink);margin:14px 0 2px;white-space:nowrap}
+  .tier .price small{font-size:14px;color:var(--gray);font-weight:600;font-family:'Noto Sans KR',sans-serif}
+  .tier .per{font-size:13px;color:var(--gray);margin-bottom:16px}
+  .tier ul{list-style:none;margin-bottom:22px;display:grid;gap:9px;font-size:14.5px;color:#444}
+  .tier li{padding-left:24px;position:relative}
+  .tier li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--g2);border-bottom:2px solid var(--g2);transform:rotate(-45deg)}
+  .tier .btn{margin-top:auto}
+  .fine{text-align:center;color:var(--gray);font-size:13.5px;margin-top:22px;max-width:760px;margin-left:auto;margin-right:auto}
+  .loyal{margin-top:28px;background:var(--g4);color:#e6efe8;border-radius:12px;padding:26px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .loyal b{display:block;color:#fff;margin-bottom:4px}.loyal span{font-size:14.5px}
+  @media(max-width:860px){.tiers,.loyal{grid-template-columns:1fr}.tier .who{min-height:0}}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 20px;counter-increment:s}
+  .step::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--g3);color:#fff;font-weight:700;margin-bottom:12px}
+  .step b{display:block;margin-bottom:6px}.step span{font-size:14.5px;color:#555}
+  .step em{display:inline-block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--g2);background:#eaf3e7;padding:2px 9px;border-radius:10px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+  .wiz{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 30px;box-shadow:0 18px 40px rgba(34,90,51,.08)}
+  .prog{display:flex;gap:6px;margin-bottom:24px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--g2)}
+  .wiz h3{font-size:20px;color:var(--g3);margin-bottom:6px}
+  .wiz .hint{color:var(--gray);font-size:14px;margin-bottom:18px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:8px;padding:13px 14px;cursor:pointer;font-size:15px;min-height:50px;background:#fff}
+  .opt:hover{border-color:var(--g1)}
+  .opt input{accent-color:var(--g3);width:18px;height:18px;flex:none}
+  .opt:has(input:checked){border-color:var(--g2);background:#eef6eb;font-weight:500}
+  .q{margin-bottom:6px;font-weight:700}
+  .q small{font-weight:400;color:var(--gray);margin-left:6px}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}.wiz{padding:24px 18px}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+  .field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:12px 13px;font:16px 'Noto Sans KR',sans-serif;color:var(--ink);background:#fff}
+  .field input:focus,.field textarea:focus{border-color:var(--g2);outline:none}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#555;margin:6px 0 18px}
+  .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--g3);flex:none}
+  .wnav{display:flex;justify-content:space-between;gap:12px}
+  .err{color:#a12b2b;font-size:14px;margin-bottom:12px;min-height:1px}
+  .result .ok{background:#eef6eb;border-left:4px solid var(--g2);padding:14px 16px;border-radius:6px;margin-bottom:18px}
+  .result .warn{background:#fdf5e4;border-left:4px solid var(--gold);padding:14px 16px;border-radius:6px;margin-bottom:18px}
+  .result ol{margin:10px 0 18px 22px}.result li{margin-bottom:7px}
+  .secure{font-size:13.5px;color:#555;background:var(--bg);padding:12px 14px;border-radius:6px;margin-bottom:20px}
+
+  .consult{background:linear-gradient(135deg,var(--g3),var(--g4));color:#fff}
+  .consult .h2{color:#fff}
+  .consult p.sub{color:#d5e3d8;max-width:620px;margin:0 auto 34px;text-align:center}
+  .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin:0 auto}
+  .call{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:26px;text-align:center}
+  .call b{font-size:18px;display:block}.call .p{font-family:Montserrat,sans-serif;font-weight:800;font-size:34px;margin:6px 0 4px}
+  .call .d{font-size:14px;color:#d5e3d8;margin-bottom:18px}
+  @media(max-width:600px){.calls{grid-template-columns:1fr}}
+
+  .faq{max-width:800px;margin:0 auto}
+  .faq details{border-bottom:1px solid var(--line);padding:16px 4px}
+  .faq summary{font-weight:700;cursor:pointer;font-size:16.5px}
+  .faq p{margin-top:10px;color:#505050}
+
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .contact .item{text-align:center;padding:26px 18px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .contact .icon{margin:0 auto 12px}
+  .contact h4{font-size:13.5px;color:var(--gray);margin-bottom:5px}
+  .contact a{font-size:16.5px;font-weight:700;color:var(--g3)}
+
+  .news{background:var(--g4);color:#fff;padding:56px 0}
+  .news .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .news h2{font-size:24px;margin-bottom:6px}.news p{color:#cfdcd2;font-size:15px}
+  .news form{display:flex;gap:10px}
+  .news input[type=email]{flex:1;border:0;border-radius:6px;padding:14px;font:16px 'Noto Sans KR',sans-serif}
+  .news .msg{font-size:14px;margin-top:10px;min-height:20px;color:#bfe3b0}
+  .news .tiny{font-size:12.5px;color:#a9bbae;margin-top:6px}
+  @media(max-width:820px){.news .wrap{grid-template-columns:1fr;gap:20px}}@media(max-width:480px){.news form{flex-direction:column}}
+
+  footer{background:#111c15;color:#b9c4bb;padding:38px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+  footer .fb{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700}
+  footer .fb img{height:28px}
+  footer small{display:block;margin-top:12px;color:#8a978d;font-size:12px;max-width:760px}
+</style>
+</head>
+<body class="lang-en">
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="data:image/png;base64,__MARK__" alt="Hansol CPA logo">
+      <div><b>HANSOL CPA</b><span>한솔회계법인</span></div>
+    </a>
+    <nav>
+      <ul>
+        <li class="hide-m"><a href="#services"><span class="en">Services</span><span class="ko">업무 분야</span></a></li>
+        <li class="hide-m"><a href="#pricing"><span class="en">Pricing</span><span class="ko">요금</span></a></li>
+        <li class="hide-m"><a href="#process"><span class="en">How It Works</span><span class="ko">진행 절차</span></a></li>
+        <li class="hide-m"><a href="#about"><span class="en">About</span><span class="ko">소개</span></a></li>
+        <li><button class="lang-btn" id="langBtn" aria-label="Switch language">한국어</button></li>
+        <li><a class="nav-cta" href="#inquiry"><span class="en">Inquiry</span><span class="ko">문의하기</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <div class="badge"><span class="en">CPA · Former IRS Revenue Agent</span><span class="ko">미국 공인회계사 · 전(前) IRS Revenue Agent(세무조사관)</span></div>
+        <h1><span class="en">Tax planning from a CPA who used to examine returns for the IRS.</span><span class="ko">IRS에서 세무조사를 했던 회계사가 절세 플랜을 설계합니다</span></h1>
+        <p class="lead">
+          <span class="en">Hansol CPA plans taxes for high-income and high-net-worth individuals: income tax, inheritance and gift tax, and the tax side of investment decisions. We also advise clients who are facing an IRS audit. English and Korean.</span>
+          <span class="ko">한솔회계법인은 고소득·고액자산가의 소득세, 상속·증여세, 투자 결정에 따르는 세금을 계획합니다. IRS 감사를 받게 된 고객에게 대응 자문도 제공합니다. 한국어와 영어로 상담합니다.</span>
+        </p>
+        <div class="btns">
+          <a href="#inquiry" class="btn btn-primary"><span class="en">Start a 2-minute inquiry</span><span class="ko">2분 문의 시작하기</span></a>
+          <a href="#consult" class="btn btn-ghost"><span class="en">Book a phone consultation</span><span class="ko">전화 상담 예약</span></a>
+        </div>
+      </div>
+      <img class="hero-mark" src="data:image/png;base64,__MARK__" alt="">
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div><b><span class="en">Former IRS Revenue Agent</span><span class="ko">전 IRS Revenue Agent</span></b><span class="en">Knows how returns are examined</span><span class="ko">세무조사 절차를 직접 경험</span></div>
+      <div><b><span class="en">Licensed CPA</span><span class="ko">공인회계사</span></b><span class="en">Duluth, Georgia</span><span class="ko">조지아주 둘루스</span></div>
+      <div><b><span class="en">One CPA, start to finish</span><span class="ko">회계사 1인이 끝까지 담당</span></b><span class="en">Your calls are with the CPA</span><span class="ko">상담은 회계사가 직접</span></div>
+      <div><b><span class="en">English · 한국어</span><span class="ko">한국어 · English</span></b><span class="en">Consultation in either language</span><span class="ko">두 언어로 상담</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2><span class="en">What we do</span><span class="ko">업무 분야</span></h2>
+        <p><span class="en">Four areas of focus, plus the tax returns that go with them.</span><span class="ko">네 가지 전문 분야와 그에 따른 세금보고를 담당합니다.</span></p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3><span class="en">Tax Planning for High-Net-Worth Individuals</span><span class="ko">고액자산가 절세 플랜</span></h3>
+          <p><span class="en">A written plan made before year-end, while choices are still open.</span><span class="ko">선택지가 남아 있는 연말 이전에 서면 플랜을 만듭니다.</span></p>
+          <ul>
+            <li><span class="en">Business, rental and stock compensation income</span><span class="ko">사업·임대·주식 보상 소득</span></li>
+            <li><span class="en">Timing of large sales and retirement</span><span class="ko">대규모 매각과 은퇴 시점</span></li>
+            <li><span class="en">Estimated tax schedule</span><span class="ko">예정납부 일정</span></li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="planning"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M4 21h16M7 12h10"/></svg></div>
+          <h3><span class="en">Inheritance &amp; Gift Tax Planning</span><span class="ko">상속·증여세 플랜</span></h3>
+          <p><span class="en">The tax side of passing wealth to the next generation.</span><span class="ko">다음 세대로 자산을 이전할 때의 세금을 계획합니다.</span></p>
+          <ul>
+            <li><span class="en">Gift and estate tax projections</span><span class="ko">증여세·유산세 예상액 산정</span></li>
+            <li><span class="en">Gift tax returns (Form 709)</span><span class="ko">증여세 신고 (Form 709)</span></li>
+            <li><span class="en">Inheritances and gifts from abroad</span><span class="ko">해외에서 받는 상속·증여</span></li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="estate"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+          <h3><span class="en">Investment Tax Consulting</span><span class="ko">투자 세무 컨설팅</span></h3>
+          <p><span class="en">What a purchase, sale or exchange will cost in tax, before you sign.</span><span class="ko">매입·매각·교환 계약 전에 세금이 얼마인지 계산합니다.</span></p>
+          <ul>
+            <li><span class="en">Real estate, 1031 exchanges, depreciation</span><span class="ko">부동산, 1031 교환, 감가상각</span></li>
+            <li><span class="en">Private funds and K-1 income</span><span class="ko">사모펀드와 K-1 소득</span></li>
+            <li><span class="en">Capital gains on concentrated positions</span><span class="ko">집중 보유 종목의 양도소득</span></li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="investment"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8.3-8 9-4.600-.7-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3><span class="en">IRS Audit Consulting &amp; Advisory</span><span class="ko">IRS 감사 대응 자문</span></h3>
+          <p><span class="en">Advice from someone who has conducted IRS examinations.</span><span class="ko">IRS 세무조사를 직접 수행했던 회계사가 자문합니다.</span></p>
+          <ul>
+            <li><span class="en">Review of IRS and state notices</span><span class="ko">IRS·주 정부 통지서 검토</span></li>
+            <li><span class="en">Audit preparation and response strategy</span><span class="ko">감사 준비와 대응 전략</span></li>
+            <li><span class="en">Review of returns for audit exposure</span><span class="ko">세금보고서의 감사 위험 검토</span></li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="audit"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+        </div>
+      </div>
+      <p class="fine"><span class="en">We also prepare individual, business, trust and gift tax returns. Tax return preparation is included in every annual plan below.</span><span class="ko">개인·사업체·신탁·증여세 세금보고도 합니다. 아래 연간 플랜에는 모두 세금보고가 포함됩니다.</span></p>
+    </div>
+  </section>
+
+  <section id="about" class="about alt">
+    <div class="wrap">
+      <div>
+        <div class="bar" style="margin:0 0 18px"></div>
+        <h2 class="h2"><span class="en">Why IRS experience matters</span><span class="ko">IRS 경력이 중요한 이유</span></h2>
+        <p><span class="en">The founder of Hansol CPA worked as an IRS Revenue Agent, the IRS employee who examines tax returns. That work shows which positions hold up under examination, which records an examiner asks for, and where returns usually go wrong.</span><span class="ko">한솔회계법인 대표는 IRS에서 Revenue Agent로 일했습니다. Revenue Agent는 세금보고서를 조사하는 IRS 직원입니다. 이 경험으로 어떤 세무 처리가 조사에서 인정되는지, 조사관이 어떤 증빙을 요구하는지, 세금보고서가 주로 어디에서 잘못되는지를 압니다.</span></p>
+        <p><span class="en">We use that knowledge in two ways: plans are built on positions we can document, and clients who receive an IRS letter get advice from someone who knows the process from the inside.</span><span class="ko">이 지식을 두 가지로 활용합니다. 첫째, 증빙으로 입증할 수 있는 처리만으로 플랜을 만듭니다. 둘째, IRS 통지서를 받은 고객에게 절차를 내부에서 경험한 사람이 자문합니다.</span></p>
+        <p style="font-size:13.5px;color:var(--gray)"><span class="en">Former IRS employment does not mean any special access to or influence with the IRS.</span><span class="ko">IRS 근무 경력이 IRS에 대한 특별한 접근권이나 영향력을 뜻하지는 않습니다.</span></p>
+      </div>
+      <ul class="points">
+        <li><b><span class="en">A boutique practice</span><span class="ko">1인 부티크 회계법인</span></b><span><span class="en">The CPA you speak with is the CPA who does the work.</span><span class="ko">상담하는 회계사가 실제 업무를 수행합니다.</span></span></li>
+        <li><b><span class="en">Automated paperwork</span><span class="ko">서류 절차 자동화</span></b><span><span class="en">Intake, document requests, scheduling and billing run online, so call time is spent on your tax questions.</span><span class="ko">접수, 서류 요청, 예약, 결제를 온라인으로 처리하여 통화 시간은 세무 상담에만 씁니다.</span></span></li>
+        <li><b><span class="en">Flat fees in writing</span><span class="ko">서면으로 확정하는 정액 수임료</span></b><span><span class="en">You approve the fee before work begins.</span><span class="ko">업무 시작 전에 수임료를 확인하고 동의합니다.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2><span class="en">Annual plans, flat fees</span><span class="ko">연간 플랜, 정액 수임료</span></h2>
+        <p><span class="en">Start with a review, then choose a yearly plan. Each plan includes your tax return.</span><span class="ko">리뷰로 시작한 뒤 연간 플랜을 선택합니다. 모든 플랜에 세금보고가 포함됩니다.</span></p>
+      </div>
+      <div class="entry">
+        <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b><span class="en">Tax Return Review</span><span class="ko">세금보고서 리뷰</span></b><small><span class="en">Last year's return checked for missed savings and audit exposure. Credited toward any plan.</span><span class="ko">작년 세금보고서에서 놓친 절세 항목과 감사 위험을 점검합니다. 플랜 계약 시 전액 차감.</span></small></div><span class="p">$__P_REVIEW__</span></a>
+        <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b><span class="en">IRS Notice Review</span><span class="ko">IRS 통지서 리뷰</span></b><small><span class="en">What the letter means, what to send and by when. Credited toward audit advisory.</span><span class="ko">통지서의 의미, 보낼 서류, 기한을 정리합니다. 감사 자문 계약 시 전액 차감.</span></small></div><span class="p">$__P_NOTICE__</span></a>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Core</h3>
+          <p class="who"><span class="en">Salary and investment income, one household.</span><span class="ko">급여와 투자 소득이 있는 한 가구.</span></p>
+          <div class="price"><small><span class="en">from </span></small>$__P_CORE__<small><span class="ko"> 부터</span></small></div>
+          <p class="per"><span class="en">per year</span><span class="ko">연간</span></p>
+          <ul>
+            <li><span class="en">Federal and state individual tax return</span><span class="ko">연방·주 개인 세금보고</span></li>
+            <li><span class="en">Year-end planning memo</span><span class="ko">연말 절세 메모</span></li>
+            <li><span class="en">Withholding and estimated tax check</span><span class="ko">원천징수·예정납부 점검</span></li>
+            <li><span class="en">One planning call</span><span class="ko">플랜 상담 통화 1회</span></li>
+          </ul>
+          <a href="#inquiry" class="btn btn-ghost" data-plan="core" data-svc="filing"><span class="en">Choose Core</span><span class="ko">Core 선택</span></a>
+        </div>
+        <div class="tier rec">
+          <div class="tag"><span class="en">Recommended</span><span class="ko">추천</span></div>
+          <h3>Wealth</h3>
+          <p class="who"><span class="en">Business owners, landlords, stock compensation, K-1 investors.</span><span class="ko">사업주, 임대인, 주식 보상 수령자, K-1 투자자.</span></p>
+          <div class="price"><small><span class="en">from </span></small>$__P_WEALTH__<small><span class="ko"> 부터</span></small></div>
+          <p class="per"><span class="en">per year</span><span class="ko">연간</span></p>
+          <ul>
+            <li><span class="en">Everything in Core</span><span class="ko">Core의 모든 항목</span></li>
+            <li><span class="en">Written annual tax plan</span><span class="ko">연간 서면 절세 플랜</span></li>
+            <li><span class="en">Investment tax review before major transactions</span><span class="ko">주요 거래 전 투자 세무 검토</span></li>
+            <li><span class="en">Mid-year check-in call</span><span class="ko">연중 점검 통화 1회</span></li>
+            <li><span class="en">IRS notice review included</span><span class="ko">IRS 통지서 리뷰 포함</span></li>
+          </ul>
+          <a href="#inquiry" class="btn btn-primary" data-plan="wealth" data-svc="planning"><span class="en">Choose Wealth</span><span class="ko">Wealth 선택</span></a>
+        </div>
+        <div class="tier">
+          <h3>Private Client</h3>
+          <p class="who"><span class="en">Multiple entities, estate and gift planning, cross-border assets.</span><span class="ko">복수 법인, 상속·증여 계획, 해외 자산 보유.</span></p>
+          <div class="price"><small><span class="en">from </span></small>$__P_PRIVATE__<small><span class="ko"> 부터</span></small></div>
+          <p class="per"><span class="en">per year</span><span class="ko">연간</span></p>
+          <ul>
+            <li><span class="en">Everything in Wealth</span><span class="ko">Wealth의 모든 항목</span></li>
+            <li><span class="en">Inheritance and gift tax plan, updated yearly</span><span class="ko">상속·증여세 플랜, 매년 갱신</span></li>
+            <li><span class="en">Quarterly calls</span><span class="ko">분기별 통화</span></li>
+            <li><span class="en">Coordination with your attorney and financial advisor</span><span class="ko">담당 변호사·재무 자문가와 협의</span></li>
+            <li><span class="en">Reply within one business day</span><span class="ko">1영업일 이내 회신</span></li>
+          </ul>
+          <a href="#inquiry" class="btn btn-ghost" data-plan="private" data-svc="estate"><span class="en">Choose Private Client</span><span class="ko">Private Client 선택</span></a>
+        </div>
+      </div>
+      <div class="loyal">
+        <div><b><span class="en">Returning-client rate</span><span class="ko">기존 고객 요금 유지</span></b><span><span class="en">Renew by January 31 and your fee stays at last year's rate if your situation has not changed.</span><span class="ko">1월 31일까지 갱신하면, 상황이 달라지지 않은 경우 작년 수임료를 그대로 적용합니다.</span></span></div>
+        <div><b><span class="en">Automatic renewal</span><span class="ko">자동 갱신</span></b><span><span class="en">Pay online once a year or monthly. A reminder comes before each renewal, and you can cancel before it.</span><span class="ko">연 1회 또는 매월 온라인으로 결제합니다. 갱신 전에 알림을 보내며, 갱신 전에 해지할 수 있습니다.</span></span></div>
+        <div><b><span class="en">Your file carries over</span><span class="ko">자료 이월</span></b><span><span class="en">Each year starts from last year's file, so you only send what changed.</span><span class="ko">매년 전년도 자료에서 시작하므로 달라진 서류만 보내면 됩니다.</span></span></div>
+      </div>
+      <p class="fine"><span class="en">Prices are starting points. The final fee depends on complexity and is agreed in writing before work begins. IRS audit advisory, business, trust and gift tax returns, and foreign account reporting are quoted after the consultation.</span><span class="ko">표시 금액은 시작 가격입니다. 최종 수임료는 업무 복잡도에 따라 달라지며 업무 시작 전에 서면으로 확정합니다. IRS 감사 자문, 사업체·신탁·증여세 신고, 해외 계좌 보고는 상담 후 견적을 드립니다.</span></p>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2><span class="en">How it works</span><span class="ko">진행 절차</span></h2>
+        <p><span class="en">The paperwork is automated. Your time with the CPA is a phone call.</span><span class="ko">서류 절차는 자동으로 처리됩니다. 회계사와는 전화로 상담합니다.</span></p>
+      </div>
+      <div class="steps">
+        <div class="step"><b><span class="en">Answer a short questionnaire</span><span class="ko">짧은 질문지 작성</span></b><span><span class="en">Two minutes, no documents needed yet.</span><span class="ko">2분이면 됩니다. 서류는 아직 필요 없습니다.</span></span><br><em><span class="en">Automatic</span><span class="ko">자동</span></em></div>
+        <div class="step"><b><span class="en">Get your document list</span><span class="ko">준비 서류 목록 수신</span></b><span><span class="en">Based on your answers, you see exactly what to prepare.</span><span class="ko">답변에 맞춰 준비할 서류를 바로 안내합니다.</span></span><br><em><span class="en">Automatic</span><span class="ko">자동</span></em></div>
+        <div class="step"><b><span class="en">Phone consultation</span><span class="ko">전화 상담</span></b><span><span class="en">Book and pay online, then speak with the CPA.</span><span class="ko">온라인으로 예약·결제한 뒤 회계사와 통화합니다.</span></span><br><em><span class="en">With the CPA</span><span class="ko">회계사 직접</span></em></div>
+        <div class="step"><b><span class="en">Engagement and billing</span><span class="ko">계약과 결제</span></b><span><span class="en">Engagement letter, secure upload link and invoice arrive by email.</span><span class="ko">계약서, 보안 업로드 링크, 청구서를 이메일로 받습니다.</span></span><br><em><span class="en">Automatic</span><span class="ko">자동</span></em></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inquiry">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2><span class="en">Inquiry</span><span class="ko">문의하기</span></h2>
+        <p><span class="en">Tell us what you need. You get a list of documents to prepare as soon as you finish.</span><span class="ko">필요한 내용을 알려 주십시오. 작성을 마치면 준비할 서류 목록을 바로 안내합니다.</span></p>
+      </div>
+      <div class="wiz" id="wiz" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="consult" class="consult">
+    <div class="wrap">
+      <h2 class="h2" style="text-align:center"><span class="en">Phone consultation with the CPA</span><span class="ko">회계사 전화 상담</span></h2>
+      <p class="sub"><span class="en">Pay online, then pick a time. The consultation fee is credited toward your fee if you engage us.</span><span class="ko">온라인으로 결제한 뒤 시간을 선택합니다. 계약하시면 상담료를 수임료에서 차감합니다.</span></p>
+      <div class="calls">
+        <div class="call"><b><span class="en">Quick call · 20 minutes</span><span class="ko">간단 상담 · 20분</span></b><div class="p">$__P_CALL20__</div><p class="d"><span class="en">One question or a first look at an IRS letter.</span><span class="ko">질문 한 가지 또는 IRS 통지서 1차 검토.</span></p><a class="btn btn-light" href="#inquiry" data-pay="call20" data-plan="call-20"><span class="en">Book 20 minutes</span><span class="ko">20분 예약</span></a></div>
+        <div class="call"><b><span class="en">Full consultation · 45 minutes</span><span class="ko">종합 상담 · 45분</span></b><div class="p">$__P_CALL45__</div><p class="d"><span class="en">Planning, inheritance and gift, or audit strategy.</span><span class="ko">절세 플랜, 상속·증여, 감사 대응 전략.</span></p><a class="btn btn-light" href="#inquiry" data-pay="call45" data-plan="call-45"><span class="en">Book 45 minutes</span><span class="ko">45분 예약</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div class="bar"></div><h2><span class="en">Questions</span><span class="ko">자주 묻는 질문</span></h2></div>
+      <div class="faq">
+        <details><summary><span class="en">Do I need to send documents before the call?</span><span class="ko">통화 전에 서류를 보내야 합니까?</span></summary><p><span class="en">No. Have them at hand for the call. After you engage us, you receive a secure upload link. Please do not email tax documents or your Social Security number.</span><span class="ko">아닙니다. 통화할 때 옆에 두시면 됩니다. 계약 후 보안 업로드 링크를 보내 드립니다. 세무 서류나 사회보장번호(SSN)는 이메일로 보내지 마십시오.</span></p></details>
+        <details><summary><span class="en">I received an IRS letter. What should I do first?</span><span class="ko">IRS 통지서를 받았습니다. 무엇부터 해야 합니까?</span></summary><p><span class="en">Check the response deadline on the letter and do not ignore it. Start an inquiry and choose "IRS audit or notice". Letters with a deadline within 30 days are flagged for first review.</span><span class="ko">통지서의 회신 기한을 확인하고, 통지서를 방치하지 마십시오. 문의하기에서 "IRS 감사·통지서 대응"을 선택해 주십시오. 기한이 30일 이내인 건은 우선 검토 대상으로 표시됩니다.</span></p></details>
+        <details><summary><span class="en">Do you give investment advice?</span><span class="ko">투자 자문도 합니까?</span></summary><p><span class="en">No. We advise on the tax results of investment decisions. We do not recommend securities or manage money, and we work alongside your financial advisor.</span><span class="ko">아닙니다. 투자 결정에 따르는 세금 결과를 자문합니다. 종목을 추천하거나 자산을 운용하지 않으며, 고객의 재무 자문가와 함께 일합니다.</span></p></details>
+        <details><summary><span class="en">Do you serve clients outside Georgia?</span><span class="ko">조지아주 밖의 고객도 받습니까?</span></summary><p><span class="en">Yes. Consultations are by phone and documents are exchanged online.</span><span class="ko">예. 상담은 전화로 하고 서류는 온라인으로 주고받습니다.</span></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="contact">
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div><h4><span class="en">Email</span><span class="ko">이메일</span></h4><a href="mailto:hansolcpa@gmail.com">hansolcpa@gmail.com</a></div>
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></div><h4><span class="en">Phone</span><span class="ko">전화</span></h4><a href="tel:+17702321864">(770) 232-1864</a></div>
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4><span class="en">Office</span><span class="ko">사무실</span></h4><a href="https://www.google.com/maps/search/?api=1&query=3235+Satellite+Blvd+NW+Bldg+400+Suite+300+Duluth+GA+30096" target="_blank" rel="noopener">3235 Satellite Blvd NW<br>Bldg 400, Suite 300<br>Duluth, GA 30096</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="news" id="newsletter">
+  <div class="wrap">
+    <div>
+      <h2><span class="en">Tax planning newsletter</span><span class="ko">절세 뉴스레터</span></h2>
+      <p><span class="en">Planning ideas and IRS updates for high-income households. A few times a year.</span><span class="ko">고소득 가구를 위한 절세 아이디어와 IRS 소식을 연 몇 차례 보내 드립니다.</span></p>
+    </div>
+    <div>
+      <form id="newsForm" novalidate>
+        <input type="email" id="newsEmail" required autocomplete="email" aria-label="Email" placeholder="you@example.com">
+        <input class="hp" type="text" id="newsHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-light" type="submit"><span class="en">Subscribe</span><span class="ko">구독하기</span></button>
+      </form>
+      <div class="msg" id="newsMsg" role="status"></div>
+      <div class="tiny"><span class="en">Unsubscribe with one click from any email.</span><span class="ko">모든 이메일에서 클릭 한 번으로 수신 거부할 수 있습니다.</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fb"><img src="data:image/png;base64,__MARK__" alt="">Hansol CPA LLC · 한솔회계법인</div>
+      <small>The information on this website is general and is not tax, legal, accounting or investment advice for your situation. Contacting us or paying for a consultation does not create an ongoing client relationship until an engagement letter is signed. Hansol CPA does not provide legal services or investment advisory services.</small>
+    </div>
+    <div>© <span id="yr">2026</span> Hansol CPA LLC</div>
+  </div>
+</footer>
+
+<script>
+{
+  const CONFIG = {
+    api: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/intake",
+    // Stripe payment links. While empty, the booking buttons open the inquiry form instead.
+    pay: { call20: "", call45: "" }
+  };
+  const RULES = __RULES__;
+  const T = {
+    en: { s1: "What do you need help with?", s1h: "Choose one.", s2: "A few questions", s2h: "Your answers decide which documents we ask for.", s3: "Your contact details", s3h: "We reply to the email you enter here.",
+      many: "choose all that apply", name: "Full name", email: "Email", phone: "Phone (optional)", msg: "Anything we should know? (optional)",
+      consent: "I understand this inquiry does not create a client relationship, and I agree to be contacted about it.",
+      next: "Next", back: "Back", send: "Submit inquiry", sending: "Sending…",
+      eSvc: "Please choose one.", eQ: "Please answer each question.", eName: "Please enter your name.", eEmail: "Please enter a valid email address.", eConsent: "Please tick the box to continue.",
+      okT: "Inquiry received.", okB: "Here is what to prepare before your call.", urgent: "Your deadline is close, so this inquiry is marked for first review.",
+      failT: "We could not record your inquiry.", failB: "Your document list is below. Please email hansolcpa@gmail.com so we can follow up.",
+      rate: "Too many attempts. Please try again in an hour or email hansolcpa@gmail.com.",
+      docs: "Documents to prepare", none: "No documents are needed yet. We will go over your situation on the call.",
+      secure: "Please do not email tax documents or your Social Security number. A secure upload link is sent after engagement.",
+      book: "Book a phone consultation", again: "Start another inquiry", plan: "Selected", nOk: "You are subscribed. Thank you.", nBad: "Please enter a valid email address.", nFail: "We could not subscribe you. Please try again later." },
+    ko: { s1: "어떤 도움이 필요하십니까?", s1h: "하나를 선택해 주십시오.", s2: "몇 가지 질문", s2h: "답변에 따라 요청할 서류가 정해집니다.", s3: "연락처", s3h: "입력하신 이메일로 회신합니다.",
+      many: "해당 항목 모두 선택", name: "성함", email: "이메일", phone: "전화번호 (선택)", msg: "미리 알려 주실 내용 (선택)",
+      consent: "이 문의만으로는 고객 관계가 성립하지 않음을 이해하며, 문의와 관련한 연락을 받는 데 동의합니다.",
+      next: "다음", back: "이전", send: "문의 제출", sending: "전송 중…",
+      eSvc: "하나를 선택해 주십시오.", eQ: "모든 질문에 답해 주십시오.", eName: "성함을 입력해 주십시오.", eEmail: "올바른 이메일 주소를 입력해 주십시오.", eConsent: "계속하려면 동의란에 체크해 주십시오.",
+      okT: "문의를 접수했습니다.", okB: "통화 전에 아래 서류를 준비해 주십시오.", urgent: "기한이 임박하여 우선 검토 대상으로 표시했습니다.",
+      failT: "문의를 저장하지 못했습니다.", failB: "준비 서류 목록은 아래와 같습니다. 후속 연락을 위해 hansolcpa@gmail.com 으로 이메일을 보내 주십시오.",
+      rate: "시도 횟수가 많습니다. 1시간 뒤 다시 시도하시거나 hansolcpa@gmail.com 으로 이메일을 보내 주십시오.",
+      docs: "준비할 서류", none: "아직 필요한 서류는 없습니다. 통화에서 상황을 함께 살펴보겠습니다.",
+      secure: "세무 서류나 사회보장번호(SSN)는 이메일로 보내지 마십시오. 계약 후 보안 업로드 링크를 보내 드립니다.",
+      book: "전화 상담 예약", again: "새 문의 작성", plan: "선택 항목", nOk: "구독이 완료되었습니다. 감사합니다.", nBad: "올바른 이메일 주소를 입력해 주십시오.", nFail: "구독을 처리하지 못했습니다. 잠시 후 다시 시도해 주십시오." }
+  };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const body = document.body, langBtn = document.getElementById("langBtn"), wiz = document.getElementById("wiz");
+  const st = { step: 1, service: "", plan: "", answers: {}, name: "", email: "", phone: "", message: "", consent: false, err: "", done: null, busy: false };
+  let lang = "en";
+  const t = k => T[lang][k];
+
+  const setLang = l => {
+    lang = l; body.className = "lang-" + l; document.documentElement.lang = l;
+    langBtn.textContent = l === "en" ? "한국어" : "English";
+    try { localStorage.setItem("hansol-lang", l); } catch (e) {}
+    render();
+  };
+
+  const post = async payload => {
+    const r = await fetch(CONFIG.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const j = await r.json().catch(() => ({}));
+    return { status: r.status, ok: r.ok && j.ok, data: j };
+  };
+
+  const localDocs = () => {
+    const docs = [...(RULES.base[st.service] || [])]; let urgent = false;
+    for (const q of RULES.questions[st.service] || []) for (const o of q.opts) if ((st.answers[q.id] || []).includes(o.v)) {
+      if (o.urgent) urgent = true;
+      for (const d of o.docs) if (!docs.includes(d)) docs.push(d);
+    }
+    return { docs, urgent };
+  };
+
+  const save = () => { // keep typed values when the form re-renders
+    for (const id of ["name", "email", "phone", "message"]) { const el = document.getElementById("f_" + id); if (el) st[id] = el.value; }
+    const c = document.getElementById("f_consent"); if (c) st.consent = c.checked;
+  };
+
+  function render() {
+    const prog = `<div class="prog">${[1, 2, 3].map(i => `<i class="${st.step >= i || st.done ? "on" : ""}"></i>`).join("")}</div>`;
+    const planNote = st.plan ? `<p class="hint">${esc(t("plan"))}: <b>${esc(st.plan)}</b></p>` : "";
+    if (st.done) {
+      const d = st.done, list = d.docs.map(k => `<li>${esc(RULES.docs[k][lang])}</li>`).join("");
+      wiz.innerHTML = prog + `<div class="result">
+        ${d.saved ? `<div class="ok"><b>${esc(t("okT"))}</b> ${esc(d.docs.length ? t("okB") : "")}${d.urgent ? "<br>" + esc(t("urgent")) : ""}</div>`
+                  : `<div class="warn"><b>${esc(t("failT"))}</b> ${esc(d.rate ? t("rate") : t("failB"))}</div>`}
+        <h3>${esc(t("docs"))}</h3>
+        ${list ? `<ol>${list}</ol>` : `<p class="hint">${esc(t("none"))}</p>`}
+        <p class="secure">${esc(t("secure"))}</p>
+        <div class="wnav"><button class="btn btn-ghost" id="again">${esc(t("again"))}</button><a class="btn btn-primary" href="#consult">${esc(t("book"))}</a></div></div>`;
+      document.getElementById("again").onclick = () => { Object.assign(st, { step: 1, service: "", plan: "", answers: {}, message: "", consent: false, done: null, err: "" }); render(); };
+      return;
+    }
+    let h = prog;
+    if (st.step === 1) {
+      h += `<h3>${esc(t("s1"))}</h3><p class="hint">${esc(t("s1h"))}</p>${planNote}<div class="opts">` +
+        Object.keys(RULES.services).map(k => `<label class="opt"><input type="radio" name="svc" value="${k}" ${st.service === k ? "checked" : ""}>${esc(RULES.services[k][lang])}</label>`).join("") + `</div>`;
+    } else if (st.step === 2) {
+      h += `<h3>${esc(t("s2"))}</h3><p class="hint">${esc(t("s2h"))}</p>` + RULES.questions[st.service].map(q =>
+        `<p class="q">${esc(q[lang])}${q.multi ? `<small>(${esc(t("many"))})</small>` : ""}</p><div class="opts">` +
+        q.opts.map(o => `<label class="opt"><input type="${q.multi ? "checkbox" : "radio"}" name="q_${q.id}" value="${o.v}" ${(st.answers[q.id] || []).includes(o.v) ? "checked" : ""}>${esc(o[lang])}</label>`).join("") + `</div>`).join("");
+    } else {
+      h += `<h3>${esc(t("s3"))}</h3><p class="hint">${esc(t("s3h"))}</p>
+        <div class="two"><div class="field"><label for="f_name">${esc(t("name"))}</label><input id="f_name" autocomplete="name" maxlength="120" value="${esc(st.name)}"></div>
+        <div class="field"><label for="f_email">${esc(t("email"))}</label><input id="f_email" type="email" autocomplete="email" maxlength="200" value="${esc(st.email)}"></div></div>
+        <div class="field"><label for="f_phone">${esc(t("phone"))}</label><input id="f_phone" type="tel" autocomplete="tel" maxlength="40" value="${esc(st.phone)}"></div>
+        <div class="field"><label for="f_message">${esc(t("msg"))}</label><textarea id="f_message" rows="3" maxlength="2000">${esc(st.message)}</textarea></div>
+        <input class="hp" type="text" id="f_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" id="f_consent" ${st.consent ? "checked" : ""}><span>${esc(t("consent"))}</span></label>`;
+    }
+    h += `<div class="err" role="alert">${esc(st.err)}</div><div class="wnav">
+      ${st.step > 1 ? `<button class="btn btn-ghost" id="back" ${st.busy ? "disabled" : ""}>${esc(t("back"))}</button>` : "<span></span>"}
+      <button class="btn btn-primary" id="next" ${st.busy ? "disabled" : ""}>${esc(st.busy ? t("sending") : st.step === 3 ? t("send") : t("next"))}</button></div>`;
+    wiz.innerHTML = h;
+    wiz.querySelectorAll("input[name=svc]").forEach(i => i.onchange = () => { st.service = i.value; st.answers = {}; });
+    wiz.querySelectorAll("input[name^=q_]").forEach(i => i.onchange = () => {
+      const id = i.name.slice(2);
+      st.answers[id] = [...wiz.querySelectorAll(`input[name="${i.name}"]:checked`)].map(x => x.value);
+    });
+    const back = document.getElementById("back");
+    if (back) back.onclick = () => { save(); st.err = ""; st.step = st.step === 3 && !RULES.questions[st.service].length ? 1 : st.step - 1; render(); };
+    document.getElementById("next").onclick = advance;
+  }
+
+  async function advance() {
+    save(); st.err = "";
+    if (st.step === 1) {
+      if (!st.service) st.err = t("eSvc"); else st.step = RULES.questions[st.service].length ? 2 : 3;
+      return render();
+    }
+    if (st.step === 2) {
+      if (RULES.questions[st.service].some(q => !(st.answers[q.id] || []).length)) st.err = t("eQ"); else st.step = 3;
+      return render();
+    }
+    if (st.name.trim().length < 2) st.err = t("eName");
+    else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(st.email.trim())) st.err = t("eEmail");
+    else if (!st.consent) st.err = t("eConsent");
+    if (st.err) return render();
+    const hp = document.getElementById("f_website").value;
+    st.busy = true; render();
+    const local = localDocs();
+    let res = null;
+    try {
+      res = await post({ type: "lead", lang, name: st.name.trim(), email: st.email.trim(), phone: st.phone.trim(), service: st.service, plan: st.plan, answers: st.answers, message: st.message.trim(), website: hp });
+    } catch (e) {}
+    st.busy = false;
+    st.done = res && res.ok ? { saved: true, docs: res.data.docs || local.docs, urgent: !!res.data.urgent }
+                            : { saved: false, rate: !!res && res.status === 429, docs: local.docs, urgent: local.urgent };
+    render();
+    document.getElementById("inquiry").scrollIntoView();
+  }
+
+  // Service cards, plan buttons and booking buttons preselect the inquiry form.
+  document.querySelectorAll("[data-svc],[data-plan],[data-pay]").forEach(a => a.addEventListener("click", e => {
+    const link = CONFIG.pay[a.dataset.pay || ""];
+    if (link) { e.preventDefault(); location.href = link; return; }
+    if (st.done) Object.assign(st, { done: null, answers: {}, consent: false });
+    if (a.dataset.plan) st.plan = a.dataset.plan;
+    if (a.dataset.svc && a.dataset.svc !== st.service) { st.service = a.dataset.svc; st.answers = {}; }
+    st.step = 1; st.err = ""; render();
+  }));
+
+  const nf = document.getElementById("newsForm"), nm = document.getElementById("newsMsg");
+  nf.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = document.getElementById("newsEmail").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { nm.textContent = t("nBad"); return; }
+    nm.textContent = "…";
+    let ok = false;
+    try { ok = (await post({ type: "newsletter", lang, email, website: document.getElementById("newsHp").value })).ok; } catch (err) {}
+    nm.textContent = ok ? t("nOk") : t("nFail");
+    if (ok) nf.reset();
+  });
+
+  langBtn.addEventListener("click", () => { save(); setLang(lang === "en" ? "ko" : "en"); });
+  let saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
+  setLang(saved || ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en"));
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
