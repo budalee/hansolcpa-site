@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hansol CPA — Design candidate C: Two Languages, One Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--celadon:#dfe9e3;--paper:#f9fbf9;--indigo:#1b2a4a;--seal:#c4382c;--rule:#9db7aa;--soft:#4c5a70}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--celadon);color:var(--indigo);font:400 18px/1.62 "Source Serif 4",Georgia,serif;-webkit-text-size-adjust:100%}
+[lang=ko]{font-family:"Gowun Batang","Source Serif 4",serif;line-height:1.8;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
+.page{max-width:1120px;margin:0 auto;padding:0 22px}
+/* the spine: one rule down the middle of the page, English on its left, Korean on its right */
+.pair{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.pair>*{padding:0 clamp(18px,3.4vw,46px)}
+.pair>:first-child{padding-left:0}
+.pair>[lang=ko]{padding-right:0;border-left:1px solid var(--rule)}
+nav{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule);font-size:16px}
+nav b{font-weight:600;font-size:19px}
+nav a{text-decoration:none;border-bottom:1px solid var(--indigo)}
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(36px,6vw,80px)}
+.hero h1{margin:0;font-weight:400;font-size:clamp(28px,3.7vw,50px);line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
+.hero h1[lang=ko]{font-weight:700;font-size:clamp(25px,3.2vw,43px);line-height:1.42;letter-spacing:-.02em}
+.hero p{margin:24px 0 0;color:var(--soft);max-width:40ch}
+.seal{position:absolute;left:50%;top:100%;width:clamp(64px,7.4vw,96px);aspect-ratio:1;transform:translate(-50%,-34%) rotate(-5deg);background:var(--seal);color:#fff;display:grid;place-items:center;font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(22px,2.6vw,34px);line-height:1.02;letter-spacing:.02em;border-radius:7px;box-shadow:inset 0 0 0 3px var(--seal),inset 0 0 0 5px rgba(255,255,255,.75);padding:0;z-index:2;animation:press .55s .35s cubic-bezier(.2,.9,.3,1.25) both}
+.seal span{display:block;text-align:center}
+@keyframes press{from{opacity:0;transform:translate(-50%,-34%) rotate(-14deg) scale(1.7)}to{opacity:1}}
+.act{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;background:var(--indigo);color:var(--paper);text-decoration:none;padding:13px 22px;font-size:17px;min-height:48px;border-radius:3px}
+.btn.q{background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1.5px var(--indigo)}
+section{background:var(--paper);margin:0 -22px;padding:clamp(40px,6vw,78px) 22px}
+section.tint{background:transparent}
+.title{padding-bottom:clamp(20px,3vw,36px)}
+.title h2{margin:0;font-weight:400;font-size:clamp(24px,2.7vw,36px);line-height:1.2;letter-spacing:-.01em}
+.title h2[lang=ko]{font-weight:700;font-size:clamp(22px,2.4vw,32px);line-height:1.45}
+.title p{margin:10px 0 0;color:var(--soft)}
+.rows .pair{border-top:1px solid var(--rule)}
+.rows .pair>*{padding-top:18px;padding-bottom:18px}
+.rows h3{margin:0 0 4px;font-size:21px;font-weight:600;line-height:1.3}
+.rows h3[lang=ko]{font-weight:700;font-size:20px}
+.rows p{margin:0;color:var(--soft);font-size:17px}
+.rows .form{font-size:15px;color:var(--indigo);border-bottom:1px solid var(--seal)}
+.prose p{margin:0 0 14px}
+.aside{font-size:16px;color:var(--soft);border-top:1px solid var(--rule);padding-top:14px;margin-top:6px}
+/* fees: the number is the one thing both languages share, so it sits on the spine */
+.fee{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:1px solid var(--rule)}
+.fee>div{padding:18px 0}
+.fee>div:first-child{padding-right:clamp(14px,3vw,40px)}
+.fee>div:last-child{padding-left:clamp(14px,3vw,40px)}
+.fee .n{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;line-height:1;text-align:center;min-width:clamp(120px,15vw,190px);padding:18px 10px;font-variant-numeric:lining-nums}
+.fee .n small{display:block;font-size:14px;letter-spacing:0;color:var(--soft);margin-top:6px}
+.fee.rec .n{color:var(--seal)}
+.fee h3{margin:0 0 3px;font-size:20px;font-weight:600}
+.fee h3[lang=ko],.fee div[lang=ko] h3{font-weight:700}
+.fee p{margin:0;font-size:16.5px;color:var(--soft)}
+.steps{counter-reset:s}
+.steps .pair{counter-increment:s}
+.steps .pair>:first-child h3::before{content:counter(s) ". "}
+.steps .pair>:last-child h3::before{content:counter(s) ". "}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:18px}
+.contact dt{color:var(--soft)}.contact dd{margin:0}
+footer{padding:26px 0 44px;font-size:14.5px;color:var(--soft)}
+@media (max-width:760px){
+ body{font-size:17px}
+ .pair{grid-template-columns:1fr}
+ .pair>*{padding-left:0!important;padding-right:0!important}
+ .pair>[lang=ko]{border-left:0;border-top:1px dashed var(--rule);padding-top:16px;margin-top:16px}
+ .rows .pair>[lang=ko]{padding-top:10px;margin-top:0;border-top:0;padding-bottom:18px}
+ .rows .pair>:first-child{padding-bottom:0}
+ .seal{left:auto;right:0;top:0;transform:translate(0,-10%) rotate(-5deg)}
+ @keyframes press{from{opacity:0;transform:translate(0,-10%) rotate(-14deg) scale(1.7)}to{opacity:1}}
+ .hero .pair>:first-child{padding-right:84px!important}
+ .fee{grid-template-columns:1fr auto;column-gap:14px}
+ .fee>div:first-child{grid-column:1;padding:16px 0 0}
+ .fee .n{grid-column:2;grid-row:1 / span 2;text-align:right;min-width:0;padding:16px 0}
+ .fee>div:last-child{grid-column:1;padding:4px 0 16px}
+}
+@media (prefers-reduced-motion:reduce){.seal{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav><b>Hansol CPA</b><span lang="ko"><b>한솔회계법인</b></span><a href="#inquiry">Inquiry <span lang="ko">문의하기</span></a></nav>
+
+  <header class="hero">
+    <div class="pair">
+      <div>
+        <h1>Tax planning from a Certified Public Accountant and former IRS Revenue Agent who knows both sides: clients and government.</h1>
+        <p>Hansol CPA plans taxes for high-income and high-net-worth individuals: income tax, inheritance and gift tax, and the tax side of investment decisions.</p>
+        <div class="act"><a class="btn" href="#inquiry">Start a 2-minute inquiry</a><a class="btn q" href="#fees">Book a phone consultation</a></div>
+      </div>
+      <div lang="ko">
+        <h1 lang="ko">고객과 정부, 양쪽을 모두 아는 공인회계사이자 전 IRS Revenue Agent가 절세 플랜을 설계합니다.</h1>
+        <p>여섯 가지 전문 분야와 그에 따른 세금보고를 담당합니다. 두 언어로 상담합니다.</p>
+        <div class="act"><a class="btn" href="#inquiry">2분 문의 시작하기</a><a class="btn q" href="#fees">전화 상담 예약</a></div>
+      </div>
+      <div class="seal" aria-hidden="true"><span>한<br>솔</span></div>
+    </div>
+  </header>
+
+  <section id="korea">
+    <div class="pair title">
+      <div><h2>For families between the U.S. and Korea</h2><p>The U.S. tax questions that come up most when money, property or family is in both countries.</p></div>
+      <div lang="ko"><h2 lang="ko">한국과 미국에 걸친 가족을 위한 세무</h2><p>돈, 부동산, 가족이 두 나라에 걸쳐 있을 때 자주 생기는 미국 세금 문제입니다.</p></div>
+    </div>
+    <div class="rows">
+      <div class="pair"><div><h3>Accounts in Korea</h3><p>Reporting Korean bank and brokerage accounts. <span class="form">FBAR, Form 8938</span></p></div><div lang="ko"><h3 lang="ko">한국 내 계좌</h3><p>한국 은행·증권 계좌의 미국 신고. <span class="form">FBAR, Form 8938</span></p></div></div>
+      <div class="pair"><div><h3>Gifts from family in Korea</h3><p>When a gift from a parent in Korea must be reported. <span class="form">Form 3520</span></p></div><div lang="ko"><h3 lang="ko">한국 가족에게 받은 증여</h3><p>한국 부모님께 받은 증여를 미국에 신고해야 하는 경우. <span class="form">Form 3520</span></p></div></div>
+      <div class="pair"><div><h3>Inheritance from Korea</h3><p>U.S. reporting and tax basis for property inherited from Korea.</p></div><div lang="ko"><h3 lang="ko">한국에서 받는 상속</h3><p>한국에서 상속받은 재산의 미국 신고와 취득가액.</p></div></div>
+      <div class="pair"><div><h3>Selling property in Korea</h3><p>U.S. tax on the sale of a home or land in Korea.</p></div><div lang="ko"><h3 lang="ko">한국 부동산 매각</h3><p>한국 주택·토지를 팔 때의 미국 세금.</p></div></div>
+      <div class="pair"><div><h3>Income taxed in both countries</h3><p>Claiming a foreign tax credit for Korean tax paid on the same income.</p></div><div lang="ko"><h3 lang="ko">양국에서 과세되는 소득</h3><p>같은 소득에 낸 한국 세금의 외국납부세액공제.</p></div></div>
+      <div class="pair"><div><h3>Moving between the countries</h3><p>Tax residency and filing in the year you move.</p></div><div lang="ko"><h3 lang="ko">양국 간 이주</h3><p>이주한 해의 세법상 거주자 판정과 세금보고.</p></div></div>
+    </div>
+    <div class="pair"><p class="aside">We advise on U.S. tax. For Korean tax and law, we work alongside your advisor in Korea.</p><p class="aside" lang="ko">한솔회계법인은 미국 세무를 자문합니다. 한국 세무·법률은 고객의 한국 자문가와 협력합니다.</p></div>
+  </section>
+
+  <section class="tint" id="services">
+    <div class="pair title">
+      <div><h2>What we do</h2><p>Six areas of focus, plus the tax returns that go with them.</p></div>
+      <div lang="ko"><h2 lang="ko">업무 분야</h2><p>여섯 가지 전문 분야와 그에 따른 세금보고를 담당합니다.</p></div>
+    </div>
+    <div class="rows">
+      <div class="pair"><div><h3>Tax Planning for High-Net-Worth Individuals</h3><p>A written plan made before year-end, while choices are still open.</p></div><div lang="ko"><h3 lang="ko">고액자산가 절세 플랜</h3><p>선택지가 남아 있는 연말 이전에 서면 플랜을 만듭니다.</p></div></div>
+      <div class="pair"><div><h3>Inheritance &amp; Gift Tax Planning</h3><p>The tax side of passing wealth to the next generation.</p></div><div lang="ko"><h3 lang="ko">상속·증여세 플랜</h3><p>다음 세대로 자산을 이전할 때의 세금을 계획합니다.</p></div></div>
+      <div class="pair"><div><h3>Investment Tax Consulting</h3><p>What a purchase, sale or exchange will cost in tax, before you sign.</p></div><div lang="ko"><h3 lang="ko">투자 세무 컨설팅</h3><p>매입·매각·교환 계약 전에 세금이 얼마인지 계산합니다.</p></div></div>
+      <div class="pair"><div><h3>IRS Audit Consulting &amp; Advisory</h3><p>Advice from someone who has conducted IRS examinations.</p></div><div lang="ko"><h3 lang="ko">IRS 감사 대응 자문</h3><p>IRS 세무조사를 직접 수행했던 회계사가 자문합니다.</p></div></div>
+      <div class="pair"><div><h3>Nonprofit &amp; Tax-Exempt Services</h3><p>From the exemption application to the annual return, and help when the IRS asks questions.</p></div><div lang="ko"><h3 lang="ko">비영리단체·면세 서비스</h3><p>면세 신청부터 매년 신고, IRS 문의 대응까지 돕습니다.</p></div></div>
+      <div class="pair"><div><h3>Business Entity Setup</h3><p>Choose the entity that fits your taxes, register it in Georgia and get your EIN.</p></div><div lang="ko"><h3 lang="ko">사업체 설립 등록</h3><p>세금에 맞는 법인 형태를 정하고, 조지아주에 등록하고, EIN을 받습니다.</p></div></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="pair title">
+      <div><h2>Why IRS experience matters</h2></div>
+      <div lang="ko"><h2 lang="ko">IRS 경력이 중요한 이유</h2></div>
+    </div>
+    <div class="pair prose">
+      <div><p>The founder of Hansol CPA worked as an IRS Revenue Agent, the IRS employee who examines tax returns. That work gave direct experience with how examinations are conducted and what records examiners request.</p><p>We use that experience in two ways: plans are built on positions we can document, and clients who receive an IRS letter get advice from a CPA who has worked on IRS examinations.</p><p class="aside">Former IRS employment does not mean any special access to or influence with the IRS.</p></div>
+      <div lang="ko"><p>한솔회계법인 대표는 IRS에서 Revenue Agent로 일했습니다. Revenue Agent는 세금보고서를 조사하는 IRS 직원입니다. 이 업무를 통해 세무조사가 어떻게 진행되고 조사관이 어떤 증빙을 요구하는지 직접 경험했습니다.</p><p>이 경험을 두 가지로 활용합니다. 첫째, 증빙으로 입증할 수 있는 처리만으로 플랜을 만듭니다. 둘째, IRS 통지서를 받은 고객에게 IRS 세무조사 업무를 수행한 경험이 있는 회계사가 자문합니다.</p><p class="aside">IRS 근무 경력이 IRS에 대한 특별한 접근권이나 영향력을 뜻하지는 않습니다.</p></div>
+    </div>
+  </section>
+
+  <section class="tint" id="fees">
+    <div class="pair title">
+      <div><h2>Annual plans, flat fees</h2><p>Start with a review, then choose a yearly plan. Each plan includes your tax return.</p></div>
+      <div lang="ko"><h2 lang="ko">연간 플랜, 정액 수임료</h2><p>리뷰로 시작한 뒤 연간 플랜을 선택합니다. 모든 플랜에 세금보고가 포함됩니다.</p></div>
+    </div>
+    <div class="fee"><div><h3>Tax Return Review</h3><p>Last year's return checked for missed savings and audit exposure.</p></div><div class="n">$149</div><div lang="ko"><h3>세금보고서 리뷰</h3><p>작년 세금보고서에서 놓친 절세 항목과 감사 위험을 점검합니다.</p></div></div>
+    <div class="fee"><div><h3>IRS Notice Review</h3><p>What the letter means, what to send and by when.</p></div><div class="n">$149</div><div lang="ko"><h3>IRS 통지서 리뷰</h3><p>통지서의 의미, 보낼 서류, 기한을 정리합니다.</p></div></div>
+    <div class="fee"><div><h3>Core</h3><p>Salary and investment income, one household.</p></div><div class="n">$950<small>from, per year / 연간</small></div><div lang="ko"><h3>Core</h3><p>급여와 투자 소득이 있는 한 가구.</p></div></div>
+    <div class="fee rec"><div><h3>Wealth, recommended</h3><p>Business owners, landlords, stock compensation, K-1 investors.</p></div><div class="n">$2,800<small>from, per year / 연간</small></div><div lang="ko"><h3>Wealth, 추천</h3><p>사업주, 임대인, 주식 보상 수령자, K-1 투자자.</p></div></div>
+    <div class="fee"><div><h3>Private Client</h3><p>Multiple entities, estate and gift planning, cross-border assets.</p></div><div class="n">$6,500<small>from, per year / 연간</small></div><div lang="ko"><h3>Private Client</h3><p>복수 법인, 상속·증여 계획, 해외 자산 보유.</p></div></div>
+    <div class="fee"><div><h3>Phone consultation, 20 minutes</h3><p>One question or a first look at an IRS letter.</p></div><div class="n">$90</div><div lang="ko"><h3>간단 상담, 20분</h3><p>질문 한 가지 또는 IRS 통지서 1차 검토.</p></div></div>
+    <div class="fee"><div><h3>Phone consultation, 45 minutes</h3><p>Planning, inheritance and gift, or audit strategy.</p></div><div class="n">$180</div><div lang="ko"><h3>종합 상담, 45분</h3><p>절세 플랜, 상속·증여, 감사 대응 전략.</p></div></div>
+    <div class="pair"><p class="aside">The consultation fee is credited in full if you sign within 60 days.</p><p class="aside" lang="ko">60일 이내에 계약하시면 상담료 전액을 차감합니다.</p></div>
+  </section>
+
+  <section id="how">
+    <div class="pair title">
+      <div><h2>How it works</h2><p>The intake is automated. Your time with the CPA is a phone call.</p></div>
+      <div lang="ko"><h2 lang="ko">진행 절차</h2><p>접수 절차는 자동으로 처리됩니다. 회계사와는 전화로 상담합니다.</p></div>
+    </div>
+    <div class="rows steps">
+      <div class="pair"><div><h3>Answer a short questionnaire</h3><p>Two minutes, no documents needed yet.</p></div><div lang="ko"><h3 lang="ko">짧은 질문지 작성</h3><p>2분이면 됩니다. 서류는 아직 필요 없습니다.</p></div></div>
+      <div class="pair"><div><h3>Get your document list</h3><p>Based on your answers, you see exactly what to prepare.</p></div><div lang="ko"><h3 lang="ko">준비 서류 목록 수신</h3><p>답변에 맞춰 준비할 서류를 바로 안내합니다.</p></div></div>
+      <div class="pair"><div><h3>Phone consultation</h3><p>Confirm a call time, then speak with the CPA.</p></div><div lang="ko"><h3 lang="ko">전화 상담</h3><p>통화 시간을 확정한 뒤 회계사와 통화합니다.</p></div></div>
+      <div class="pair"><div><h3>Engagement and billing</h3><p>You receive an engagement letter and invoice by email.</p></div><div lang="ko"><h3 lang="ko">계약과 결제</h3><p>계약서와 청구서를 이메일로 받습니다.</p></div></div>
+    </div>
+  </section>
+
+  <section class="tint contact" id="inquiry">
+    <div class="pair title">
+      <div><h2>Tell us what you need.</h2><p>You get a list of documents to prepare as soon as you finish.</p><div class="act"><a class="btn" href="#inquiry">Start a 2-minute inquiry</a></div></div>
+      <div lang="ko"><h2 lang="ko">필요한 내용을 알려 주십시오.</h2><p>작성을 마치면 준비할 서류 목록을 바로 안내합니다.</p><div class="act"><a class="btn" href="#inquiry">2분 문의 시작하기</a></div></div>
+    </div>
+    <dl><dt>Email <span lang="ko">이메일</span></dt><dd><a href="mailto:hansolcpa@gmail.com">hansolcpa@gmail.com</a></dd><dt>Phone <span lang="ko">전화</span></dt><dd><a href="tel:+14049416719">(404) 941-6719</a></dd><dt>Office <span lang="ko">사무실</span></dt><dd>4550 N Point Pkwy, Suite 200, Alpharetta, GA 30022</dd></dl>
+  </section>
+  <footer>Hansol CPA LLC <span lang="ko">한솔회계법인</span>. The information on this website is general and is not tax, legal, accounting or investment advice for your situation.</footer>
+</div>
+</body>
+</html>

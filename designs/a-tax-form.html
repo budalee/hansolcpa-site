@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hansol CPA — Design candidate A: The Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--ink:#101820;--field:#e3edf4;--field-deep:#c9dbe7;--muted:#55606b;--stamp:#b4262a;--rule:2px solid var(--ink);--hair:1px solid var(--ink)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eef1f3;color:var(--ink);font:400 16px/1.5 "Public Sans","Noto Sans KR",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.sheet{max-width:1060px;margin:0 auto;background:var(--paper);border-left:var(--hair);border-right:var(--hair)}
+/* form header */
+.head{display:grid;grid-template-columns:150px 1fr 190px;border-bottom:var(--rule)}
+.head>div{padding:14px 16px}
+.formno{border-right:var(--rule);font-size:12px;line-height:1.3}
+.formno b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.head h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.head p{margin:8px 0 0;color:var(--muted);font-size:15px;max-width:58ch}
+.year{border-left:var(--rule);font-size:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.year b{font-size:15px}
+.ko{font-family:"Noto Sans KR",sans-serif}
+/* parts */
+.part{border-bottom:var(--rule)}
+.bar{display:flex;gap:14px;align-items:baseline;background:var(--ink);color:#fff;padding:7px 16px;font-weight:700;font-size:15px}
+.bar span{font-weight:400;opacity:.85}
+.pad{padding:22px 16px}
+/* part I chooser */
+.choose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.opts{border-right:var(--hair);margin:0;padding:0;list-style:none}
+.opts li{border-bottom:var(--hair)}
+.opts li:last-child{border-bottom:0}
+.opts label{display:grid;grid-template-columns:34px 26px 1fr;align-items:center;gap:8px;padding:11px 16px 11px 0;cursor:pointer;min-height:52px}
+.opts .ln{font-weight:700;font-size:13px;text-align:center;align-self:stretch;display:grid;place-items:center;border-right:var(--hair);margin:-11px 0}
+.opts input{appearance:none;width:22px;height:22px;border:2px solid var(--ink);background:#fff;margin:0;display:grid;place-items:center;cursor:pointer}
+.opts input:checked::after{content:"";width:13px;height:7px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-45deg) translateY(-2px)}
+.opts b{display:block;font-weight:700}
+.opts small{color:var(--muted);font-size:13.5px}
+.opts li:has(input:checked){background:var(--field)}
+.answer{background:var(--field);padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+.answer h2{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.15;letter-spacing:-.01em}
+.answer p{margin:0;max-width:52ch}
+.answer ul{margin:0;padding:0;list-style:none;border-top:var(--hair)}
+.answer li{padding:8px 0;border-bottom:1px solid var(--field-deep);font-size:15px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border:2px solid var(--ink);min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+/* field tables */
+.fields{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:var(--hair)}
+.fields div{padding:10px 16px;border-right:var(--hair)}
+.fields div:last-child{border-right:0}
+.fields dt,.lab{font-size:12px;color:var(--muted);margin:0}
+.fields dd{margin:2px 0 0;font-weight:700}
+.two{display:grid;grid-template-columns:1.2fr 1fr}
+.two>*{padding:22px 16px}
+.two>*+*{border-left:var(--hair)}
+.caution{background:var(--field);padding:12px 16px;border-top:var(--hair);font-size:14.5px}
+.stampbox{position:relative}
+.stamp{display:inline-block;border:3px solid var(--stamp);color:var(--stamp);font-weight:800;padding:8px 14px 7px;transform:rotate(-4deg);font-size:15px;line-height:1.15;margin-bottom:16px}
+h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 16px;border-bottom:var(--hair);vertical-align:top;font-weight:400}
+tr:last-child>*{border-bottom:0}
+td.no{width:44px;font-weight:700;font-size:13px;border-right:var(--hair);text-align:center}
+td.ref,td.amt{white-space:nowrap;text-align:right;background:var(--field);border-left:var(--hair);font-weight:700;font-variant-numeric:tabular-nums}
+td.amt{font-size:18px;min-width:128px}
+td.amt small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+td b{display:block}
+details summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:4px}
+details ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{padding:18px 16px;border-right:var(--hair);counter-increment:s}
+.steps li:last-child{border-right:0}
+.steps li::before{content:"Step " counter(s);display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.steps b{display:block;margin-bottom:4px}
+.steps em{font-style:normal;display:inline-block;margin-top:8px;background:var(--field);padding:2px 8px;font-size:12.5px;font-weight:600}
+.sign{display:grid;grid-template-columns:1.3fr 1fr 1fr}
+.sign>div{padding:16px;border-right:var(--hair)}
+.sign>div:last-child{border-right:0}
+.sign .big{font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:4px 0 14px}
+.sign a.v{font-weight:700;font-size:17px;text-decoration:none;border-bottom:2px solid var(--ink)}
+footer{padding:14px 16px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted);padding:12px 16px;border-top:var(--hair);margin:0}
+@media (max-width:760px){
+ .head{grid-template-columns:1fr}.formno{border-right:0;border-bottom:var(--hair);display:flex;justify-content:space-between;align-items:end}.year{border-left:0;border-top:var(--hair);flex-direction:row}
+ .choose,.two,.sign{grid-template-columns:1fr}.opts{border-right:0;border-bottom:var(--hair)}
+ .two>*+*{border-left:0;border-top:var(--hair)}
+ .fields{grid-template-columns:1fr 1fr}.fields div:nth-child(2){border-right:0}.fields div:nth-child(-n+2){border-bottom:var(--hair)}
+ .steps{grid-template-columns:1fr}.steps li{border-right:0;border-bottom:var(--hair)}.steps li:last-child{border-bottom:0}
+ .sign>div{border-right:0;border-bottom:var(--hair)}.sign>div:last-child{border-bottom:0}
+ td.amt{min-width:96px;font-size:16px}th,td{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="head">
+    <div class="formno"><span>Form</span><b>HANSOL</b><span class="ko">한솔회계법인</span></div>
+    <div>
+      <h1>Tax planning from a Certified Public Accountant and former IRS Revenue Agent</h1>
+      <p>Hansol CPA plans taxes for high-income and high-net-worth individuals, advises clients facing an IRS audit, and sets up nonprofits and business entities.</p>
+    </div>
+    <div class="year"><span>Hansol CPA LLC<br><b>Alpharetta, Georgia</b></span><span>Consultation in English or <span class="ko">한국어</span></span></div>
+  </header>
+
+  <section class="part" id="start">
+    <div class="bar">Part I <span>What brings you here? Check one.</span></div>
+    <div class="choose">
+      <ul class="opts" id="opts"></ul>
+      <div class="answer" aria-live="polite">
+        <span class="lab" id="a-lab"></span>
+        <h2 id="a-title"></h2>
+        <p id="a-desc"></p>
+        <ul id="a-list"></ul>
+        <div class="row"><a class="btn" href="#inquiry">Start a 2-minute inquiry</a><a class="btn ghost" href="#fees">Book a phone consultation</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="about">
+    <div class="bar">Part II <span>Who prepares your plan</span></div>
+    <dl class="fields">
+      <div><dt>Firm</dt><dd>Hansol CPA LLC</dd></div>
+      <div><dt>Credential</dt><dd>Licensed CPA</dd></div>
+      <div><dt>Prior employment</dt><dd>IRS Revenue Agent</dd></div>
+      <div><dt>Who you speak with</dt><dd>The CPA, start to finish</dd></div>
+    </dl>
+    <div class="two">
+      <div>
+        <h3>Why IRS experience matters</h3>
+        <p>The founder of Hansol CPA worked as an IRS Revenue Agent, the IRS employee who examines tax returns. That work gave direct experience with how examinations are conducted and what records examiners request.</p>
+        <p>We use that experience in two ways: plans are built on positions we can document, and clients who receive an IRS letter get advice from a CPA who has worked on IRS examinations.</p>
+      </div>
+      <div class="stampbox">
+        <div class="stamp">Examined from<br>both sides</div>
+        <p><b>A boutique practice.</b> The CPA you speak with is the CPA who does the work.</p>
+        <p><b>Automated paperwork.</b> Intake and document requests run online, so call time is spent on your tax questions.</p>
+        <p><b>Flat fees in writing.</b> You approve the fee before work begins.</p>
+      </div>
+    </div>
+    <p class="caution"><b>Caution:</b> Former IRS employment does not mean any special access to or influence with the IRS.</p>
+  </section>
+
+  <section class="part" id="korea">
+    <div class="bar">Part III <span>For families between the U.S. and Korea</span></div>
+    <table>
+      <tr><td class="no">1</td><td><b>Accounts in Korea</b>Reporting Korean bank and brokerage accounts.</td><td class="ref">FBAR, Form 8938</td></tr>
+      <tr><td class="no">2</td><td><b>Gifts from family in Korea</b>When a gift from a parent in Korea must be reported.</td><td class="ref">Form 3520</td></tr>
+      <tr><td class="no">3</td><td><b>Inheritance from Korea</b>U.S. reporting and tax basis for property inherited from Korea.</td><td class="ref"></td></tr>
+      <tr><td class="no">4</td><td><b>Selling property in Korea</b>U.S. tax on the sale of a home or land in Korea.</td><td class="ref"></td></tr>
+      <tr><td class="no">5</td><td><b>Income taxed in both countries</b>Claiming a foreign tax credit for Korean tax paid on the same income.</td><td class="ref"></td></tr>
+      <tr><td class="no">6</td><td><b>Moving between the countries</b>Tax residency and filing in the year you move.</td><td class="ref"></td></tr>
+    </table>
+    <p class="note">We advise on U.S. tax. For Korean tax and law, we work alongside your advisor in Korea.</p>
+  </section>
+
+  <section class="part" id="fees">
+    <div class="bar">Part IV <span>Fee schedule. Annual plans, flat fees.</span></div>
+    <table>
+      <tr><td class="no">1</td><td><b>Tax Return Review</b>Last year's return checked for missed savings and audit exposure. Credited in full toward a plan signed within 60 days.</td><td class="amt">$149</td></tr>
+      <tr><td class="no">2</td><td><b>IRS Notice Review</b>What the letter means, what to send and by when. Credited in full toward audit advisory signed within 60 days.</td><td class="amt">$149</td></tr>
+      <tr><td class="no">3</td><td><b>Core plan</b>Salary and investment income, one household.
+        <details><summary>What is included</summary><ul><li>Federal and state individual tax return</li><li>Year-end planning memo</li><li>Withholding and estimated tax check</li><li>One planning call</li></ul></details></td><td class="amt">$950<small>from, per year</small></td></tr>
+      <tr><td class="no">4</td><td><b>Wealth plan (recommended)</b>Business owners, landlords, stock compensation, K-1 investors.
+        <details><summary>What is included</summary><ul><li>Everything in Core</li><li>Written annual tax plan</li><li>Investment tax review before major transactions</li><li>Mid-year check-in call</li><li>IRS notice review included</li></ul></details></td><td class="amt">$2,800<small>from, per year</small></td></tr>
+      <tr><td class="no">5</td><td><b>Private Client plan</b>Multiple entities, estate and gift planning, cross-border assets.
+        <details><summary>What is included</summary><ul><li>Everything in Wealth</li><li>Inheritance and gift tax plan, updated yearly</li><li>Quarterly calls</li><li>Coordination with your attorney and financial advisor</li><li>Priority replies, usually within one business day</li></ul></details></td><td class="amt">$6,500<small>from, per year</small></td></tr>
+      <tr><td class="no">6</td><td><b>Quick call, 20 minutes</b>One question or a first look at an IRS letter.</td><td class="amt">$90</td></tr>
+      <tr><td class="no">7</td><td><b>Full consultation, 45 minutes</b>Planning, inheritance and gift, or audit strategy.</td><td class="amt">$180</td></tr>
+    </table>
+    <p class="note">Prices are starting fees. The final fee depends on the number of state returns, business and rental schedules, K-1s, foreign reporting forms and prior-year issues, and is agreed in writing before work begins. The consultation fee is credited in full if you sign within 60 days.</p>
+  </section>
+
+  <section class="part" id="how">
+    <div class="bar">Part V <span>How it works</span></div>
+    <ol class="steps">
+      <li><b>Answer a short questionnaire</b>Two minutes, no documents needed yet.<br><em>Automatic</em></li>
+      <li><b>Get your document list</b>Based on your answers, you see exactly what to prepare.<br><em>Automatic</em></li>
+      <li><b>Phone consultation</b>Confirm a call time, then speak with the CPA.<br><em>With the CPA</em></li>
+      <li><b>Engagement and billing</b>You receive an engagement letter and invoice by email.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="inquiry">
+    <div class="bar">Sign here <span>Start your inquiry</span></div>
+    <div class="sign">
+      <div><span class="lab">Inquiry</span><p class="big">Tell us what you need. You get a list of documents to prepare as soon as you finish.</p><a class="btn" href="#start">Start a 2-minute inquiry</a></div>
+      <div><span class="lab">Email</span><p><a class="v" href="mailto:hansolcpa@gmail.com">hansolcpa@gmail.com</a></p><span class="lab">Phone</span><p><a class="v" href="tel:+14049416719">(404) 941-6719</a></p></div>
+      <div><span class="lab">Office</span><p><b>4550 N Point Pkwy, Suite 200<br>Alpharetta, GA 30022</b></p></div>
+    </div>
+  </section>
+  <footer><span>Hansol CPA LLC <span class="ko">한솔회계법인</span></span><span>The information on this website is general and is not tax, legal, accounting or investment advice for your situation.</span></footer>
+</div>
+<script>
+const AREAS=[
+ ["Tax planning","High income and high net worth","Tax Planning for High-Net-Worth Individuals","A written plan made before year-end, while choices are still open.",["Business, rental and stock compensation income","Timing of large sales and retirement","Estimated tax schedule"]],
+ ["Inheritance and gift tax","Passing wealth to the next generation","Inheritance & Gift Tax Planning","The tax side of passing wealth to the next generation.",["Gift and estate tax projections","Gift tax returns (Form 709)","Inheritances and gifts from abroad"]],
+ ["Investment tax","The tax cost before you sign","Investment Tax Consulting","What a purchase, sale or exchange will cost in tax, before you sign.",["Real estate, 1031 exchanges, depreciation","Private funds and K-1 income","Capital gains on concentrated positions"]],
+ ["IRS audit or notice","Notices and examinations","IRS Audit Consulting & Advisory","Advice from someone who has conducted IRS examinations.",["Review of IRS and state notices","Audit preparation and response strategy","Review of returns for audit exposure"]],
+ ["Nonprofit or tax-exempt status","Application, annual filing, IRS audits","Nonprofit & Tax-Exempt Services","From the exemption application to the annual return, and help when the IRS asks questions.",["Tax-exempt status application (Form 1023, 1023-EZ) and consulting","Annual nonprofit returns (Form 990 series)","Nonprofit IRS audit consulting"]],
+ ["Entity setup or registered agent","Georgia registration, EIN, agent service","Business Entity Setup","Choose the entity that fits your taxes, register it in Georgia and get your EIN.",["Entity choice consulting (LLC, S corporation, C corporation)","Georgia entity registration and EIN application","Georgia registered agent service"]]
+];
+const opts=document.getElementById('opts');
+AREAS.forEach((a,i)=>{const li=document.createElement('li');
+ li.innerHTML=`<label><span class="ln">1${'abcdef'[i]}</span><input type="radio" name="area" value="${i}" ${i===0?'checked':''}><span><b>${a[0]}</b><small>${a[1]}</small></span></label>`;opts.appendChild(li);});
+function show(i){const a=AREAS[i];document.getElementById('a-lab').textContent='Line 1'+'abcdef'[i]+' selected';
+ document.getElementById('a-title').textContent=a[2];document.getElementById('a-desc').textContent=a[3];
+ document.getElementById('a-list').innerHTML=a[4].map(x=>`<li>${x}</li>`).join('');}
+opts.addEventListener('change',e=>show(+e.target.value));show(0);
+</script>
+</body>
+</html>
