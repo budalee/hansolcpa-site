@@ -1,0 +1,57 @@
+name: Cloudflare Pages
+
+# Publishes the built site (index.html, favicon.png) to Cloudflare Pages.
+# It does nothing until the repository has the variable CLOUDFLARE_ACCOUNT_ID and the
+# secret CLOUDFLARE_API_TOKEN (permission: Account > Cloudflare Pages > Edit).
+# GitHub Pages keeps serving hansolcpa.com until the domain's DNS is moved; this workflow changes no DNS.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check that index.html matches its sources
+        run: |
+          cp index.html /tmp/committed.html
+          python3 src/build.py .
+          cmp index.html /tmp/committed.html || { echo "::error::index.html is out of date. Run: python3 src/build.py ."; exit 1; }
+      - name: Collect the files to publish
+        run: |
+          mkdir out
+          cp index.html favicon.png out/
+          cat > out/_headers <<'HEADERS'
+          /*
+            X-Content-Type-Options: nosniff
+            Referrer-Policy: strict-origin-when-cross-origin
+            Strict-Transport-Security: max-age=63072000
+            Permissions-Policy: camera=(), microphone=(), geolocation=()
+          HEADERS
+          sed -i 's/^          //' out/_headers
+          cat out/_headers; ls -la out
+      - name: Deploy
+        if: vars.CLOUDFLARE_ACCOUNT_ID != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npx --yes wrangler@4 pages project create hansolcpa-site --production-branch=main || echo "Project already exists or could not be created; the deploy step reports the result."
+          npx --yes wrangler@4 pages deploy out --project-name=hansolcpa-site --branch="${GITHUB_REF_NAME}"
+      - name: Explain why nothing was deployed
+        if: vars.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::notice::Not deployed. Add the variable CLOUDFLARE_ACCOUNT_ID and the secret CLOUDFLARE_API_TOKEN to enable Cloudflare Pages."
