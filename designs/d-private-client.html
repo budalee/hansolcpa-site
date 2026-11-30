@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hansol CPA — Design candidate D: Private Client</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0d1f1a;--pine2:#15302a;--ivory:#f3efe6;--paper:#faf8f3;--brass:#b8965a;--mist:#93a89d;--ink:#14211c;--soft:#5a6660;--line:rgba(20,33,28,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pine);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+h1,h2,h3{font-family:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.012em;line-height:1.08;text-wrap:balance}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(22px,4vw,48px)}
+/* header: phone stays visible the whole way down */
+.bar{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(22px,4vw,48px);color:var(--ivory);transition:background .35s,color .35s,box-shadow .35s}
+.bar.lit{background:rgba(250,248,243,.94);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.mark{font-family:"Libre Caslon Display",serif;font-size:22px;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.mark small{font-family:"Noto Serif KR",serif;font-size:13px;opacity:.7;margin-left:8px}
+.bar nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);font-size:15px}
+.bar nav a{text-decoration:none;white-space:nowrap}
+.bar .tel span{opacity:.65;font-size:13px;margin-left:6px}
+.pill{border:1px solid currentColor;padding:9px 18px;border-radius:999px;white-space:nowrap}
+.bar.lit .pill{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+/* 1. hero: you walk through the colonnade. --p runs 0 to 1 while pinned */
+#hero{height:205vh;position:relative;--p:0}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--pine)}
+.colonnade{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(26px,6.2vw,96px);padding:0 4vw;transform-origin:50% 62%;transform:scale(calc(1 + var(--p) * var(--p) * 15));will-change:transform}
+.col{flex:0 0 clamp(26px,5.4vw,84px);height:74%;background:linear-gradient(90deg,#0a1814 0,#1d3d34 22%,#2b5348 46%,#1a372f 74%,#0a1814 100%);position:relative;opacity:.9}
+.col::before{content:"";position:absolute;left:-18%;right:-18%;top:-2.2%;height:2.2%;background:#24483e}
+.col::after{content:"";position:absolute;left:-14%;right:-14%;bottom:0;height:1.6%;background:#1b3930}
+.lintel{position:absolute;left:0;right:0;bottom:calc(74% + 1.4%);height:5.5%;background:linear-gradient(#1a372f,#10251f);opacity:.9}
+.glow{position:absolute;left:50%;bottom:0;width:60vw;height:80%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(184,150,90,.34),rgba(184,150,90,0) 62%);opacity:calc(.55 + var(--p) * .9)}
+.veil{position:absolute;inset:0;background:var(--paper);opacity:clamp(0,calc((var(--p) - .55) * 2.6),1);pointer-events:none}
+.heroText{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 22px 30px;color:var(--ivory);opacity:clamp(0,calc(1 - var(--p) * 2.6),1);transform:translateY(calc(var(--p) * -70px))}
+.heroText p.k{font-family:"Libre Caslon Text",serif;font-style:italic;color:var(--brass);font-size:clamp(16px,1.5vw,20px);margin:0 0 22px}
+.heroText h1{font-size:clamp(38px,6.4vw,92px);max-width:15ch}
+.heroText p.s{max-width:50ch;margin:26px 0 34px;color:#cfd8d2;font-size:clamp(16px,1.35vw,19px)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;padding:15px 28px;text-decoration:none;font-weight:500;font-size:16px;min-height:50px;border:1px solid var(--brass);background:var(--brass);color:var(--pine)}
+.btn.o{background:transparent;color:var(--ivory)}
+.down{position:absolute;left:50%;bottom:26px;width:1px;height:46px;background:linear-gradient(var(--brass),transparent);opacity:calc(1 - var(--p) * 8)}
+/* light sections */
+.light{background:var(--paper)}
+.sec{padding-block:clamp(70px,10vw,140px)}
+.lede{font-family:"Libre Caslon Display",serif;font-size:clamp(26px,3.5vw,46px);line-height:1.22;max-width:24ch;margin:0}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.three div{padding:26px 26px 0 0}
+.three div+div{padding-left:26px;border-left:1px solid var(--line)}
+.three h3{font-size:25px;margin-bottom:8px}
+.three p,.muted{color:var(--soft);margin:0}
+/* 2. the statement: words light up as you scroll */
+#proof{background:var(--pine);color:var(--ivory);--p:0}
+#proof .sec{padding-block:clamp(90px,13vw,190px)}
+.say{font-family:"Libre Caslon Display",serif;font-size:clamp(30px,5vw,72px);line-height:1.14;max-width:19ch;margin:0 0 clamp(40px,6vw,80px)}
+.say span{opacity:.16;transition:opacity .25s}
+.say span.on{opacity:1}
+.proofGrid{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(28px,5vw,70px);align-items:start}
+.portrait{aspect-ratio:4/5;border:1px solid rgba(184,150,90,.5);display:grid;place-items:center;text-align:center;color:var(--mist);font-size:14px;padding:20px;background:linear-gradient(160deg,var(--pine2),var(--pine))}
+.proofGrid p{color:#d3dbd6;max-width:60ch;margin:0 0 16px}
+.creds{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.creds li{padding:14px 0;border-top:1px solid rgba(243,239,230,.18);font-size:15.5px;color:var(--mist)}
+.creds b{display:block;color:var(--ivory);font-weight:500;font-size:17px}
+.caution{font-size:14.5px;color:var(--mist);margin-top:24px!important}
+/* services: one open at a time */
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,50px)}
+.head h2{font-size:clamp(34px,5vw,66px)}
+.head p{max-width:40ch;color:var(--soft);margin:0}
+.acc{border-top:1px solid var(--ink)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:clamp(18px,2.4vw,30px) 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary h3{font-size:clamp(24px,3.3vw,44px)}
+.acc summary i{width:38px;height:38px;border:1px solid var(--ink);border-radius:50%;position:relative;flex:none}
+.acc summary i::before,.acc summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1px;background:var(--ink);transform:translate(-50%,-50%)}
+.acc summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s}
+.acc details[open] summary i{background:var(--ink)}
+.acc details[open] summary i::before{background:var(--ivory)}
+.acc details[open] summary i::after{transform:translate(-50%,-50%) rotate(0);background:var(--ivory)}
+.acc .body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,70px);padding:0 0 clamp(22px,3vw,36px)}
+.acc .body p{margin:0;font-size:19px;max-width:38ch}
+.acc ul{margin:0;padding:0;list-style:none}
+.acc li{padding:9px 0;border-top:1px solid var(--line);color:var(--soft)}
+.acc li:first-child{border-top:0;padding-top:0}
+/* US–Korea */
+.ivory{background:var(--ivory)}
+.kr{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(30px,6vw,90px);margin-top:clamp(30px,4vw,54px)}
+.kr div{padding:20px 0;border-top:1px solid var(--line)}
+.kr h3{font-size:24px;margin-bottom:4px}
+.kr p{margin:0;color:var(--soft)}
+/* fees */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.plan{padding:34px 30px 34px 0;display:flex;flex-direction:column;gap:8px}
+.plan+.plan{padding-left:30px;border-left:1px solid var(--line)}
+.plan.rec{background:var(--pine);color:var(--ivory);padding:34px 30px;margin-top:-1px;border-left:0}
+.plan.rec+.plan{border-left:0}
+.plan h3{font-size:32px}
+.plan .who{color:var(--soft);min-height:3.2em;margin:0}
+.plan.rec .who{color:var(--mist)}
+.plan .amt{font-family:"Libre Caslon Display",serif;font-size:clamp(44px,5vw,64px);line-height:1;margin:14px 0 4px}
+.plan .per{font-size:14px;color:var(--soft)}.plan.rec .per{color:var(--mist)}
+.plan ul{list-style:none;margin:18px 0 0;padding:0;font-size:15.5px}
+.plan li{padding:8px 0;border-top:1px solid var(--line)}.plan.rec li{border-color:rgba(243,239,230,.18)}
+.tag{font-family:"Libre Caslon Text",serif;font-style:italic;color:var(--brass);font-size:15px}
+.extras{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:0}
+.extras div{padding:22px 20px 0 0}.extras div+div{padding-left:20px;border-left:1px solid var(--line)}
+.extras b{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:30px;display:block}
+.extras span{font-size:14.5px;color:var(--soft)}
+.fine{font-size:14.5px;color:var(--soft);max-width:78ch;margin:30px 0 0}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s;border-top:1px solid var(--ink)}
+.steps li{counter-increment:s;padding:26px 24px 0 0}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:"Libre Caslon Text",serif;font-style:italic;color:var(--brass);display:block;margin-bottom:12px}
+.steps h3{font-size:24px;margin-bottom:6px}.steps p{margin:0;color:var(--soft);font-size:15.5px}
+/* contact */
+#inquiry{background:var(--pine);color:var(--ivory)}
+#inquiry h2{font-size:clamp(38px,6vw,84px);max-width:13ch}
+.ctGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,6vw,90px);align-items:end}
+.ct dl{margin:0}.ct dt{font-size:14px;color:var(--mist);margin-top:22px}.ct dd{margin:2px 0 0;font-family:"Libre Caslon Display",serif;font-size:clamp(22px,2.4vw,30px)}
+.ct dd small{font-family:"Hanken Grotesk",sans-serif;font-size:14.5px;color:var(--brass);display:block;margin-top:2px}
+.ct a{text-decoration:none}
+footer{background:var(--pine);color:var(--mist);font-size:13px;border-top:1px solid rgba(243,239,230,.14)}
+footer .wrap{padding-top:22px;padding-bottom:34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:860px){
+ .bar nav a.hide{display:none}.bar .tel span{display:none}.bar{padding-block:12px}.bar .tel{font-size:14px}
+ @media (max-width:480px){.mark small{display:none}.mark{font-size:20px}.pill{padding:8px 14px}}
+ .split,.proofGrid,.ctGrid,.kr,.acc .body{grid-template-columns:1fr}
+ .three,.plans,.extras{grid-template-columns:1fr}
+ .three div,.three div+div,.extras div,.extras div+div{padding:22px 0;border-left:0;border-top:1px solid var(--line)}
+ .three{border-top:0}.three div:first-child{border-top:1px solid var(--line)}
+ .plan,.plan+.plan{padding:28px 0;border-left:0;border-top:1px solid var(--line)}.plan:first-child{border-top:0}
+ .plan.rec{padding:28px clamp(22px,4vw,48px);margin-inline:calc(-1 * clamp(22px,4vw,48px))}.plan .who{min-height:0}
+ .steps{grid-template-columns:1fr 1fr;row-gap:10px}
+ .portrait{max-width:240px}.creds{grid-template-columns:1fr}
+ .col{height:66%}.lintel{bottom:calc(66% + 1.4%)}
+}
+@media (prefers-reduced-motion:reduce){
+ #hero{height:auto}.pin{position:relative;height:auto;min-height:100vh}.colonnade{transform:none}.veil,.down{display:none}
+ .heroText{position:relative;opacity:1;transform:none;min-height:100vh}
+ .say span{opacity:1}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="mark" href="#hero">Hansol CPA<small>한솔회계법인</small></a>
+  <nav>
+    <a class="hide" href="#services">Services</a><a class="hide" href="#fees">Fees</a>
+    <a class="tel" href="tel:+14049416719">(404) 941-6719<span>text preferred</span></a>
+    <a class="pill" href="#inquiry">Inquiry</a>
+  </nav>
+</header>
+
+<section id="hero">
+  <div class="pin">
+    <div class="glow"></div>
+    <div class="lintel"></div>
+    <div class="colonnade" aria-hidden="true"><i class="col"></i><i class="col"></i><i class="col"></i><i class="col"></i><i class="col"></i><i class="col"></i></div>
+    <div class="veil"></div>
+    <div class="heroText">
+      <p class="k">A boutique practice in Alpharetta, Georgia</p>
+      <h1>Tax planning from a CPA and former IRS Revenue Agent</h1>
+      <p class="s">For high-income and high-net-worth individuals: income tax, inheritance and gift tax, and the tax side of investment decisions. Consultation in English or Korean.</p>
+      <div class="cta"><a class="btn" href="#inquiry">Start a 2-minute inquiry</a><a class="btn o" href="#fees">Book a phone consultation</a></div>
+    </div>
+    <div class="down" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap sec">
+    <div class="split">
+      <p class="lede">One CPA, start to finish. The CPA you speak with is the CPA who does the work.</p>
+      <div>
+        <p class="muted" style="font-size:19px;color:var(--ink)">Hansol CPA plans taxes for high-income and high-net-worth individuals. We also advise clients facing an IRS audit, and set up nonprofits and business entities.</p>
+        <p class="muted" style="margin-top:16px">We also prepare individual, business, trust and gift tax returns. Tax return preparation is included in every annual plan.</p>
+      </div>
+    </div>
+    <div class="three">
+      <div><h3>A boutique practice</h3><p>The CPA you speak with is the CPA who does the work.</p></div>
+      <div><h3>Automated paperwork</h3><p>Intake and document requests run online, so call time is spent on your tax questions.</p></div>
+      <div><h3>Flat fees in writing</h3><p>You approve the fee before work begins.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap sec">
+    <p class="say" id="say">Plans are built on positions we can document, by a CPA who has conducted IRS examinations.</p>
+    <div class="proofGrid">
+      <div class="portrait">Founder portrait<br>(photo to be supplied)</div>
+      <div>
+        <p>The founder of Hansol CPA worked as an IRS Revenue Agent, the IRS employee who examines tax returns. That work gave direct experience with how examinations are conducted and what records examiners request.</p>
+        <p>Clients who receive an IRS letter get advice from a CPA who has worked on IRS examinations.</p>
+        <ul class="creds">
+          <li><b>Former IRS Revenue Agent</b>Experience conducting IRS examinations</li>
+          <li><b>Licensed CPA</b>Alpharetta, Georgia</li>
+          <li><b>One CPA, start to finish</b>Your calls are with the CPA</li>
+          <li><b>English and Korean</b>Consultation in either language</li>
+        </ul>
+        <p class="caution">Former IRS employment does not mean any special access to or influence with the IRS.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="services">
+  <div class="wrap sec">
+    <div class="head"><h2>What we do</h2><p>Six areas of focus, plus the tax returns that go with them.</p></div>
+    <div class="acc">
+      <details name="svc" open><summary><h3>Tax Planning for High-Net-Worth Individuals</h3><i></i></summary><div class="body"><p>A written plan made before year-end, while choices are still open.</p><ul><li>Business, rental and stock compensation income</li><li>Timing of large sales and retirement</li><li>Estimated tax schedule</li></ul></div></details>
+      <details name="svc"><summary><h3>Inheritance &amp; Gift Tax Planning</h3><i></i></summary><div class="body"><p>The tax side of passing wealth to the next generation.</p><ul><li>Gift and estate tax projections</li><li>Gift tax returns (Form 709)</li><li>Inheritances and gifts from abroad</li></ul></div></details>
+      <details name="svc"><summary><h3>Investment Tax Consulting</h3><i></i></summary><div class="body"><p>What a purchase, sale or exchange will cost in tax, before you sign.</p><ul><li>Real estate, 1031 exchanges, depreciation</li><li>Private funds and K-1 income</li><li>Capital gains on concentrated positions</li></ul></div></details>
+      <details name="svc"><summary><h3>IRS Audit Consulting &amp; Advisory</h3><i></i></summary><div class="body"><p>Advice from someone who has conducted IRS examinations.</p><ul><li>Review of IRS and state notices</li><li>Audit preparation and response strategy</li><li>Review of returns for audit exposure</li></ul></div></details>
+      <details name="svc"><summary><h3>Nonprofit &amp; Tax-Exempt Services</h3><i></i></summary><div class="body"><p>From the exemption application to the annual return, and help when the IRS asks questions.</p><ul><li>Tax-exempt status application (Form 1023, 1023-EZ) and consulting</li><li>Annual nonprofit returns (Form 990 series)</li><li>Nonprofit IRS audit consulting</li></ul></div></details>
+      <details name="svc"><summary><h3>Business Entity Setup</h3><i></i></summary><div class="body"><p>Choose the entity that fits your taxes, register it in Georgia and get your EIN.</p><ul><li>Entity choice consulting (LLC, S corporation, C corporation)</li><li>Georgia entity registration and EIN application</li><li>Georgia registered agent service</li></ul></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="ivory" id="korea">
+  <div class="wrap sec">
+    <div class="head"><h2>For families between the U.S. and Korea</h2><p>The U.S. tax questions that come up most when money, property or family is in both countries.</p></div>
+    <div class="kr">
+      <div><h3>Accounts in Korea</h3><p>Reporting Korean bank and brokerage accounts (FBAR, Form 8938).</p></div>
+      <div><h3>Gifts from family in Korea</h3><p>When a gift from a parent in Korea must be reported (Form 3520).</p></div>
+      <div><h3>Inheritance from Korea</h3><p>U.S. reporting and tax basis for property inherited from Korea.</p></div>
+      <div><h3>Selling property in Korea</h3><p>U.S. tax on the sale of a home or land in Korea.</p></div>
+      <div><h3>Income taxed in both countries</h3><p>Claiming a foreign tax credit for Korean tax paid on the same income.</p></div>
+      <div><h3>Moving between the countries</h3><p>Tax residency and filing in the year you move.</p></div>
+    </div>
+    <p class="fine">We advise on U.S. tax. For Korean tax and law, we work alongside your advisor in Korea.</p>
+  </div>
+</section>
+
+<section class="light" id="fees">
+  <div class="wrap sec">
+    <div class="head"><h2>Annual plans, flat fees</h2><p>Start with a review, then choose a yearly plan. Each plan includes your tax return.</p></div>
+    <div class="plans">
+      <div class="plan"><h3>Core</h3><p class="who">Salary and investment income, one household.</p><div class="amt">$950</div><span class="per">from, per year</span><ul><li>Federal and state individual tax return</li><li>Year-end planning memo</li><li>Withholding and estimated tax check</li><li>One planning call</li></ul></div>
+      <div class="plan rec"><span class="tag">Recommended</span><h3>Wealth</h3><p class="who">Business owners, landlords, stock compensation, K-1 investors.</p><div class="amt">$2,800</div><span class="per">from, per year</span><ul><li>Everything in Core</li><li>Written annual tax plan</li><li>Investment tax review before major transactions</li><li>Mid-year check-in call</li><li>IRS notice review included</li></ul></div>
+      <div class="plan"><h3>Private Client</h3><p class="who">Multiple entities, estate and gift planning, cross-border assets.</p><div class="amt">$6,500</div><span class="per">from, per year</span><ul><li>Everything in Wealth</li><li>Inheritance and gift tax plan, updated yearly</li><li>Quarterly calls</li><li>Coordination with your attorney and financial advisor</li><li>Priority replies, usually within one business day</li></ul></div>
+    </div>
+    <div class="extras">
+      <div><b>$149</b><span>Tax Return Review. Credited in full toward a plan signed within 60 days.</span></div>
+      <div><b>$149</b><span>IRS Notice Review. What the letter means, what to send and by when.</span></div>
+      <div><b>$90</b><span>Quick call, 20 minutes. One question or a first look at an IRS letter.</span></div>
+      <div><b>$180</b><span>Full consultation, 45 minutes. Planning, inheritance and gift, or audit strategy.</span></div>
+    </div>
+    <p class="fine">Prices are starting fees. The final fee depends on the number of state returns, business and rental schedules, K-1s, foreign reporting forms and prior-year issues, and is agreed in writing before work begins. The consultation fee is credited in full if you sign within 60 days.</p>
+  </div>
+</section>
+
+<section class="ivory" id="how">
+  <div class="wrap sec">
+    <div class="head"><h2>How it works</h2><p>The intake is automated. Your time with the CPA is a phone call.</p></div>
+    <ol class="steps">
+      <li><h3>Answer a short questionnaire</h3><p>Two minutes, no documents needed yet.</p></li>
+      <li><h3>Get your document list</h3><p>Based on your answers, you see exactly what to prepare.</p></li>
+      <li><h3>Phone consultation</h3><p>Confirm a call time, then speak with the CPA.</p></li>
+      <li><h3>Engagement and billing</h3><p>You receive an engagement letter and invoice by email.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="inquiry">
+  <div class="wrap sec ctGrid">
+    <div><h2>Tell us what you need</h2><p style="color:var(--mist);max-width:44ch;margin:22px 0 30px">You get a list of documents to prepare as soon as you finish. Letters with a response deadline within 30 days are reviewed first.</p><a class="btn" href="#inquiry">Start a 2-minute inquiry</a></div>
+    <div class="ct"><dl>
+      <dt>Phone</dt><dd><a href="tel:+14049416719">(404) 941-6719</a><small>(text works and preferred)</small></dd>
+      <dt>Email</dt><dd><a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></dd>
+      <dt>Office</dt><dd>4550 N Point Pkwy, Suite 200<br>Alpharetta, GA 30022</dd>
+    </dl></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Hansol CPA LLC 한솔회계법인</span><span>The information on this website is general and is not tax, legal, accounting or investment advice for your situation.</span></div></footer>
+
+<script>
+(function(){
+  const bar=document.getElementById('bar'), hero=document.getElementById('hero'), say=document.getElementById('say');
+  // split the statement into words so each can light up
+  say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ');
+  const words=[...say.children];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking=false;
+  function update(){
+    ticking=false;
+    const vh=innerHeight, r=hero.getBoundingClientRect(), span=r.height-vh;
+    const p=span>0?Math.min(1,Math.max(0,-r.top/span)):1;
+    if(!still) hero.style.setProperty('--p',p.toFixed(4));
+    bar.classList.toggle('lit', (p > 0.6 || r.bottom < vh*0.5) && !overDark());
+    if(!still){
+      const s=say.getBoundingClientRect();
+      const q=Math.min(1,Math.max(0,(vh*0.86 - s.top)/(vh*0.62)));
+      const n=Math.round(q*words.length);
+      words.forEach((w,i)=>w.classList.toggle('on',i<n));
+    }
+  }
+  function overDark(){
+    for(const id of ['proof','inquiry']){const b=document.getElementById(id).getBoundingClientRect(); if(b.top<40 && b.bottom>40) return true;}
+    return false;
+  }
+  function request(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
+  addEventListener('scroll',request,{passive:true}); addEventListener('resize',request);
+  update();
+})();
+</script>
+</body>
+</html>
