@@ -244,6 +244,32 @@
   footer .fb img{height:28px;background:#fff;border-radius:7px;padding:3px}
   footer small{display:block;margin-top:12px;color:#8a978d;font-size:12px;max-width:760px}
 
+  /* online payment: every element below stays hidden unless the pay function reports Stripe is configured */
+  .pay-ui[hidden]{display:none!important}
+  .entry .ei{display:flex;flex-direction:column;gap:8px}
+  .entry .ei>a{flex:1}
+  .pay-btn{padding:9px 18px;min-height:40px;font-size:14px}
+  .entry .pay-btn{align-self:flex-start}
+  .call .pay-btn{display:block;margin:10px auto 0}
+  .test-note{display:block;font-size:12.5px;font-weight:600;color:var(--clay)}
+  .call .test-note{color:var(--gold2);margin-top:6px}
+  .pay-sec{padding:44px 0;background:var(--cream);border-bottom:1px solid var(--line)}
+  .paybox{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-left:5px solid var(--g2);border-radius:16px;padding:26px 26px;box-shadow:0 18px 40px rgba(12,33,22,.08)}
+  .paybox h2{font-size:21px;color:var(--f8);margin-bottom:8px;line-height:1.35}
+  .paybox p{color:#4d5850;margin-bottom:10px}
+  .paybox dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:14px 0 18px;font-size:15px}
+  .paybox dt{color:var(--gray)}.paybox dd{font-weight:700;color:var(--f8)}
+  .paybox .btn{margin-top:4px}
+  .pay-off{font-size:14px;color:var(--gray);text-align:center;margin:-28px auto 30px;max-width:660px}
+  dialog.paydlg{border:0;border-radius:20px;padding:28px 26px;width:calc(100% - 32px);max-width:440px;margin:auto;color:var(--ink);box-shadow:0 30px 60px rgba(12,33,22,.3)}
+  dialog.paydlg::backdrop{background:rgba(12,33,22,.55)}
+  .paydlg h3{font-size:20px;color:var(--f8);margin-bottom:6px}
+  .paydlg .item{display:flex;justify-content:space-between;gap:12px;align-items:baseline;background:var(--mint);border-radius:10px;padding:12px 14px;margin:10px 0 18px}
+  .paydlg .item b{color:var(--f8)}
+  .paydlg .item .amt{font-family:Montserrat,sans-serif;font-weight:800;color:var(--clay);white-space:nowrap}
+  .paydlg .secure{margin-bottom:10px}
+  .paydlg .test-note{margin-bottom:12px}
+
   .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .rv.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card:hover,.tile:hover{transform:none}html{scroll-behavior:auto}}
@@ -272,6 +298,17 @@
 </header>
 
 <main id="top">
+  <section id="paid" class="pay-sec pay-ui" hidden>
+    <div class="wrap">
+      <div class="paybox" role="status">
+        <h2><span class="en">Thank you.</span><span class="ko">감사합니다.</span></h2>
+        <p><span class="en">We will email you as soon as your payment is confirmed.</span><span class="ko">결제가 확인되는 대로 이메일로 알려 드리겠습니다.</span></p>
+      </div>
+    </div>
+  </section>
+  <section id="pay" class="pay-sec pay-ui" hidden>
+    <div class="wrap"><div class="paybox" id="payBox" aria-live="polite"></div></div>
+  </section>
   <section class="hero">
     <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3d892" stop-opacity=".95"/><stop offset=".45" stop-color="#c9a24a" stop-opacity=".35"/><stop offset="1" stop-color="#c9a24a" stop-opacity="0"/></radialGradient><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b45"/><stop offset="1" stop-color="#1a4129"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a2e"/><stop offset="1" stop-color="#12301f"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14341f"/><stop offset="1" stop-color="#0c2116"/></linearGradient></defs><g fill="none" stroke="#e3c57a" stroke-opacity=".08"><path d="M0 120 C300 70 520 180 820 130 S1240 80 1440 140"/><path d="M0 175 C300 125 520 235 820 185 S1240 135 1440 195"/><path d="M0 230 C300 180 520 290 820 240 S1240 190 1440 250"/><path d="M0 285 C300 235 520 345 820 295 S1240 245 1440 305"/><path d="M0 340 C300 290 520 400 820 350 S1240 300 1440 360"/><path d="M0 395 C300 345 520 455 820 405 S1240 355 1440 415"/><path d="M0 450 C300 400 520 510 820 460 S1240 410 1440 470"/><path d="M0 505 C300 455 520 565 820 515 S1240 465 1440 525"/><path d="M0 560 C300 510 520 620 820 570 S1240 520 1440 580"/></g><circle cx="930" cy="250" r="280" fill="url(#sun)"/><circle cx="930" cy="250" r="56" fill="#f1d58e" opacity=".8"/><path d="M0 900 L0 600 L120 579 L240 604 L360 590 L480 608 L600 610 L720 565 L840 561 L960 627 L1080 581 L1200 579 L1320 640 L1440 598 L1440 900Z" fill="url(#r1)"/><path d="M500 560L513 602H487Z" fill="#2a5e3d"/><path d="M500 573L519 610H481Z" fill="#2a5e3d"/><path d="M500 585L525 617H475Z" fill="#2a5e3d"/><path d="M531 556L545 602H517Z" fill="#2a5e3d"/><path d="M531 569L552 610H510Z" fill="#2a5e3d"/><path d="M531 583L558 617H504Z" fill="#2a5e3d"/><path d="M564 566L575 605H552Z" fill="#2a5e3d"/><path d="M564 578L581 612H546Z" fill="#2a5e3d"/><path d="M564 589L586 618H541Z" fill="#2a5e3d"/><path d="M604 539L622 597H586Z" fill="#2a5e3d"/><path d="M604 556L630 608H578Z" fill="#2a5e3d"/><path d="M604 573L638 617H570Z" fill="#2a5e3d"/><path d="M657 524L674 578H641Z" fill="#2a5e3d"/><path d="M657 540L682 589H633Z" fill="#2a5e3d"/><path d="M657 556L690 597H625Z" fill="#2a5e3d"/><path d="M692 518L707 567H677Z" fill="#2a5e3d"/><path d="M692 532L714 576H670Z" fill="#2a5e3d"/><path d="M692 547L721 584H663Z" fill="#2a5e3d"/><path d="M729 519L741 559H716Z" fill="#2a5e3d"/><path d="M729 530L747 567H710Z" fill="#2a5e3d"/><path d="M729 542L753 573H705Z" fill="#2a5e3d"/><path d="M760 516L773 558H747Z" fill="#2a5e3d"/><path d="M760 528L778 566H741Z" fill="#2a5e3d"/><path d="M760 541L784 572H735Z" fill="#2a5e3d"/><path d="M817 495L835 551H800Z" fill="#2a5e3d"/><path d="M817 511L842 562H792Z" fill="#2a5e3d"/><path d="M817 528L850 570H784Z" fill="#2a5e3d"/><path d="M871 512L888 567H854Z" fill="#2a5e3d"/><path d="M871 528L896 578H846Z" fill="#2a5e3d"/><path d="M871 544L903 586H838Z" fill="#2a5e3d"/><path d="M905 546L918 590H891Z" fill="#2a5e3d"/><path d="M905 559L924 598H885Z" fill="#2a5e3d"/><path d="M905 572L930 605H879Z" fill="#2a5e3d"/><path d="M952 559L969 613H936Z" fill="#2a5e3d"/><path d="M952 575L977 623H928Z" fill="#2a5e3d"/><path d="M952 590L984 631H921Z" fill="#2a5e3d"/><path d="M1007 540L1025 598H990Z" fill="#2a5e3d"/><path d="M1007 557L1033 608H982Z" fill="#2a5e3d"/><path d="M1007 574L1041 617H974Z" fill="#2a5e3d"/><path d="M1038 537L1054 588H1022Z" fill="#2a5e3d"/><path d="M1038 552L1061 598H1015Z" fill="#2a5e3d"/><path d="M1038 567L1068 605H1008Z" fill="#2a5e3d"/><path d="M1087 524L1102 572H1072Z" fill="#2a5e3d"/><path d="M1087 538L1109 581H1065Z" fill="#2a5e3d"/><path d="M1087 552L1116 589H1058Z" fill="#2a5e3d"/><path d="M1120 524L1135 572H1106Z" fill="#2a5e3d"/><path d="M1120 538L1142 581H1099Z" fill="#2a5e3d"/><path d="M1120 552L1149 588H1092Z" fill="#2a5e3d"/><path d="M1151 509L1169 568H1133Z" fill="#2a5e3d"/><path d="M1151 526L1177 579H1125Z" fill="#2a5e3d"/><path d="M1151 544L1185 588H1116Z" fill="#2a5e3d"/><path d="M1206 524L1222 573H1191Z" fill="#2a5e3d"/><path d="M1206 538L1229 583H1184Z" fill="#2a5e3d"/><path d="M1206 553L1236 590H1177Z" fill="#2a5e3d"/><path d="M1244 531L1262 589H1226Z" fill="#2a5e3d"/><path d="M1244 548L1270 600H1218Z" fill="#2a5e3d"/><path d="M1244 565L1278 609H1209Z" fill="#2a5e3d"/><path d="M1290 555L1307 613H1272Z" fill="#2a5e3d"/><path d="M1290 572L1315 624H1264Z" fill="#2a5e3d"/><path d="M1290 589L1324 632H1256Z" fill="#2a5e3d"/><path d="M1345 574L1360 623H1330Z" fill="#2a5e3d"/><path d="M1345 588L1366 632H1323Z" fill="#2a5e3d"/><path d="M1345 603L1373 639H1316Z" fill="#2a5e3d"/><path d="M1385 557L1401 608H1370Z" fill="#2a5e3d"/><path d="M1385 572L1408 617H1363Z" fill="#2a5e3d"/><path d="M1385 587L1415 625H1356Z" fill="#2a5e3d"/><path d="M1427 556L1439 597H1414Z" fill="#2a5e3d"/><path d="M1427 568L1445 604H1409Z" fill="#2a5e3d"/><path d="M1427 580L1451 610H1403Z" fill="#2a5e3d"/><path d="M0 900 L0 690 L120 699 L240 707 L360 711 L480 721 L600 707 L720 720 L840 657 L960 688 L1080 721 L1200 700 L1320 718 L1440 663 L1440 900Z" fill="url(#r2)"/><path d="M500 626L523 702H477Z" fill="#173e27"/><path d="M500 648L534 716H466Z" fill="#173e27"/><path d="M500 670L544 727H456Z" fill="#173e27"/><path d="M568 631L588 697H548Z" fill="#173e27"/><path d="M568 651L597 709H539Z" fill="#173e27"/><path d="M568 670L607 719H530Z" fill="#173e27"/><path d="M614 650L629 700H598Z" fill="#173e27"/><path d="M614 664L636 709H591Z" fill="#173e27"/><path d="M614 679L643 716H584Z" fill="#173e27"/><path d="M675 636L695 701H655Z" fill="#173e27"/><path d="M675 655L704 713H646Z" fill="#173e27"/><path d="M675 674L713 723H637Z" fill="#173e27"/><path d="M741 634L760 696H722Z" fill="#173e27"/><path d="M741 652L769 708H713Z" fill="#173e27"/><path d="M741 670L777 717H705Z" fill="#173e27"/><path d="M807 604L825 663H789Z" fill="#173e27"/><path d="M807 621L833 674H781Z" fill="#173e27"/><path d="M807 638L841 682H773Z" fill="#173e27"/><path d="M874 576L897 649H852Z" fill="#173e27"/><path d="M874 598L907 663H842Z" fill="#173e27"/><path d="M874 619L917 674H831Z" fill="#173e27"/><path d="M926 597L947 665H905Z" fill="#173e27"/><path d="M926 617L956 677H896Z" fill="#173e27"/><path d="M926 637L965 687H887Z" fill="#173e27"/><path d="M988 629L1006 685H971Z" fill="#173e27"/><path d="M988 645L1014 695H963Z" fill="#173e27"/><path d="M988 662L1021 704H956Z" fill="#173e27"/><path d="M1046 619L1069 694H1022Z" fill="#173e27"/><path d="M1046 641L1080 708H1012Z" fill="#173e27"/><path d="M1046 663L1090 719H1001Z" fill="#173e27"/><path d="M1091 626L1115 702H1068Z" fill="#173e27"/><path d="M1091 648L1125 716H1057Z" fill="#173e27"/><path d="M1091 671L1136 727H1047Z" fill="#173e27"/><path d="M1154 614L1178 691H1130Z" fill="#173e27"/><path d="M1154 636L1188 705H1119Z" fill="#173e27"/><path d="M1154 659L1199 716H1109Z" fill="#173e27"/><path d="M1202 638L1219 691H1186Z" fill="#173e27"/><path d="M1202 654L1226 701H1179Z" fill="#173e27"/><path d="M1202 669L1233 709H1171Z" fill="#173e27"/><path d="M1270 618L1293 693H1246Z" fill="#173e27"/><path d="M1270 640L1304 708H1236Z" fill="#173e27"/><path d="M1270 662L1314 719H1225Z" fill="#173e27"/><path d="M1323 654L1339 707H1306Z" fill="#173e27"/><path d="M1323 670L1346 717H1299Z" fill="#173e27"/><path d="M1323 685L1354 725H1291Z" fill="#173e27"/><path d="M1365 612L1387 682H1344Z" fill="#173e27"/><path d="M1365 632L1397 695H1334Z" fill="#173e27"/><path d="M1365 653L1407 705H1324Z" fill="#173e27"/><path d="M1412 577L1437 657H1387Z" fill="#173e27"/><path d="M1412 600L1448 672H1376Z" fill="#173e27"/><path d="M1412 624L1459 684H1365Z" fill="#173e27"/><path d="M0 900 L0 790 L120 788 L240 784 L360 772 L480 808 L600 765 L720 790 L840 810 L960 769 L1080 793 L1200 796 L1320 767 L1440 784 L1440 900Z" fill="url(#r3)"/><path d="M380 671L407 757H353Z" fill="#0e2618"/><path d="M380 696L419 773H341Z" fill="#0e2618"/><path d="M380 722L431 786H329Z" fill="#0e2618"/><path d="M443 690L470 776H416Z" fill="#0e2618"/><path d="M443 715L482 792H404Z" fill="#0e2618"/><path d="M443 741L494 805H392Z" fill="#0e2618"/><path d="M495 683L525 779H466Z" fill="#0e2618"/><path d="M495 711L538 797H452Z" fill="#0e2618"/><path d="M495 739L552 811H439Z" fill="#0e2618"/><path d="M577 662L605 752H550Z" fill="#0e2618"/><path d="M577 688L618 768H537Z" fill="#0e2618"/><path d="M577 715L630 781H525Z" fill="#0e2618"/><path d="M627 667L653 751H601Z" fill="#0e2618"/><path d="M627 692L665 767H590Z" fill="#0e2618"/><path d="M627 716L677 779H578Z" fill="#0e2618"/><path d="M685 693L708 767H663Z" fill="#0e2618"/><path d="M685 715L718 780H653Z" fill="#0e2618"/><path d="M685 736L728 791H642Z" fill="#0e2618"/><path d="M774 669L806 773H742Z" fill="#0e2618"/><path d="M774 700L820 792H728Z" fill="#0e2618"/><path d="M774 730L835 807H713Z" fill="#0e2618"/><path d="M818 684L848 782H788Z" fill="#0e2618"/><path d="M818 713L862 800H774Z" fill="#0e2618"/><path d="M818 741L876 814H761Z" fill="#0e2618"/><path d="M890 696L914 775H866Z" fill="#0e2618"/><path d="M890 719L925 789H855Z" fill="#0e2618"/><path d="M890 742L936 801H844Z" fill="#0e2618"/><path d="M946 661L974 752H918Z" fill="#0e2618"/><path d="M946 688L986 769H905Z" fill="#0e2618"/><path d="M946 714L999 782H893Z" fill="#0e2618"/><path d="M1010 666L1038 757H982Z" fill="#0e2618"/><path d="M1010 693L1051 774H969Z" fill="#0e2618"/><path d="M1010 719L1063 787H957Z" fill="#0e2618"/><path d="M1085 710L1106 778H1063Z" fill="#0e2618"/><path d="M1085 730L1115 791H1054Z" fill="#0e2618"/><path d="M1085 750L1125 801H1044Z" fill="#0e2618"/><path d="M1164 666L1196 769H1132Z" fill="#0e2618"/><path d="M1164 696L1210 788H1118Z" fill="#0e2618"/><path d="M1164 726L1225 803H1104Z" fill="#0e2618"/><path d="M1254 674L1281 762H1227Z" fill="#0e2618"/><path d="M1254 700L1293 778H1214Z" fill="#0e2618"/><path d="M1254 725L1305 791H1202Z" fill="#0e2618"/><path d="M1298 696L1317 759H1278Z" fill="#0e2618"/><path d="M1298 715L1326 771H1270Z" fill="#0e2618"/><path d="M1298 733L1335 780H1261Z" fill="#0e2618"/><path d="M1346 644L1378 745H1315Z" fill="#0e2618"/><path d="M1346 674L1392 764H1301Z" fill="#0e2618"/><path d="M1346 703L1406 779H1287Z" fill="#0e2618"/><path d="M1403 683L1427 761H1379Z" fill="#0e2618"/><path d="M1403 706L1438 775H1368Z" fill="#0e2618"/><path d="M1403 729L1449 787H1357Z" fill="#0e2618"/></svg>
     <div class="wrap hero-grid">
@@ -424,9 +461,18 @@
         <h2><span class="en">Annual plans, flat fees</span><span class="ko">연간 플랜, 정액 수임료</span></h2>
         <p><span class="en">Start with a review, then choose a yearly plan. Each plan includes your tax return.</span><span class="ko">리뷰로 시작한 뒤 연간 플랜을 선택합니다. 모든 플랜에 세금보고가 포함됩니다.</span></p>
       </div>
+      <p class="pay-off pay-ui" id="payCancelled" role="status" hidden><span class="en">Payment was not completed. You have not been charged.</span><span class="ko">결제가 완료되지 않았습니다. 요금은 청구되지 않았습니다.</span></p>
       <div class="entry">
-        <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b><span class="en">Tax Return Review</span><span class="ko">세금보고서 리뷰</span></b><small><span class="en">Last year's return checked for missed savings and audit exposure. Credited in full toward a plan signed within 60 days.</span><span class="ko">작년 세금보고서에서 놓친 절세 항목과 감사 위험을 점검합니다. 60일 이내 플랜 계약 시 전액 차감.</span></small></div><span class="p">$__P_REVIEW__</span></a>
-        <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b><span class="en">IRS Notice Review</span><span class="ko">IRS 통지서 리뷰</span></b><small><span class="en">What the letter means, what to send and by when. Credited in full toward audit advisory signed within 60 days.</span><span class="ko">통지서의 의미, 보낼 서류, 기한을 정리합니다. 60일 이내 감사 자문 계약 시 전액 차감.</span></small></div><span class="p">$__P_NOTICE__</span></a>
+        <div class="ei">
+          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b><span class="en">Tax Return Review</span><span class="ko">세금보고서 리뷰</span></b><small><span class="en">Last year's return checked for missed savings and audit exposure. Credited in full toward a plan signed within 60 days.</span><span class="ko">작년 세금보고서에서 놓친 절세 항목과 감사 위험을 점검합니다. 60일 이내 플랜 계약 시 전액 차감.</span></small></div><span class="p">$__P_REVIEW__</span></a>
+          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="REVIEW" hidden><span class="en">Pay online</span><span class="ko">온라인 결제</span></button>
+          <span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span>
+        </div>
+        <div class="ei">
+          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b><span class="en">IRS Notice Review</span><span class="ko">IRS 통지서 리뷰</span></b><small><span class="en">What the letter means, what to send and by when. Credited in full toward audit advisory signed within 60 days.</span><span class="ko">통지서의 의미, 보낼 서류, 기한을 정리합니다. 60일 이내 감사 자문 계약 시 전액 차감.</span></small></div><span class="p">$__P_NOTICE__</span></a>
+          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="NOTICE" hidden><span class="en">Pay online</span><span class="ko">온라인 결제</span></button>
+          <span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span>
+        </div>
       </div>
       <div class="tiers">
         <div class="tier rv">
@@ -492,7 +538,7 @@
         <div class="step rv"><b><span class="en">Answer a short questionnaire</span><span class="ko">짧은 질문지 작성</span></b><span><span class="en">Two minutes, no documents needed yet.</span><span class="ko">2분이면 됩니다. 서류는 아직 필요 없습니다.</span></span><br><em><span class="en">Automatic</span><span class="ko">자동</span></em></div>
         <div class="step rv"><b><span class="en">Get your document list</span><span class="ko">준비 서류 목록 수신</span></b><span><span class="en">Based on your answers, you see exactly what to prepare.</span><span class="ko">답변에 맞춰 준비할 서류를 바로 안내합니다.</span></span><br><em><span class="en">Automatic</span><span class="ko">자동</span></em></div>
         <div class="step rv"><b><span class="en">Phone consultation</span><span class="ko">전화 상담</span></b><span><span class="en">Confirm a call time, then speak with the CPA.</span><span class="ko">통화 시간을 확정한 뒤 회계사와 통화합니다.</span></span><br><em><span class="en">With the CPA</span><span class="ko">회계사 직접</span></em></div>
-        <div class="step rv"><b><span class="en">Engagement and billing</span><span class="ko">계약과 결제</span></b><span><span class="en">You receive an engagement letter and invoice by email.</span><span class="ko">계약서와 청구서를 이메일로 받습니다.</span></span></div>
+        <div class="step rv"><b><span class="en">Engagement and billing</span><span class="ko">계약과 결제</span></b><span><span class="en">You receive an engagement letter and invoice by email.<span class="pay-ui pay-flag" hidden> Invoices can be paid online by card.</span></span><span class="ko">계약서와 청구서를 이메일로 받습니다.<span class="pay-ui pay-flag" hidden> 청구서는 카드로 온라인 결제하실 수 있습니다.</span></span></span></div>
       </div>
     </div>
   </section>
@@ -526,8 +572,8 @@
       <h2 class="h2" style="text-align:center"><span class="en">Phone consultation with the CPA</span><span class="ko">회계사 전화 상담</span></h2>
       <p class="sub"><span class="en">Submit an inquiry and we will confirm a call time and send a payment link. The consultation fee is credited in full toward your engagement fee if you sign within 60 days.</span><span class="ko">문의를 제출하시면 통화 시간을 확정하고 결제 링크를 보내 드립니다. 60일 이내에 계약하시면 상담료 전액을 수임료에서 차감합니다.</span></p>
       <div class="calls">
-        <div class="call"><b><span class="en">Quick call · 20 minutes</span><span class="ko">간단 상담 · 20분</span></b><div class="p">$__P_CALL20__</div><p class="d"><span class="en">One question or a first look at an IRS letter.</span><span class="ko">질문 한 가지 또는 IRS 통지서 1차 검토.</span></p><a class="btn btn-light" href="#inquiry" data-pay="call20" data-plan="call-20"><span class="en">Request 20 minutes</span><span class="ko">20분 상담 요청</span></a></div>
-        <div class="call"><b><span class="en">Full consultation · 45 minutes</span><span class="ko">종합 상담 · 45분</span></b><div class="p">$__P_CALL45__</div><p class="d"><span class="en">Planning, inheritance and gift, or audit strategy.</span><span class="ko">절세 플랜, 상속·증여, 감사 대응 전략.</span></p><a class="btn btn-light" href="#inquiry" data-pay="call45" data-plan="call-45"><span class="en">Request 45 minutes</span><span class="ko">45분 상담 요청</span></a></div>
+        <div class="call"><b><span class="en">Quick call · 20 minutes</span><span class="ko">간단 상담 · 20분</span></b><div class="p">$__P_CALL20__</div><p class="d"><span class="en">One question or a first look at an IRS letter.</span><span class="ko">질문 한 가지 또는 IRS 통지서 1차 검토.</span></p><a class="btn btn-light" href="#inquiry" data-pay="call20" data-plan="call-20"><span class="en">Request 20 minutes</span><span class="ko">20분 상담 요청</span></a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL20" hidden><span class="en">Pay online</span><span class="ko">온라인 결제</span></button><span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span></div>
+        <div class="call"><b><span class="en">Full consultation · 45 minutes</span><span class="ko">종합 상담 · 45분</span></b><div class="p">$__P_CALL45__</div><p class="d"><span class="en">Planning, inheritance and gift, or audit strategy.</span><span class="ko">절세 플랜, 상속·증여, 감사 대응 전략.</span></p><a class="btn btn-light" href="#inquiry" data-pay="call45" data-plan="call-45"><span class="en">Request 45 minutes</span><span class="ko">45분 상담 요청</span></a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL45" hidden><span class="en">Pay online</span><span class="ko">온라인 결제</span></button><span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span></div>
       </div>
     </div>
   </section>
@@ -583,10 +629,25 @@
   </div>
 </footer>
 
+<dialog class="paydlg pay-ui" id="payDlg" aria-labelledby="payDlgTitle" hidden>
+  <form id="payForm" novalidate>
+    <h3 id="payDlgTitle"><span class="en">Pay online</span><span class="ko">온라인 결제</span></h3>
+    <div class="item"><b id="payItem"></b><span class="amt" id="payAmt"></span></div>
+    <div class="field"><label for="p_name"><span class="en">Full name</span><span class="ko">성함</span></label><input id="p_name" autocomplete="name" maxlength="120"></div>
+    <div class="field"><label for="p_email"><span class="en">Email</span><span class="ko">이메일</span></label><input id="p_email" type="email" autocomplete="email" maxlength="200"></div>
+    <p class="secure"><span class="en">You will be taken to Stripe's secure payment page. Card details are entered there, not on this site.</span><span class="ko">Stripe의 보안 결제 페이지로 이동합니다. 카드 정보는 이 사이트가 아니라 그 페이지에서 입력합니다.</span></p>
+    <span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span>
+    <div class="err" id="payErr" role="alert"></div>
+    <div class="wnav"><button type="button" class="btn btn-ghost" id="payClose"><span class="en">Cancel</span><span class="ko">취소</span></button><button type="submit" class="btn btn-primary" id="paySubmit"><span class="en">Continue to payment</span><span class="ko">결제 페이지로 이동</span></button></div>
+  </form>
+</dialog>
+
 <script>
 {
   const CONFIG = {
     api: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/intake",
+    // Online payments (Stripe Checkout). The pay UI stays hidden unless GET /config says it is enabled.
+    payApi: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/pay",
     // Stripe payment links. While empty, the booking buttons open the inquiry form instead.
     pay: { call20: "", call45: "" }
   };
@@ -743,6 +804,160 @@
     nm.textContent = ok ? t("nOk") : t("nFail");
     if (ok) nf.reset();
   });
+
+  // ---- Online payment (Stripe Checkout) ----
+  // Feature flag: nothing below shows unless GET /config returns enabled:true. If the pay function is
+  // unreachable or returns anything else, the page stays exactly as it is without payments.
+  // The browser never decides an amount: the server prices fixed items and stores invoice amounts.
+  const PAY_ITEMS = {
+    REVIEW: { en: "Tax Return Review", ko: "세금보고서 리뷰", price: "__P_REVIEW__" },
+    NOTICE: { en: "IRS Notice Review", ko: "IRS 통지서 리뷰", price: "__P_NOTICE__" },
+    CALL20: { en: "Quick call · 20 minutes", ko: "간단 상담 · 20분", price: "__P_CALL20__" },
+    CALL45: { en: "Full consultation · 45 minutes", ko: "종합 상담 · 45분", price: "__P_CALL45__" }
+  };
+  const both = (en, ko) => `<span class="en">${esc(en)}</span><span class="ko">${esc(ko)}</span>`;
+  const PM = {
+    eName: ["Please enter your name.", "성함을 입력해 주십시오."],
+    eEmail: ["Please enter a valid email address.", "올바른 이메일 주소를 입력해 주십시오."],
+    rate: ["Too many attempts. Please try again in an hour or email contact@hansolcpa.com.", "시도 횟수가 많습니다. 1시간 뒤 다시 시도하시거나 contact@hansolcpa.com 으로 이메일을 보내 주십시오."],
+    fail: ["We could not open the payment page. Please try again, or email contact@hansolcpa.com.", "결제 페이지를 열지 못했습니다. 다시 시도하시거나 contact@hansolcpa.com 으로 이메일을 보내 주십시오."],
+    going: ["Opening Stripe…", "Stripe로 이동 중…"],
+    loading: ["Loading your invoice…", "청구서를 불러오는 중입니다…"],
+    unavailable: ["Online payment is not available right now. Please email contact@hansolcpa.com and we will help you pay.", "지금은 온라인 결제를 이용할 수 없습니다. contact@hansolcpa.com 으로 이메일을 보내 주시면 결제를 도와 드리겠습니다."],
+    notFound: ["We could not find this invoice. Please check the link in your email, or email contact@hansolcpa.com.", "청구서를 찾을 수 없습니다. 이메일로 받으신 링크를 확인하시거나 contact@hansolcpa.com 으로 문의해 주십시오."],
+    paid: ["This invoice has been paid. Thank you.", "이미 결제가 완료된 청구서입니다. 감사합니다."],
+    void: ["This invoice has been cancelled. If you have a question, please email contact@hansolcpa.com.", "취소된 청구서입니다. 궁금하신 점은 contact@hansolcpa.com 으로 문의해 주십시오."],
+    processing: ["Your bank payment is being processed. You do not need to pay again.", "은행 결제가 처리 중입니다. 다시 결제하지 않으셔도 됩니다."]
+  };
+  const pm = k => both(PM[k][0], PM[k][1]);
+  const dollars = c => "$" + Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + String(c % 100).padStart(2, "0");
+  const payCall = async (path, payload) => {
+    const ctl = "AbortController" in window ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), 10000) : 0;
+    try {
+      const init = payload ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) } : {};
+      if (ctl) init.signal = ctl.signal;
+      const r = await fetch(CONFIG.payApi + path, init);
+      const j = await r.json().catch(() => ({}));
+      return { status: r.status, data: j || {} };
+    } finally { clearTimeout(timer); }
+  };
+  const goStripe = url => { if (typeof url === "string" && url.indexOf("https://checkout.stripe.com/") === 0) { location.href = url; return true; } return false; };
+  const params = new URLSearchParams(location.search);
+  const INV_STATES = ["paid", "void", "processing"];
+
+  // Return from Stripe. The URL alone proves nothing, so this only tells the visitor what to expect;
+  // the payment itself is recorded by the Stripe webhook on the server. Shown only when payments are enabled.
+  const paidFlag = params.get("paid");
+  if (paidFlag === "1" || paidFlag === "0") {
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+  }
+  const showReturn = () => {
+    if (paidFlag !== "1" && paidFlag !== "0") return;
+    const el = document.getElementById(paidFlag === "1" ? "paid" : "payCancelled");
+    el.hidden = false;
+    el.scrollIntoView({ block: "center" });
+  };
+
+  // Fixed-price items: a small dialog for name and email, then Stripe Checkout.
+  const dlg = document.getElementById("payDlg"), payForm = document.getElementById("payForm");
+  const payErr = document.getElementById("payErr"), paySubmit = document.getElementById("paySubmit");
+  const canDialog = !!dlg && typeof dlg.showModal === "function";
+  let payProduct = "", payOpener = null;
+  const closeDlg = () => { if (dlg.open) dlg.close(); };
+  if (canDialog) {
+    dlg.addEventListener("close", () => { dlg.hidden = true; if (payOpener) payOpener.focus(); });
+    dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); }); // click on the backdrop
+    dlg.addEventListener("keydown", e => { // keep Tab inside the dialog; Esc is handled by the browser
+      if (e.key !== "Tab") return;
+      const f = [...dlg.querySelectorAll("input,button")].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    document.getElementById("payClose").onclick = closeDlg;
+    document.querySelectorAll(".pay-btn[data-product]").forEach(b => b.addEventListener("click", () => {
+      const it = PAY_ITEMS[b.dataset.product]; if (!it) return;
+      payProduct = b.dataset.product; payOpener = b;
+      document.getElementById("payItem").innerHTML = both(it.en, it.ko);
+      document.getElementById("payAmt").textContent = "$" + it.price;
+      const n = document.getElementById("p_name"), m = document.getElementById("p_email");
+      if (!n.value && st.name) n.value = st.name;
+      if (!m.value && st.email) m.value = st.email;
+      payErr.innerHTML = ""; paySubmit.disabled = false;
+      dlg.hidden = false; dlg.showModal();
+      (n.value ? m.value ? paySubmit : m : n).focus();
+    }));
+    payForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (paySubmit.disabled) return;
+      const name = document.getElementById("p_name").value.trim(), email = document.getElementById("p_email").value.trim();
+      if (name.length < 2) { payErr.innerHTML = pm("eName"); document.getElementById("p_name").focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { payErr.innerHTML = pm("eEmail"); document.getElementById("p_email").focus(); return; }
+      paySubmit.disabled = true; payErr.innerHTML = pm("going");
+      let res = null;
+      try { res = await payCall("/checkout", { product: payProduct, name, email, lang }); } catch (err) {}
+      if (res && res.status === 200 && goStripe(res.data.url)) return; // leave the button disabled while the browser navigates
+      payErr.innerHTML = pm(res && res.status === 429 ? "rate" : "fail");
+      paySubmit.disabled = false;
+    });
+  }
+
+  // Invoice pay view: /?pay=<token>#pay
+  const payToken = params.get("pay");
+  const payBox = document.getElementById("payBox"), paySec = document.getElementById("pay");
+  async function showInvoice(enabled) {
+    paySec.hidden = false;
+    if (!enabled) { payBox.innerHTML = `<p>${pm("unavailable")}</p>`; return; }
+    payBox.innerHTML = `<p>${pm("loading")}</p>`;
+    let res = null;
+    try { res = await payCall("/invoice", { token: payToken }); } catch (e) {} // POST: the token stays out of request logs
+    if (!res || (res.status !== 200 && res.status !== 404 && res.status !== 429)) { payBox.innerHTML = `<p>${pm("unavailable")}</p>`; return; }
+    if (res.status === 429) { payBox.innerHTML = `<p>${pm("rate")}</p>`; return; }
+    const inv = res.data && res.data.invoice;
+    if (res.status === 404 || !inv) { payBox.innerHTML = `<p>${pm("notFound")}</p>`; return; }
+    const amt = Number.isInteger(inv.amount_cents) ? dollars(inv.amount_cents) : "";
+    const who = inv.first_name ? both(`Invoice for ${inv.first_name}`, `${inv.first_name} 님 청구서`) : both("Your invoice", "청구서");
+    const status = INV_STATES.includes(inv.status) ? `<p><b>${pm(inv.status)}</b></p>` : "";
+    payBox.innerHTML = `<h2>${who}</h2>
+      <dl><dt>${both("Description", "내용")}</dt><dd>${esc(inv.description)}</dd><dt>${both("Amount", "금액")}</dt><dd>${esc(amt)}</dd></dl>
+      ${status}
+      ${inv.status === "open" ? `<p class="secure">${both("You will be taken to Stripe's secure payment page. Card details are entered there, not on this site.", "Stripe의 보안 결제 페이지로 이동합니다. 카드 정보는 이 사이트가 아니라 그 페이지에서 입력합니다.")}</p>
+        <span class="test-note pay-ui pay-test" hidden>${both("Test mode — no real charge", "테스트 모드 · 실제로 결제되지 않습니다")}</span>
+        <div class="err" id="invErr" role="alert"></div>
+        <button type="button" class="btn btn-primary" id="invPay">${both("Pay invoice", "청구서 결제하기")}</button>` : ""}`;
+    if (payConfig && payConfig.mode === "test") payBox.querySelectorAll(".pay-test").forEach(x => { x.hidden = false; });
+    const btn = document.getElementById("invPay");
+    if (btn) btn.onclick = async () => {
+      const err = document.getElementById("invErr");
+      btn.disabled = true; err.innerHTML = pm("going");
+      let r = null;
+      try { r = await payCall("/invoice-checkout", { token: payToken, lang }); } catch (e) {}
+      if (r && r.status === 200 && goStripe(r.data.url)) return;
+      if (r && r.status === 409 && INV_STATES.includes(r.data.error)) { showInvoice(true); return; } // paid, void or processing meanwhile
+      err.innerHTML = pm(r && r.status === 429 ? "rate" : "fail");
+      btn.disabled = false;
+    };
+  }
+
+  let payConfig = null;
+  (async () => {
+    try {
+      const r = await payCall("/config");
+      if (r.status === 200 && r.data && r.data.enabled === true) payConfig = r.data;
+    } catch (e) {}
+    if (payConfig) {
+      document.querySelectorAll(".pay-flag").forEach(x => { x.hidden = false; });
+      showReturn();
+      if (canDialog) document.querySelectorAll(".pay-btn[data-product]").forEach(b => { b.hidden = false; });
+      if (payConfig.mode === "test" && canDialog) document.querySelectorAll(".pay-test").forEach(x => { x.hidden = false; });
+    }
+    if (payToken) {
+      await showInvoice(!!payConfig);
+      paySec.scrollIntoView({ block: "start" });
+    }
+  })();
 
   langBtn.addEventListener("click", () => { save(); setLang(lang === "en" ? "ko" : "en"); });
   let saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
