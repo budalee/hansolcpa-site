@@ -6,7 +6,7 @@
 // index.ts wires this handler to Supabase and Deno.serve; the tests import this module directly.
 import { CURRENCY, isProduct, type ProductCode, PRODUCTS } from "./prices.ts";
 
-export const STRIPE_VERSION = "2025-03-31.basil"; // pin; the webhook endpoint in Stripe must use the same version
+export const STRIPE_VERSION = "2025-08-27.basil"; // pin; the webhook endpoint in Stripe must use the same version
 const STRIPE_API = "https://api.stripe.com/v1";
 const CHECKOUT_PREFIX = "https://checkout.stripe.com/";
 const ALLOWED = new Set(["https://hansolcpa.com", "https://www.hansolcpa.com"]);
