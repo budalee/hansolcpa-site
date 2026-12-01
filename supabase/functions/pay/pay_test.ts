@@ -125,7 +125,7 @@ function setup(envOverrides: Record<string, string | undefined> = {}) {
   const expired: string[] = [];
   const emailCalls: Call[] = [];
   const emails: Mail[] = []; // delivered, deduplicated by Idempotency-Key the way Resend does
-  const o = { sessionN: 0, emailFails: false, stripe: "ok" as "ok" | "hang" | "error" | "badurl", expireFails: false };
+  const o = { sessionN: 0, emailFails: false, stripe: "ok" as "ok" | "hang" | "hangbody" | "error" | "badurl", expireFails: false };
   const fakeFetch = (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const url = String(input);
     const headers = Object.fromEntries(new Headers(init?.headers).entries());
@@ -136,6 +136,15 @@ function setup(envOverrides: Record<string, string | undefined> = {}) {
       if (m) {
         expired.push(decodeURIComponent(m[1]));
         return Promise.resolve(o.expireFails ? new Response('{"error":{"type":"invalid_request_error"}}', { status: 400 }) : new Response("{}"));
+      }
+      if (o.stripe === "hangbody") { // headers arrive at once, the body never finishes until aborted
+        const body = new ReadableStream({
+          start(c) {
+            c.enqueue(new TextEncoder().encode('{"id":"cs_slow",'));
+            init?.signal?.addEventListener("abort", () => c.error(new DOMException("aborted", "AbortError")));
+          },
+        });
+        return Promise.resolve(new Response(body, { status: 200 }));
       }
       if (o.stripe === "hang") {
         return new Promise((_, reject) => init?.signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError"))));
@@ -695,12 +704,23 @@ Deno.test("admin: per-IP limit is checked before the token; a correct token is r
   h.advance(3600_000 + 1);
   assertEquals((await h.handler(admin("/admin/invoice", good))).status, 200);
 });
-Deno.test("admin: 50 failures per hour across all IPs lock the admin routes", async () => {
+Deno.test("admin: 50+ failures across all IPs send ONE owner alert per hour and never lock the owner out", async () => {
   const h = setup();
-  for (let ip = 0; ip < 5; ip++) for (let i = 0; i < 10; i++) await h.handler(admin("/admin/invoice", {}, "wrong", `192.0.2.${ip}`));
   const good = { client_name: "Min Park", client_email: "min@example.com", description: "x invoice", amount_cents: 5000 };
-  assertEquals((await h.handler(admin("/admin/invoice", good, ADMIN, "203.0.113.99"))).status, 429);
-  assertEquals(h.db.invoices.size, 0);
+  for (let ip = 0; ip < 5; ip++) for (let i = 0; i < 10; i++) await h.handler(admin("/admin/invoice", {}, "wrong", `192.0.2.${ip}`));
+  const alerts = () => h.emails.filter((m) => m.subject.includes("failed admin attempts"));
+  assertEquals(alerts().length, 1);
+  assertEquals(alerts()[0].to, [OWNER]);
+  for (let ip = 5; ip < 9; ip++) for (let i = 0; i < 10; i++) await h.handler(admin("/admin/invoice", {}, "wrong", `192.0.2.${ip}`));
+  assertEquals(alerts().length, 1); // still one this hour
+  const alertCalls = h.emailCalls.filter((c) => c.body.includes("failed admin attempts"));
+  assertEquals(alertCalls.length, 1); // one send attempt, not one per failure
+  assertEquals(alertCalls[0].headers["idempotency-key"], `hansol-admin-alert-${Math.floor(h.now() / 3600_000)}`);
+  assertEquals((await h.handler(admin("/admin/invoice", good, ADMIN, "203.0.113.99"))).status, 200); // owner still gets in
+  assertEquals((await h.handler(admin("/admin/invoice", good, ADMIN, "192.0.2.0"))).status, 429); // a limited address does not
+  h.advance(3600_000);
+  for (let i = 0; i < 50; i++) await h.handler(admin("/admin/invoice", {}, "wrong", `198.18.0.${i}`));
+  assertEquals(alerts().length, 2); // next hour, next alert
 });
 Deno.test("admin: amount must be an integer between 100 and 5,000,000 cents", async () => {
   const h = setup();
@@ -778,4 +798,121 @@ Deno.test("unknown route is 404, CORS preflight only allows the site origins", a
   assertEquals(ok.headers.get("access-control-allow-origin"), "https://www.hansolcpa.com");
   const bad = await h.handler(req("/checkout", { method: "OPTIONS", headers: { origin: "https://evil.example" } }));
   assertEquals(bad.headers.get("access-control-allow-origin"), null);
+});
+
+// ---------- third review ----------
+Deno.test("mode detection fails closed: only sk_/rk_ live or test keys enable payments; whitespace is trimmed", async () => {
+  for (const [key, enabled, mode] of [
+    ["  sk_test_unit_test_only \n", true, "test"], ["rk_live_unit_test_only", true, "live"], ["sk_live_unit_test_only", true, "live"],
+    ['"sk_live_unit_test_only"', false, null], ["pk_live_unit_test_only", false, null], ["sk_lve_typo", false, null],
+    ["live", false, null], [undefined, false, null],
+  ] as [string | undefined, boolean, string | null][]) {
+    const h = setup({ STRIPE_SECRET_KEY: key });
+    assertEquals(await (await h.handler(req("/config"))).json(), { enabled, mode }, String(key));
+    const co = await h.handler(post("/checkout", { product: "REVIEW", name: "Jane", email: "jane@example.com" }));
+    assertEquals(co.status, enabled ? 200 : 503, String(key));
+    const r = await h.handler(admin("/admin/invoice", { client_name: "Min Park", client_email: "min@example.com", description: "x invoice", amount_cents: 5000, send_email: true }));
+    if (enabled) assertEquals(r.status, 200);
+    else {
+      assertEquals([r.status, (await r.json()).error], [503, "payments_not_configured"], String(key));
+      assertEquals(h.db.invoices.size, 0);
+      assertEquals(h.emailCalls.length, 0);
+    }
+  }
+});
+Deno.test("with payments off, invoices are not found and invoice checkout refuses", async () => {
+  const h = setup({ STRIPE_SECRET_KEY: "sk_live_unit_test_only" });
+  const inv = await makeInvoice(h);
+  h.env.STRIPE_SECRET_KEY = "pk_live_oops";
+  assertEquals((await lookup(h, inv.token)).status, 404);
+  assertEquals((await invoiceCheckout(h, inv.token)).status, 503);
+});
+Deno.test("webhook works with only STRIPE_WEBHOOK_SECRET, using the row's livemode", async () => {
+  const h = setup({ STRIPE_SECRET_KEY: "sk_live_unit_test_only" });
+  const p = await checkoutProduct(h);
+  h.env.STRIPE_SECRET_KEY = undefined; // payments switched off after the checkout
+  assertEquals((await webhook(h, "checkout.session.completed", session(p), { livemode: true })).status, 200);
+  assertEquals(h.db.payments.get(p.id)!.status, "paid");
+  assert(h.emails.some((m) => m.to[0] === "jane@example.com" && !m.subject.includes("[TEST]")));
+  const h2 = setup();
+  const p2 = await checkoutProduct(h2);
+  h2.env.STRIPE_SECRET_KEY = undefined;
+  await webhook(h2, "checkout.session.completed", session(p2), { livemode: false });
+  assertEquals(h2.db.payments.get(p2.id)!.status, "paid");
+  for (const m of h2.emails) assertEquals(m.to, [OWNER]); // a test row still never emails the client
+  assertEquals((await webhook(h2, "checkout.session.completed", session(p2), { livemode: true, id: "evt_wrongmode" })).status, 200);
+  assert(h2.emails.some((m) => m.subject.includes("mode mismatch")));
+});
+Deno.test("async_payment_failed alerts the owner and, in live mode, tells the client the invoice can be paid again", async () => {
+  const h = setup({ STRIPE_SECRET_KEY: "sk_live_unit_test_only" });
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  const p = [...h.db.payments.values()][0];
+  await webhook(h, "checkout.session.completed", session(p, { payment_status: "unpaid" }), { livemode: true });
+  await webhook(h, "checkout.session.async_payment_failed", session(p, { payment_status: "unpaid" }), { livemode: true, id: "evt_fail" });
+  const owner = h.emails.filter((m) => m.to[0] === OWNER);
+  const client = h.emails.filter((m) => m.to[0] === "min@example.com");
+  assertEquals(owner.length, 1);
+  assert(owner[0].subject.startsWith("Bank payment failed: $1,250.00"));
+  assertEquals(client.length, 1);
+  assertEquals(client[0].subject, "Hansol CPA: your bank payment did not go through"); // page language was en
+  assert(client[0].html.includes("The invoice is still open"));
+  assert(client[0].html.includes(`?pay=${inv.token}#pay`));
+  // redelivery does not send again
+  h.db.events.get("evt_fail")!.processed = false;
+  await webhook(h, "checkout.session.async_payment_failed", session(p, { payment_status: "unpaid" }), { livemode: true, id: "evt_fail" });
+  assertEquals(h.emails.length, 2);
+});
+Deno.test("async_payment_failed in test mode sends the client copy to the owner only", async () => {
+  const h = setup();
+  const p = await checkoutProduct(h);
+  await webhook(h, "checkout.session.completed", session(p, { payment_status: "unpaid" }));
+  await webhook(h, "checkout.session.async_payment_failed", session(p, { payment_status: "unpaid" }));
+  assertEquals(h.emails.length, 2);
+  for (const m of h.emails) {
+    assertEquals(m.to, [OWNER]);
+    assert(m.subject.startsWith("[TEST] "));
+  }
+  assert(h.emails.some((m) => m.html.includes("You can try again at hansolcpa.com")));
+});
+Deno.test("checkout sessions turn off adaptive pricing so amounts stay in USD", async () => {
+  const h = setup();
+  await checkoutProduct(h);
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  for (const c of h.stripe) assertEquals(new URLSearchParams(c.body).get("adaptive_pricing[enabled]"), "false");
+  assertEquals(h.stripe.length, 2);
+});
+Deno.test("void reports sessions that could not be expired", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  h.o.expireFails = true;
+  assertEquals(await (await h.handler(admin("/admin/invoice/void", { id: inv.id }))).json(), { ok: true, status: "void", open_sessions_not_expired: 1 });
+  const inv2 = await makeInvoice(h);
+  await invoiceCheckout(h, inv2.token);
+  h.o.expireFails = false;
+  assertEquals(await (await h.handler(admin("/admin/invoice/void", { id: inv2.id }))).json(), { ok: true, status: "void" });
+});
+Deno.test("the fetch timeout also covers a response body that never finishes", async () => {
+  const h = setup();
+  h.o.stripe = "hangbody";
+  const t0 = Date.now();
+  const r = await h.handler(post("/checkout", { product: "REVIEW", name: "Jane", email: "jane@example.com" }));
+  assertEquals(r.status, 500);
+  assert(Date.now() - t0 < 2000);
+});
+Deno.test("webhook without Content-Length stops reading after 256 KB, before any signature work", async () => {
+  const h = setup();
+  let pulled = 0;
+  const endless = new ReadableStream({
+    pull(c) {
+      pulled++;
+      c.enqueue(new Uint8Array(64 * 1024));
+    },
+  });
+  const r = await h.handler(new Request(BASE + "/webhook", { method: "POST", body: endless, headers: { "stripe-signature": "t=1,v1=00" } }));
+  assertEquals(r.status, 413);
+  assert(pulled <= 6, `pulled ${pulled} chunks`);
+  assertEquals(h.db.events.size, 0);
 });

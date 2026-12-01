@@ -17,7 +17,7 @@ const MAX_WEBHOOK_BYTES = 256 * 1024;
 const SESSION_TTL_S = 35 * 60; // Stripe's minimum is 30 minutes
 const REUSE_WINDOW_MS = 30 * 60_000; // reuse an invoice's open session younger than this
 const MIN_ADMIN_TOKEN = 32;
-const LIMITS = { checkout: 10, invoice: 30, invoiceCheckout: 10, adminFailPerIp: 10, adminFailGlobal: 50 }; // per hour
+const LIMITS = { checkout: 10, invoice: 30, invoiceCheckout: 10, adminFailPerIp: 10, adminFailAlert: 50 }; // per hour
 const NIL_UUID = "00000000-0000-0000-0000-000000000000";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HANDLED = new Set([
@@ -205,23 +205,34 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
   const timeoutMs = deps.timeoutMs ?? 10_000;
   const env = (k: string) => (deps.env(k) ?? "").trim();
   const siteUrl = () => (env("SITE_URL") || "https://hansolcpa.com").replace(/\/+$/, "");
-  const stripeKey = () => env("STRIPE_SECRET_KEY");
-  const enabled = () => !!stripeKey() && !!env("STRIPE_WEBHOOK_SECRET");
-  const testKey = () => /^(sk|rk)_test_/.test(stripeKey());
-  /** true = live key, false = test key, null = no key configured. */
-  const keyLive = (): boolean | null => (stripeKey() ? !testKey() : null);
-  /** Mode new rows get and that stored invoices must match. Without a key, treated as live. */
-  const currentLive = () => keyLive() ?? true;
-  /** Real people may only be emailed for live rows while a live (or no) key is configured. */
+  const stripeKey = () => env("STRIPE_SECRET_KEY"); // env() trims surrounding whitespace
+  /**
+   * Fails closed: "live" only for sk_live_/rk_live_, "test" only for sk_test_/rk_test_. Anything else (unset,
+   * quoted, a publishable pk_ key, a typo) means payments are off.
+   */
+  const keyMode = (): "live" | "test" | null => {
+    const k = stripeKey();
+    return /^(sk|rk)_live_/.test(k) ? "live" : /^(sk|rk)_test_/.test(k) ? "test" : null;
+  };
+  /** true = live key, false = test key, null = no usable key (payments off). */
+  const keyLive = (): boolean | null => (keyMode() === null ? null : keyMode() === "live");
+  const enabled = () => keyMode() !== null && !!env("STRIPE_WEBHOOK_SECRET");
+  /**
+   * Real people may only be emailed for live rows, and never while a test key is configured. With no usable key
+   * (webhook-only operation) the row's own livemode decides.
+   */
   const isLive = (rowLive: boolean) => rowLive && keyLive() !== false;
   const nowIso = () => new Date(deps.now()).toISOString();
   const ownerEmail = () => env("OWNER_EMAIL") || "hansolcpa@gmail.com";
 
-  async function timedFetch(url: string, init: RequestInit): Promise<Response> {
+  /** fetch with a timeout that stays active until the whole response body has been read. */
+  async function timedFetch(url: string, init: RequestInit): Promise<{ ok: boolean; status: number; text: string }> {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), timeoutMs);
     try {
-      return await deps.fetch(url, { ...init, signal: ctl.signal });
+      const r = await deps.fetch(url, { ...init, signal: ctl.signal });
+      const text = await r.text();
+      return { ok: r.ok, status: r.status, text };
     } finally {
       clearTimeout(timer);
     }
@@ -256,7 +267,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       },
       body: new URLSearchParams(params).toString(),
     });
-    const text = await r.text();
+    const text = r.text;
     if (!r.ok) {
       let info: Record<string, unknown> = {};
       try {
@@ -286,6 +297,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       ["cancel_url", `${siteUrl()}/?paid=0#pricing`],
       ["locale", p.lang === "ko" ? "ko" : "en"],
       ["expires_at", String(Math.floor(deps.now() / 1000) + SESSION_TTL_S)],
+      ["adaptive_pricing[enabled]", "false"], // keep the amount in USD; no conversion to the payer's currency
     ];
     const s = await stripePost("/checkout/sessions", params, `hansol-checkout-${p.id}`);
     if (typeof s?.id !== "string" || typeof s?.url !== "string" || !s.url.startsWith(CHECKOUT_PREFIX)) {
@@ -296,19 +308,26 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     return s.url;
   }
 
-  /** Best effort: expire an invoice's other open Checkout Sessions so it cannot be paid twice. Never throws. */
-  async function expireOtherSessions(invoiceId: string, keepSessionId: string | null) {
+  /**
+   * Best effort: expire an invoice's other open Checkout Sessions so it cannot be paid twice. Never throws.
+   * Returns how many sessions may still be open (null if they could not even be listed).
+   */
+  async function expireOtherSessions(invoiceId: string, keepSessionId: string | null): Promise<number | null> {
+    let failed = 0;
     try {
       for (const o of await db.openSessionsForInvoice(invoiceId)) {
         if (!o.stripe_session_id || o.stripe_session_id === keepSessionId) continue;
         try {
           await stripePost(`/checkout/sessions/${encodeURIComponent(o.stripe_session_id)}/expire`, [], `hansol-expire-${o.stripe_session_id}`);
         } catch (e) {
+          failed++;
           console.error("pay: could not expire session", o.stripe_session_id, e instanceof Error ? e.message : "error");
         }
       }
+      return failed;
     } catch (e) {
       console.error("pay: could not list open sessions", invoiceId, e instanceof Error ? e.message : "error");
+      return null;
     }
   }
 
@@ -450,7 +469,32 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     await alertOwner("Stripe event ignored: test/live mode mismatch", [
       `Event ${event.id} (${event.type}, livemode ${event.livemode === true}) was ignored: ${why}.`,
       "No payment or invoice was changed. Check that the webhook endpoint, its signing secret and STRIPE_SECRET_KEY are all test or all live.",
-    ], `hansol-mode-${event.id}`, keyLive() !== false);
+    ], `hansol-mode-${event.id}`, keyLive() ?? event.livemode === true);
+  }
+
+  // A bank debit that did not go through. Safe to re-run: the emails carry idempotency keys.
+  async function notifyFailed(p: PaymentRow) {
+    const live = isLive(p.livemode);
+    const amount = money(p.amount_cents);
+    const inv = p.invoice_id ? await db.getInvoice(p.invoice_id) : null;
+    const item = p.kind === "product" && p.product ? PRODUCTS[p.product] : null;
+    const label = (lang: Lang) => item ? item[lang] : inv?.description ?? (lang === "ko" ? "청구서" : "Invoice");
+    const payAgain = inv && inv.status === "open" ? `${siteUrl()}/?pay=${inv.token}#pay` : null;
+    await alertOwner(`Bank payment failed: ${amount} — ${label("en")} — ${p.name}`, [
+      `The bank payment of ${amount} for ${label("en")} from ${p.name} (${p.email}) did not go through.`,
+      p.invoice_id ? "The invoice is open again and the client can pay it with the same link." : "Nothing was delivered for this payment.",
+    ], `hansol-failed-owner-${p.id}`, live);
+    const link = payAgain
+      ? `<p><a href="${esc(payAgain)}" style="display:inline-block;background:#225a33;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">${p.lang === "ko" ? "청구서 다시 결제하기" : "Pay the invoice again"}</a></p>`
+      : "";
+    const inner = p.lang === "ko"
+      ? `<p>${esc(p.name)} 님, 안녕하세요.</p>
+<p><b>${esc(label("ko"))}</b> ${esc(amount)} 은행 결제가 처리되지 않았습니다.</p>
+<p>${payAgain ? "청구서는 아직 미결제 상태이며, 아래 링크에서 다시 결제하실 수 있습니다." : "hansolcpa.com 에서 다시 결제하시거나 이 이메일에 회신해 주십시오."}</p>${link}`
+      : `<p>Hello ${esc(p.name)},</p>
+<p>Your bank payment of ${esc(amount)} for <b>${esc(label("en"))}</b> did not go through.</p>
+<p>${payAgain ? "The invoice is still open, and you can pay it again with the link below." : "You can try again at hansolcpa.com, or reply to this email."}</p>${link}`;
+    await sendToClient(live, p.email, p.lang === "ko" ? "[한솔회계법인] 은행 결제가 처리되지 않았습니다" : "Hansol CPA: your bank payment did not go through", inner, `hansol-failed-client-${p.id}`);
   }
 
   async function handleEvent(event: Record<string, any>) {
@@ -493,6 +537,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
             await db.updateInvoice(inv.id, ["paid"], { status: "open", paid_at: null, stripe_session_id: null });
           }
         }
+        if ((await db.getPayment(p.id))?.status === "failed") await notifyFailed(p);
         return;
       }
       case "checkout.session.expired":
@@ -501,20 +546,59 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     }
   }
 
-  // Rate limit first (per IP and across all IPs), then compare. A correct token is refused while limited.
+  // The per-address limit is checked before the token is compared: a limited address is refused even with the
+  // correct token. There is no global lock (anyone could then lock the owner out); instead, many failures across
+  // all addresses send the owner one alert per hour.
   async function isAdmin(req: Request): Promise<"ok" | "disabled" | "denied" | "limited"> {
     const expected = env("ADMIN_TOKEN");
     if (expected.length < MIN_ADMIN_TOKEN) return "disabled";
     const h = await ipHash(req);
     const since = new Date(deps.now() - 3600_000).toISOString();
-    if (
-      (await db.countRequests(h, "pay_admin_fail", since)) >= LIMITS.adminFailPerIp ||
-      (await db.countRequests(null, "pay_admin_fail", since)) >= LIMITS.adminFailGlobal
-    ) return "limited";
+    if ((await db.countRequests(h, "pay_admin_fail", since)) >= LIMITS.adminFailPerIp) return "limited";
     const given = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
     if (given && safeEqual(await sha256(given), await sha256(expected))) return "ok";
     await db.logRequest(h, "pay_admin_fail");
+    await maybeAlertAdminFailures(since);
     return "denied";
+  }
+
+  async function maybeAlertAdminFailures(sinceIso: string) {
+    const total = await db.countRequests(null, "pay_admin_fail", sinceIso);
+    if (total < LIMITS.adminFailAlert) return;
+    const hour = Math.floor(deps.now() / 3600_000);
+    const hourStart = new Date(hour * 3600_000).toISOString();
+    if ((await db.countRequests(null, "pay_admin_alert", hourStart)) > 0) return; // already alerted this clock hour
+    await db.logRequest("all", "pay_admin_alert");
+    await alertOwner("Many failed admin attempts on the payment function", [
+      `${total} requests with a wrong admin token in the last hour, across all addresses.`,
+      "Each address is blocked after 10 failures; your own correct token keeps working from other addresses.",
+      "If this was not you, consider replacing ADMIN_TOKEN (openssl rand -hex 32) in the Supabase secrets.",
+    ], `hansol-admin-alert-${hour}`, true);
+  }
+
+  /** Reads the body but stops (and cancels the stream) as soon as it exceeds `max` bytes; null if too large. */
+  async function readAtMost(req: Request, max: number): Promise<Uint8Array | null> {
+    if (!req.body) return new Uint8Array(0);
+    const reader = req.body.getReader();
+    const parts: Uint8Array[] = [];
+    let total = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.length;
+      if (total > max) {
+        await reader.cancel().catch(() => {});
+        return null;
+      }
+      parts.push(value);
+    }
+    const out = new Uint8Array(total);
+    let at = 0;
+    for (const part of parts) {
+      out.set(part, at);
+      at += part.length;
+    }
+    return out;
   }
 
   // ----- routes -----
@@ -531,8 +615,8 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       if (!secret) return json({ ok: false, error: "disabled" }, 503, null);
       const declared = Number(req.headers.get("content-length") ?? "0");
       if (!Number.isFinite(declared) || declared > MAX_WEBHOOK_BYTES) return json({ ok: false, error: "too_large" }, 413, null);
-      const raw = new Uint8Array(await req.arrayBuffer());
-      if (raw.length > MAX_WEBHOOK_BYTES) return json({ ok: false, error: "too_large" }, 413, null);
+      const raw = await readAtMost(req, MAX_WEBHOOK_BYTES); // also covers a missing or false Content-Length
+      if (!raw) return json({ ok: false, error: "too_large" }, 413, null);
       const ok = await verifyStripeSignature(req.headers.get("stripe-signature") ?? "", raw, secret, deps.now());
       if (!ok) return json({ ok: false, error: "signature" }, 400, null);
       let event: Record<string, any>;
@@ -551,7 +635,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     }
 
     if (path === "/config" && req.method === "GET") {
-      return json({ enabled: enabled(), mode: stripeKey() ? (testKey() ? "test" : "live") : null }, 200, origin);
+      return json({ enabled: enabled(), mode: enabled() ? keyMode() : null }, 200, origin);
     }
 
     if (path.startsWith("/admin/")) {
@@ -575,10 +659,13 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
         if (typeof amount !== "number" || !Number.isInteger(amount) || amount < MIN_CENTS || amount > MAX_CENTS) {
           return json({ ok: false, error: "amount_cents" }, 400, null);
         }
+        // No usable Stripe key or webhook secret: nothing is stored and nobody is emailed.
+        const mode = keyLive();
+        if (!enabled() || mode === null) return json({ ok: false, error: "payments_not_configured" }, 503, null);
         const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
         const inv: InvoiceRow = {
           id: crypto.randomUUID(), token, client_name, client_email, description, amount_cents: amount,
-          currency: CURRENCY, lang, status: "open", livemode: currentLive(), paid_at: null, stripe_session_id: null,
+          currency: CURRENCY, lang, status: "open", livemode: mode, paid_at: null, stripe_session_id: null,
         };
         await db.insertInvoice(inv);
         const pay_url = `${siteUrl()}/?pay=${token}#pay`;
@@ -605,8 +692,10 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
         const id = clean(body.id, 40);
         if (!UUID_RE.test(id)) return json({ ok: false, error: "id" }, 400, null);
         if (await db.updateInvoice(id, ["open"], { status: "void" })) {
-          await expireOtherSessions(id, null);
-          return json({ ok: true, status: "void" }, 200, null);
+          const notExpired = await expireOtherSessions(id, null);
+          // Sessions that could not be expired can still be paid until Stripe expires them (at most 35 minutes);
+          // such a payment only alerts the owner. null = the open sessions could not even be listed.
+          return json(notExpired === 0 ? { ok: true, status: "void" } : { ok: true, status: "void", open_sessions_not_expired: notExpired }, 200, null);
         }
         const inv = await db.getInvoice(id);
         if (!inv) return json({ ok: false, error: "not_found" }, 404, null);
@@ -620,11 +709,13 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       const body = await readJson(req);
       if (!body) return json({ ok: false, error: "bad_json" }, 400, origin);
       const lang: Lang = body.lang === "ko" ? "ko" : "en";
-      // Invoices created under the other Stripe mode (test vs live) are treated as not found.
+      // Invoices created under the other Stripe mode (test vs live), or any invoice while payments are off,
+      // are treated as not found.
       const findInvoice = async (): Promise<InvoiceRow | null> => {
         const token = clean(body.token, 100);
         const inv = token ? await db.getInvoiceByToken(token) : null;
-        return inv && inv.livemode === currentLive() ? inv : null;
+        const mode = keyLive();
+        return inv && mode !== null && inv.livemode === mode ? inv : null;
       };
 
       // The token is in the POST body, not the URL, so it does not land in request logs.
@@ -659,7 +750,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
         // Any amount or currency the browser sends is ignored: the price comes from prices.ts only.
         const p: PaymentRow = {
           id: crypto.randomUUID(), kind: "product", product, invoice_id: null, name, email,
-          amount_cents: PRODUCTS[product].cents, currency: CURRENCY, lang, status: "created", livemode: currentLive(),
+          amount_cents: PRODUCTS[product].cents, currency: CURRENCY, lang, status: "created", livemode: keyLive() === true,
           stripe_session_id: null, stripe_session_url: null, stripe_payment_intent: null, created_at: nowIso(),
         };
         await db.insertPayment(p);
