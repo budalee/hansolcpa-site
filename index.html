@@ -6,6 +6,21 @@
 <title>Hansol CPA | 한솔회계법인 — Tax Planning by a Former IRS Revenue Agent</title>
 <meta name="description" content="Hansol CPA LLC (한솔회계법인), Alpharetta, Georgia. Tax planning for high-net-worth individuals, inheritance and gift tax planning, investment tax consulting, IRS audit advisory, nonprofit and tax-exempt services, and business entity registration by a CPA and former IRS Revenue Agent. 한국어 상담 가능.">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://hansolcpa.com/">
+<meta name="theme-color" content="#12301f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hansol CPA">
+<meta property="og:url" content="https://hansolcpa.com/">
+<meta property="og:title" content="Hansol CPA | 한솔회계법인 — Tax Planning by a Former IRS Revenue Agent">
+<meta property="og:description" content="Tax planning, inheritance and gift tax, investment tax and IRS audit advisory by a CPA and former IRS Revenue Agent in Alpharetta, Georgia. 한국어 상담 가능.">
+<meta property="og:image" content="https://hansolcpa.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hansol CPA, Alpharetta, Georgia">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"Hansol CPA LLC","alternateName":"한솔회계법인","url":"https://hansolcpa.com/","logo":"https://hansolcpa.com/favicon.png","image":"https://hansolcpa.com/og.png","description":"Tax planning, inheritance and gift tax, investment tax, IRS audit advisory, nonprofit and entity setup services by a CPA and former IRS Revenue Agent. Consultation in English and Korean.","email":"contact@hansolcpa.com","telephone":"+1-770-383-5455","address":{"@type":"PostalAddress","streetAddress":"4550 N Point Pkwy, Suite 200","addressLocality":"Alpharetta","addressRegion":"GA","postalCode":"30022","addressCountry":"US"},"areaServed":"US","availableLanguage":["English","Korean"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
@@ -629,7 +644,7 @@
   </div>
 </footer>
 
-<dialog class="paydlg pay-ui" id="payDlg" aria-labelledby="payDlgTitle" hidden>
+<dialog class="paydlg pay-ui" id="payDlg" aria-label="Pay online" hidden>
   <form id="payForm" novalidate>
     <h3 id="payDlgTitle"><span class="en">Pay online</span><span class="ko">온라인 결제</span></h3>
     <div class="item"><b id="payItem"></b><span class="amt" id="payAmt"></span></div>
@@ -682,9 +697,21 @@
   let lang = "en";
   const t = k => T[lang][k];
 
+  // Labels hold both languages and CSS hides one, but screen readers build a field's name from the whole label,
+  // so "Full name성함" was read out. Give such fields (and the payment dialog) a name in the current language only.
+  const syncNames = () => {
+    document.querySelectorAll("label[for]").forEach(lb => {
+      const s = lb.querySelector("." + lang), el = document.getElementById(lb.htmlFor);
+      if (s && el) el.setAttribute("aria-label", s.textContent);
+    });
+    const dlg = document.getElementById("payDlg"), h = document.querySelector("#payDlgTitle ." + lang);
+    if (dlg && h) dlg.setAttribute("aria-label", h.textContent);
+  };
+
   const setLang = l => {
     lang = l; body.className = "lang-" + l; document.documentElement.lang = l;
     langBtn.textContent = l === "en" ? "한국어" : "English";
+    syncNames();
     try { localStorage.setItem("hansol-lang", l); } catch (e) {}
     render();
   };

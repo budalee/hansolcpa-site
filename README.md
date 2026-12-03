@@ -3,6 +3,7 @@
 - `index.html` is built: edit `src/template.html`, `src/prices.json` (prices) or `src/rules.json` (questionnaire and document requests), then run `python3 src/build.py .`
 - `supabase/functions/intake/` is the backend function (Supabase project `hansolcpa-site`). `rules.ts` must match `src/rules.json`.
 - Branch `main` is the live site. Branch `redesign` is the renewal awaiting approval.
+- Search and sharing: `robots.txt`, `sitemap.xml` (update `lastmod` when the page changes), and `og.png`, the picture shown when the link is shared. Redraw it with `python3 tools/make_og.py .` (needs Pillow). The page head has the canonical URL, Open Graph tags and the firm's details as schema.org `AccountingService`; keep the address and phone there in step with the Contact section.
 
 ## Online payments
 
@@ -43,6 +44,8 @@ Create an invoice (the token is read from the environment, never from the comman
 
     export HANSOL_ADMIN_TOKEN=...        # same value as the ADMIN_TOKEN secret (32+ characters)
     tools/invoice.sh "Client Name" client@example.com 1250.00 "2025 individual tax return" en --send
+
+On Windows, double-click `tools\invoice.cmd` (or run `tools\invoice.ps1`) and answer the questions: client name, email, amount, description, language, and whether to email the link. It reads the token from `HANSOL_ADMIN_TOKEN` or asks for it without showing it, shows a summary before sending, and copies the pay link to the clipboard. `-DryRun` shows the request without sending it.
 
 Arguments: name, email, amount in dollars, description, `en` or `ko`, and optional `--send` to email the link. To cancel an open invoice, POST `{"id": "<invoice id>"}` to `/functions/v1/pay/admin/invoice/void` with the same `Authorization: Bearer` header (there is no script command for this). Its open Stripe sessions are expired; if that fails for any of them, the answer includes `"open_sessions_not_expired": n` (or `null` if they could not be listed). Such a session can still be paid until Stripe expires it, at most 35 minutes after it was created; a payment for a void invoice only alerts you, so refund it in Stripe. Wrong tokens are counted: 10 failures per hour block that address, even for the correct token. There is no global lock (that would let anyone lock you out); instead, more than 50 failures per hour across all addresses send you one alert email per hour.
 
