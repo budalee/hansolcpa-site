@@ -22,7 +22,7 @@ const OWNER = "owner@example.com";
 
 // ---------- fakes ----------
 class MemStore implements Store {
-  log: { ipHash: string; kind: string; at: string }[] = [];
+  log: { id: number; ipHash: string; kind: string; at: string }[] = [];
   payments = new Map<string, PaymentRow>();
   invoices = new Map<string, InvoiceRow>();
   events = new Map<string, { type: string; processed: boolean }>();
@@ -30,8 +30,19 @@ class MemStore implements Store {
   countRequests(ipHash: string | null, kind: string, sinceIso: string) {
     return Promise.resolve(this.log.filter((r) => (ipHash === null || r.ipHash === ipHash) && r.kind === kind && r.at >= sinceIso).length);
   }
-  logRequest(ipHash: string, kind: string) {
-    this.log.push({ ipHash, kind, at: this.nowIso() });
+  private seq = 0;
+  // Same rule as the database function: count and record in one step; nothing recorded when refused.
+  rateHit(ipHash: string, kind: string, max: number, windowSeconds: number, globalMax: number | null) {
+    const since = new Date(Date.parse(this.nowIso()) - windowSeconds * 1000).toISOString();
+    const rows = this.log.filter((r) => r.kind === kind && r.at >= since);
+    if (globalMax !== null && rows.length >= globalMax) return Promise.resolve(-1);
+    if (rows.filter((r) => r.ipHash === ipHash).length >= max) return Promise.resolve(0);
+    const id = ++this.seq;
+    this.log.push({ id, ipHash, kind, at: this.nowIso() });
+    return Promise.resolve(id);
+  }
+  rateRelease(id: number) {
+    this.log = this.log.filter((r) => r.id !== id);
     return Promise.resolve();
   }
   insertPayment(p: PaymentRow) {
@@ -42,6 +53,19 @@ class MemStore implements Store {
     const p = this.payments.get(id);
     if (p && !p.stripe_session_id) Object.assign(p, { stripe_session_id: sessionId, stripe_session_url: url || null });
     return Promise.resolve();
+  }
+  // Each is one conditional update, like the database: on a given row exactly one of the two can succeed.
+  claimPaymentSession(id: string, sessionId: string, url: string) {
+    const p = this.payments.get(id);
+    if (!p || p.status !== "created" || p.stripe_session_id) return Promise.resolve(false);
+    Object.assign(p, { stripe_session_id: sessionId, stripe_session_url: url || null });
+    return Promise.resolve(true);
+  }
+  writeOffAttempt(id: string) {
+    const p = this.payments.get(id);
+    if (!p || p.status !== "created" || p.stripe_session_id) return Promise.resolve(false);
+    p.status = "expired";
+    return Promise.resolve(true);
   }
   getPayment(id: string) {
     return Promise.resolve(this.payments.has(id) ? { ...this.payments.get(id)! } : null);
@@ -63,11 +87,46 @@ class MemStore implements Store {
   invoiceHasProcessing(invoiceId: string) {
     return Promise.resolve([...this.payments.values()].some((p) => p.invoice_id === invoiceId && p.status === "processing"));
   }
-  findReusableSession(invoiceId: string, sinceIso: string) {
-    const rows = [...this.payments.values()].filter((p) =>
-      p.invoice_id === invoiceId && p.status === "created" && p.stripe_session_id && p.stripe_session_url && p.created_at >= sinceIso
-    ).sort((a, b) => b.created_at.localeCompare(a.created_at));
-    return Promise.resolve(rows[0] ? { ...rows[0] } : null);
+  private open = (p: PaymentRow, invoiceId: string) => p.kind === "invoice" && p.invoice_id === invoiceId && (p.status === "created" || p.status === "processing");
+  invoiceLiveRows(invoiceId: string) {
+    return Promise.resolve([...this.payments.values()].filter((p) => this.open(p, invoiceId) || (p.kind === "invoice" && p.invoice_id === invoiceId && p.status === "paid")).map((p) => ({ ...p })));
+  }
+  // The next three mirror the database functions, which lock the invoice row: each is one indivisible step here
+  // too (no await inside), so the tests exercise the same rules.
+  reserveInvoiceAttempt(id: string, invoiceId: string, lang: "en" | "ko", createdAtIso: string) {
+    const inv = this.invoices.get(invoiceId);
+    if (!inv) return Promise.resolve("not_found");
+    if (inv.status !== "open") return Promise.resolve(inv.status as string);
+    const rows = [...this.payments.values()].filter((p) => p.kind === "invoice" && p.invoice_id === invoiceId);
+    if (rows.some((p) => p.status === "paid")) return Promise.resolve("processing");
+    if (rows.some((p) => p.status === "created" || p.status === "processing")) return Promise.resolve("exists");
+    this.payments.set(id, {
+      id, kind: "invoice", product: null, invoice_id: invoiceId, name: inv.client_name, email: inv.client_email, amount_cents: inv.amount_cents,
+      currency: inv.currency, lang, status: "created", livemode: inv.livemode, stripe_session_id: null, stripe_session_url: null,
+      stripe_payment_intent: null, created_at: createdAtIso,
+    });
+    return Promise.resolve("reserved");
+  }
+  voidInvoice(id: string) {
+    const inv = this.invoices.get(id);
+    if (!inv) return Promise.resolve("not_found");
+    if (inv.status !== "open") return Promise.resolve(inv.status as string);
+    if ([...this.payments.values()].some((p) => p.kind === "invoice" && p.invoice_id === id && p.status === "paid")) return Promise.resolve("payment_received");
+    if ([...this.payments.values()].some((p) => p.kind === "invoice" && p.invoice_id === id && p.status === "processing")) return Promise.resolve("payment_processing");
+    inv.status = "void";
+    return Promise.resolve("voided");
+  }
+  markPaymentProcessing(id: string, intent: string | null) {
+    const p = this.payments.get(id);
+    if (!p || p.status !== "created") return Promise.resolve(false);
+    Object.assign(p, { status: "processing", stripe_payment_intent: intent });
+    return Promise.resolve(true);
+  }
+  markPaymentPaid(id: string, intent: string | null) {
+    const p = this.payments.get(id);
+    if (!p || !["created", "processing", "expired"].includes(p.status)) return Promise.resolve(false);
+    Object.assign(p, { status: "paid", stripe_payment_intent: intent });
+    return Promise.resolve(true);
   }
   openSessionsForInvoice(invoiceId: string) {
     return Promise.resolve(
@@ -125,7 +184,12 @@ function setup(envOverrides: Record<string, string | undefined> = {}) {
   const expired: string[] = [];
   const emailCalls: Call[] = [];
   const emails: Mail[] = []; // delivered, deduplicated by Idempotency-Key the way Resend does
-  const o = { sessionN: 0, emailFails: false, stripe: "ok" as "ok" | "hang" | "hangbody" | "error" | "badurl", expireFails: false };
+  const o = { sessionN: 0, emailFails: false, stripe: "ok" as "ok" | "hang" | "hangbody" | "error" | "badurl", expireFails: false, getFails: false, listFails: false };
+  /** client_reference_id of each session the pretend Stripe made (what its list endpoint is searched by). */
+  const refs = new Map<string, string>();
+  /** What the pretend Stripe knows: each session's state, and which session an idempotency key made. */
+  const sessions = new Map<string, "open" | "expired" | "complete">();
+  const byKey = new Map<string, { id: string; body: string }>();
   const fakeFetch = (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const url = String(input);
     const headers = Object.fromEntries(new Headers(init?.headers).entries());
@@ -134,8 +198,25 @@ function setup(envOverrides: Record<string, string | undefined> = {}) {
       stripe.push({ url, headers, body });
       const m = url.match(/\/checkout\/sessions\/([^/]+)\/expire$/);
       if (m) {
-        expired.push(decodeURIComponent(m[1]));
-        return Promise.resolve(o.expireFails ? new Response('{"error":{"type":"invalid_request_error"}}', { status: 400 }) : new Response("{}"));
+        const id = decodeURIComponent(m[1]);
+        expired.push(id);
+        // Like Stripe: only an open session can be expired.
+        if (o.expireFails || sessions.get(id) !== "open") return Promise.resolve(new Response('{"error":{"type":"invalid_request_error"}}', { status: 400 }));
+        sessions.set(id, "expired");
+        return Promise.resolve(new Response(JSON.stringify({ id, status: "expired" })));
+      }
+      if ((init?.method ?? "GET") === "GET" && /\/checkout\/sessions\?/.test(url)) {
+        // Like Stripe's list: sessions created in the asked interval (the tests use one clock, so all of them).
+        const qs = new URL(url).searchParams;
+        if (o.listFails || !qs.get("created[gte]") || !qs.get("created[lte]")) return Promise.resolve(new Response('{"error":{"type":"api_error"}}', { status: 500 }));
+        const data = [...sessions.entries()].map(([id, status]) => ({ id, status, client_reference_id: refs.get(id) ?? null }));
+        return Promise.resolve(new Response(JSON.stringify({ object: "list", has_more: false, data })));
+      }
+      const g = (init?.method ?? "GET") === "GET" ? url.match(/\/checkout\/sessions\/([^/?]+)$/) : null;
+      if (g) {
+        const id = decodeURIComponent(g[1]);
+        if (o.getFails || !sessions.has(id)) return Promise.resolve(new Response('{"error":{"type":"api_error"}}', { status: 500 }));
+        return Promise.resolve(new Response(JSON.stringify({ id, status: sessions.get(id) })));
       }
       if (o.stripe === "hangbody") { // headers arrive at once, the body never finishes until aborted
         const body = new ReadableStream({
@@ -156,9 +237,20 @@ function setup(envOverrides: Record<string, string | undefined> = {}) {
           }), { status: 400 }),
         );
       }
-      o.sessionN++;
       const host = o.stripe === "badurl" ? "https://evil.example/" : "https://checkout.stripe.com/c/pay/";
-      return Promise.resolve(new Response(JSON.stringify({ id: `cs_test_${o.sessionN}`, url: `${host}cs_test_${o.sessionN}` })));
+      // Like Stripe: the same idempotency key returns the same session, and refuses different parameters.
+      const idem = headers["idempotency-key"] ?? "";
+      const seen = byKey.get(idem);
+      if (seen) {
+        if (seen.body !== body) return Promise.resolve(new Response('{"error":{"type":"idempotency_error"}}', { status: 400 }));
+        return Promise.resolve(new Response(JSON.stringify({ id: seen.id, url: `${host}${seen.id}` })));
+      }
+      o.sessionN++;
+      const id = `cs_test_${o.sessionN}`;
+      sessions.set(id, "open");
+      refs.set(id, new URLSearchParams(body).get("client_reference_id") ?? "");
+      if (idem) byKey.set(idem, { id, body });
+      return Promise.resolve(new Response(JSON.stringify({ id, url: `${host}${id}` })));
     }
     if (url.startsWith("https://api.resend.com/")) {
       emailCalls.push({ url, headers, body });
@@ -169,9 +261,12 @@ function setup(envOverrides: Record<string, string | undefined> = {}) {
     }
     return Promise.reject(new Error("unexpected fetch " + url));
   };
-  const handler = createHandler({ fetch: fakeFetch as typeof fetch, db, env: (k) => env[k], now: () => clock, timeoutMs: 50 });
+  const handler = createHandler({
+    fetch: fakeFetch as typeof fetch, db, env: (k) => env[k], now: () => clock, timeoutMs: 50,
+    sleep: (ms) => { clock += ms; return Promise.resolve(); }, // waiting moves the pretend clock, instantly
+  });
   return {
-    db, env, stripe, expired, emails, emailCalls, handler, o,
+    db, env, stripe, expired, emails, emailCalls, handler, o, sessions, handlerFetch: fakeFetch,
     advance: (ms: number) => (clock += ms),
     now: () => clock,
     failEmails: () => (o.emailFails = true),
@@ -182,13 +277,13 @@ type H = ReturnType<typeof setup>;
 const req = (path: string, init: RequestInit & { json?: unknown } = {}) => {
   const headers = new Headers(init.headers);
   if (init.json !== undefined) headers.set("content-type", "application/json");
-  if (!headers.has("x-forwarded-for")) headers.set("x-forwarded-for", "203.0.113.7");
+  if (!headers.has("cf-connecting-ip")) headers.set("cf-connecting-ip", "203.0.113.7");
   return new Request(BASE + path, { ...init, headers, body: init.json !== undefined ? JSON.stringify(init.json) : init.body });
 };
 const post = (path: string, json: unknown, headers: Record<string, string> = { origin: ORIGIN }) =>
   req(path, { method: "POST", json, headers });
 const admin = (path: string, json: unknown, token = ADMIN, ip = "198.51.100.1") =>
-  req(path, { method: "POST", json, headers: { authorization: `Bearer ${token}`, "x-forwarded-for": ip } });
+  req(path, { method: "POST", json, headers: { authorization: `Bearer ${token}`, "cf-connecting-ip": ip } });
 const lookup = (h: H, token: string) => h.handler(post("/invoice", { token }));
 
 async function sign(payload: string, t: number, secret = WH_SECRET) {
@@ -329,25 +424,73 @@ Deno.test("checkout: rate limited per IP", async () => {
 });
 
 // ---------- item 5: client IP ----------
-Deno.test("clientIp prefers cf-connecting-ip, then x-real-ip, then the LAST x-forwarded-for value", () => {
+Deno.test("clientIp reads ONE gateway header and nothing a caller can choose (audit H-03)", () => {
   const r = (h: Record<string, string>) => new Request(BASE, { headers: h });
   assertEquals(clientIp(r({ "cf-connecting-ip": "1.1.1.1", "x-real-ip": "2.2.2.2", "x-forwarded-for": "3.3.3.3" })), "1.1.1.1");
-  assertEquals(clientIp(r({ "x-real-ip": "2.2.2.2", "x-forwarded-for": "3.3.3.3" })), "2.2.2.2");
-  assertEquals(clientIp(r({ "x-forwarded-for": "6.6.6.6, 10.0.0.1 , 203.0.113.9" })), "203.0.113.9");
+  assertEquals(clientIp(r({ "x-real-ip": "2.2.2.2", "x-forwarded-for": "3.3.3.3" })), "unknown");
+  assertEquals(clientIp(r({ "x-forwarded-for": "6.6.6.6, 10.0.0.1 , 203.0.113.9" })), "unknown");
+  assertEquals(clientIp(r({ "cf-connecting-ip": "2001:DB8::1" })), "2001:db8::1");
+  assertEquals(clientIp(r({ "cf-connecting-ip": "1.1.1.1, 9.9.9.9" })), "unknown"); // not a single address
+  assertEquals(clientIp(r({ "cf-connecting-ip": "x".repeat(500) })), "unknown");
+  assertEquals(clientIp(r({ "fly-client-ip": "4.4.4.4" }), "fly-client-ip"), "4.4.4.4"); // PAY_IP_HEADER
   assertEquals(clientIp(r({})), "unknown");
 });
-Deno.test("rate limit cannot be dodged by changing the first X-Forwarded-For value", async () => {
+Deno.test("rate limit cannot be dodged by sending X-Forwarded-For or X-Real-IP values", async () => {
   const h = setup();
-  let last = 0;
-  for (let i = 0; i < 11; i++) {
+  const statuses: number[] = [];
+  for (let i = 0; i < 12; i++) {
     const r = req("/checkout", {
       method: "POST",
       json: { product: "REVIEW", name: "Jane", email: "jane@example.com" },
-      headers: { origin: ORIGIN, "x-forwarded-for": `9.9.9.${i}, 203.0.113.50` },
+      headers: { origin: ORIGIN, "x-forwarded-for": `9.9.9.${i}`, "x-real-ip": `8.8.8.${i}` },
     });
-    last = (await h.handler(r)).status;
+    statuses.push((await h.handler(r)).status);
   }
-  assertEquals(last, 429);
+  assertEquals(statuses, [...Array(10).fill(200), 429, 429]);
+  assertEquals(h.stripe.length, 10);
+});
+Deno.test("requests without the gateway header share ONE allowance", async () => {
+  const h = setup();
+  const statuses: number[] = [];
+  for (let i = 0; i < 11; i++) {
+    const r = new Request(BASE + "/checkout", {
+      method: "POST", headers: { origin: ORIGIN, "content-type": "application/json", "x-forwarded-for": `9.9.9.${i}` },
+      body: JSON.stringify({ product: "REVIEW", name: "Jane", email: "jane@example.com" }),
+    });
+    statuses.push((await h.handler(r)).status);
+  }
+  assertEquals(statuses, [...Array(10).fill(200), 429]);
+});
+Deno.test("simultaneous requests cannot exceed the limit; refused requests are not recorded (audit H-03)", async () => {
+  const h = setup();
+  const body = { product: "REVIEW", name: "Jane", email: "jane@example.com" };
+  const rs = await Promise.all(Array.from({ length: 40 }, () => h.handler(post("/checkout", body))));
+  assertEquals(rs.filter((r) => r.status === 200).length, 10);
+  assertEquals(rs.filter((r) => r.status === 429).length, 30);
+  assertEquals(h.stripe.length, 10);
+  assertEquals(h.db.log.filter((r) => r.kind === "pay_checkout").length, 10); // the table does not grow with refusals
+});
+Deno.test("a ceiling across all addresses stops unlimited Stripe pages and alerts the owner once", async () => {
+  const h = setup();
+  const body = { product: "REVIEW", name: "Jane", email: "jane@example.com" };
+  const from = (i: number) => post("/checkout", body, { origin: ORIGIN, "cf-connecting-ip": `198.51.${Math.floor(i / 250)}.${i % 250}` });
+  for (let i = 0; i < 200; i++) assertEquals((await h.handler(from(i))).status, 200);
+  assertEquals((await h.handler(from(200))).status, 429);
+  assertEquals((await h.handler(from(201))).status, 429);
+  assertEquals(h.stripe.length, 200);
+  assertEquals(h.emails.filter((m) => m.subject.includes("hourly ceiling reached")).length, 1);
+  h.advance(3600_000 + 1);
+  assertEquals((await h.handler(from(202))).status, 200);
+});
+Deno.test("admin: simultaneous wrong tokens get at most 10 comparisons an hour; a correct token uses up no allowance", async () => {
+  const h = setup();
+  const good = { client_name: "Min Park", client_email: "min@example.com", description: "x invoice", amount_cents: 5000 };
+  for (let i = 0; i < 25; i++) assertEquals((await h.handler(admin("/admin/invoice", good))).status, 200);
+  assertEquals(h.db.log.filter((r) => r.kind === "pay_admin_fail").length, 0);
+  const rs = await Promise.all(Array.from({ length: 40 }, () => h.handler(admin("/admin/invoice", {}, "wrong"))));
+  assertEquals(rs.filter((r) => r.status === 401).length, 10);
+  assertEquals(rs.filter((r) => r.status === 429).length, 30);
+  assertEquals(h.db.log.filter((r) => r.kind === "pay_admin_fail").length, 10);
 });
 
 // ---------- item 10: timeouts, logging, redirect target ----------
@@ -612,19 +755,358 @@ Deno.test("invoice checkout reuses a session younger than 30 minutes, then creat
   h.advance(2 * 60_000);
   const c = await invoiceCheckout(h, inv.token);
   assert(c.body.url !== a.body.url);
-  assertEquals(h.stripe.length, 2);
+  // The old page was expired at Stripe BEFORE the new one was made, and its row closed.
+  assertEquals(h.stripe.map((x) => x.url.replace("https://api.stripe.com/v1", "")), ["/checkout/sessions", "/checkout/sessions/cs_test_1/expire", "/checkout/sessions"]);
+  assertEquals([...h.db.payments.values()].map((p) => p.status), ["expired", "created"]);
+  assertEquals(h.sessions.get("cs_test_1"), "expired");
 });
-Deno.test("paying an invoice expires its other open sessions (best effort, failures do not fail the webhook)", async () => {
+
+// ---------- one open payment attempt per invoice (audit H-01) ----------
+Deno.test("simultaneous invoice payments get the SAME Stripe page: one attempt, one session", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const [a, b, c] = await Promise.all([invoiceCheckout(h, inv.token), invoiceCheckout(h, inv.token), invoiceCheckout(h, inv.token)]);
+  assertEquals([a.status, b.status, c.status], [200, 200, 200]);
+  assertEquals(new Set([a.body.url, b.body.url, c.body.url]).size, 1);
+  assertEquals(h.sessions.size, 1);
+  assertEquals(h.db.payments.size, 1);
+});
+Deno.test("reserving an attempt: one open attempt per invoice, none while a payment is being settled, none unless open", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const at = new Date(h.now()).toISOString();
+  const reserve = () => h.db.reserveInvoiceAttempt(crypto.randomUUID(), inv.id, "en", at);
+  assertEquals(await reserve(), "reserved");
+  const first = [...h.db.payments.values()][0];
+  assertEquals([first.name, first.email, first.amount_cents, first.livemode], ["Min Park", "min@example.com", 125000, false]); // copied from the invoice
+  assertEquals(await reserve(), "exists");
+  await h.db.updatePayment(first.id, ["created"], { status: "processing" });
+  assertEquals(await reserve(), "exists");
+  await h.db.updatePayment(first.id, ["processing"], { status: "failed" });
+  assertEquals(await reserve(), "reserved");
+  const second = [...h.db.payments.values()][1];
+  assertEquals(await h.db.markPaymentPaid(second.id, "pi_1"), true);
+  assertEquals(await reserve(), "processing"); // paid, invoice not yet marked paid
+  assertEquals(await h.db.voidInvoice(inv.id), "payment_received");
+  await h.db.updateInvoice(inv.id, ["open"], { status: "paid" });
+  assertEquals(await reserve(), "paid");
+  assertEquals(await h.db.voidInvoice(inv.id), "paid");
+  assertEquals(await h.db.reserveInvoiceAttempt(crypto.randomUUID(), crypto.randomUUID(), "en", at), "not_found");
+});
+Deno.test("an invoice whose payment has arrived cannot be voided; the redelivered event settles it and the client gets the receipt (review 2)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  const p = [...h.db.payments.values()][0];
+  // The webhook marked the payment paid, then failed before it could mark the invoice paid.
+  const orig = h.db.updateInvoice.bind(h.db);
+  h.db.updateInvoice = () => Promise.reject(new Error("db down"));
+  await captureErrors(async () => assertEquals((await webhook(h, "checkout.session.completed", session(p))).status, 500));
+  h.db.updateInvoice = orig;
+  const v = await h.handler(admin("/admin/invoice/void", { id: inv.id }));
+  assertEquals([v.status, await v.json()], [409, { ok: false, error: "payment_received", status: "open" }]);
+  assertEquals(h.db.invoices.get(inv.id)!.status, "open");
+  assertEquals((await webhook(h, "checkout.session.completed", session(p), { id: "evt_again" })).status, 200);
+  assertEquals(h.db.invoices.get(inv.id)!.status, "paid");
+  assertEquals(h.emails.filter((m) => m.to[0] === OWNER && /received|Payment/i.test(m.subject)).length >= 1, true);
+  assertEquals(h.emails.some((m) => m.subject.includes("not open")), false);
+});
+Deno.test("an old page that cannot be confirmed dead at Stripe blocks a new one (no second payable page)", async () => {
   const h = setup();
   const inv = await makeInvoice(h);
   await invoiceCheckout(h, inv.token);
   h.advance(31 * 60_000);
+  h.o.expireFails = true; // Stripe refuses to expire and still reports the page open
+  await captureErrors(async () => assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "busy" } }));
+  assertEquals(h.sessions.size, 1);
+  assertEquals([...h.db.payments.values()].map((p) => p.status), ["created"]);
+  h.o.getFails = true; // Stripe cannot be asked at all: the request fails, and still no second page
+  await captureErrors(async () => assertEquals((await invoiceCheckout(h, inv.token)).status, 500));
+  assertEquals(h.sessions.size, 1);
+});
+Deno.test("an old page that was just paid is not replaced; the late paid event is still recorded", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
   await invoiceCheckout(h, inv.token);
-  const [first, second] = [...h.db.payments.values()];
-  h.o.expireFails = true;
-  const r = await webhook(h, "checkout.session.completed", session(second));
+  const p = [...h.db.payments.values()][0];
+  h.advance(31 * 60_000);
+  h.sessions.set(p.stripe_session_id!, "complete"); // the client paid; the webhook has not arrived yet
+  await captureErrors(async () => assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "processing" } }));
+  assertEquals(h.sessions.size, 1);
+  assertEquals((await webhook(h, "checkout.session.completed", session(p))).status, 200);
+  assertEquals(h.db.payments.get(p.id)!.status, "paid");
+  assertEquals(h.db.invoices.get(inv.id)!.status, "paid");
+});
+Deno.test("a paid event for an attempt already written off as expired is still recorded as paid", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  const p = [...h.db.payments.values()][0];
+  await h.db.updatePayment(p.id, ["created"], { status: "expired" });
+  assertEquals((await webhook(h, "checkout.session.completed", session(p))).status, 200);
+  assertEquals(h.db.payments.get(p.id)!.status, "paid");
+  assertEquals(h.db.invoices.get(inv.id)!.status, "paid");
+});
+Deno.test("an attempt whose Stripe call died is retried with the same key and gets the one session", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  h.o.stripe = "hang";
+  await captureErrors(async () => assertEquals((await invoiceCheckout(h, inv.token)).status, 500));
+  assertEquals(h.db.payments.size, 1);
+  h.o.stripe = "ok";
+  const a = await invoiceCheckout(h, inv.token);
+  assertEquals(a.status, 200);
+  const b = await invoiceCheckout(h, inv.token);
+  assertEquals(b.body.url, a.body.url);
+  assertEquals(h.db.payments.size, 1);
+  assertEquals(h.sessions.size, 1);
+  const creates = h.stripe.filter((x) => x.url.endsWith("/checkout/sessions"));
+  assertEquals(new Set(creates.map((x) => x.headers["idempotency-key"])).size, 1);
+  assertEquals(new Set(creates.map((x) => x.body)).size, 1); // identical parameters, including expires_at
+});
+Deno.test("an attempt that never got a page on record is closed after the retry window and a new attempt starts", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  h.o.stripe = "hang";
+  await captureErrors(async () => assertEquals((await invoiceCheckout(h, inv.token)).status, 500));
+  h.o.stripe = "ok";
+  h.advance(5 * 60_000); // too late to ask Stripe again with identical parameters
+  const r = await invoiceCheckout(h, inv.token);
   assertEquals(r.status, 200);
-  assertEquals(h.expired, [first.stripe_session_id]);
+  assertEquals([...h.db.payments.values()].map((p) => [p.status, !!p.stripe_session_id]), [["expired", false], ["created", true]]);
+  assertEquals(h.sessions.size, 1);
+});
+Deno.test("claiming a page and writing an attempt off exclude each other; a page made for a written-off attempt is closed, not handed out", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const at = new Date(h.now()).toISOString();
+  const id = crypto.randomUUID();
+  assertEquals(await h.db.reserveInvoiceAttempt(id, inv.id, "en", at), "reserved");
+  assertEquals(await h.db.writeOffAttempt(id), true);
+  assertEquals(await h.db.claimPaymentSession(id, "cs_x", "https://checkout.stripe.com/c/pay/cs_x"), false);
+  const id2 = crypto.randomUUID();
+  assertEquals(await h.db.reserveInvoiceAttempt(id2, inv.id, "en", at), "reserved");
+  assertEquals(await h.db.claimPaymentSession(id2, "cs_y", "https://checkout.stripe.com/c/pay/cs_y"), true);
+  assertEquals(await h.db.writeOffAttempt(id2), false);
+
+  // A slow request: its attempt is written off while Stripe is still answering. Its page is closed and not returned.
+  const h2 = setup();
+  const inv2 = await makeInvoice(h2);
+  const claim = h2.db.claimPaymentSession.bind(h2.db);
+  h2.db.claimPaymentSession = async (pid: string, sid: string, url: string) => {
+    await h2.db.writeOffAttempt(pid); // another request gave up on this attempt in the meantime
+    return claim(pid, sid, url);
+  };
+  await captureErrors(async () => assertEquals((await invoiceCheckout(h2, inv2.token)).status, 500));
+  assertEquals(h2.sessions.get("cs_test_1"), "expired");
+  assertEquals([...h2.db.payments.values()].map((p) => [p.status, p.stripe_session_id]), [["expired", null]]);
+  h2.db.claimPaymentSession = claim;
+  assertEquals((await invoiceCheckout(h2, inv2.token)).status, 200); // the next request simply makes a new attempt
+  assertEquals([...h2.sessions.values()], ["expired", "open"]);
+});
+Deno.test("a page Stripe made but whose answer was lost is found at Stripe and expired before a new page is made (final check 1)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const id = crypto.randomUUID();
+  assertEquals(await h.db.reserveInvoiceAttempt(id, inv.id, "en", new Date(h.now()).toISOString()), "reserved");
+  // Stripe made page A for the attempt; the function never learned its id.
+  await h.handlerFetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST", headers: { "Idempotency-Key": "lost-answer" }, body: `mode=payment&client_reference_id=${id}` });
+  assertEquals([...h.sessions.values()], ["open"]);
+  h.advance(5 * 60_000);
+  const r = await invoiceCheckout(h, inv.token);
+  assertEquals(r.status, 200);
+  assert(r.body.url.endsWith("cs_test_2"));
+  assertEquals([...h.sessions.entries()], [["cs_test_1", "expired"], ["cs_test_2", "open"]]); // A is dead: one payable page
+  assertEquals([...h.db.payments.values()].map((p) => [p.status, p.stripe_session_id]), [["expired", null], ["created", "cs_test_2"]]);
+  const calls = h.stripe.map((x) => `${x.url.includes("?") ? "LIST" : x.url.replace("https://api.stripe.com/v1", "")}`);
+  assert(calls.indexOf("LIST") < calls.lastIndexOf("/checkout/sessions")); // Stripe was asked before the new page was made
+});
+Deno.test("that lost page was already paid on: no new page, the session is recorded and the webhook settles it", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const id = crypto.randomUUID();
+  assertEquals(await h.db.reserveInvoiceAttempt(id, inv.id, "en", new Date(h.now()).toISOString()), "reserved");
+  await h.handlerFetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST", headers: { "Idempotency-Key": "lost-answer" }, body: `mode=payment&client_reference_id=${id}` });
+  h.sessions.set("cs_test_1", "complete");
+  h.advance(5 * 60_000);
+  await captureErrors(async () => assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "processing" } }));
+  assertEquals([h.db.payments.get(id)!.status, h.db.payments.get(id)!.stripe_session_id], ["created", "cs_test_1"]);
+  assertEquals(h.sessions.size, 1);
+});
+Deno.test("no create request is sent for an attempt in its last minute before Stripe is asked about it (re-check 1)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const id = crypto.randomUUID();
+  assertEquals(await h.db.reserveInvoiceAttempt(id, inv.id, "en", new Date(h.now()).toISOString()), "reserved");
+  h.advance(3 * 60_000 - 2000); // the wait inside the request (4 s) carries it past the 3-minute mark
+  assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "busy" } });
+  assertEquals(h.stripe.length, 0); // nothing was sent to Stripe
+  h.advance(30_000);                // 3.5 minutes: still the quiet minute
+  assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "busy" } });
+  assertEquals(h.stripe.filter((x) => !x.url.includes("?")).length, 0);
+  h.advance(60_000);                // past 4 minutes: Stripe is asked, shows no page, the attempt is replaced
+  assertEquals((await invoiceCheckout(h, inv.token)).status, 200);
+  assertEquals([...h.db.payments.values()].map((p) => p.status), ["expired", "created"]);
+  assertEquals(h.sessions.size, 1);
+});
+Deno.test("if Stripe cannot be asked about an attempt without a page, nothing is closed and no page is made", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const id = crypto.randomUUID();
+  assertEquals(await h.db.reserveInvoiceAttempt(id, inv.id, "en", new Date(h.now()).toISOString()), "reserved");
+  h.advance(5 * 60_000);
+  h.o.listFails = true;
+  await captureErrors(async () => assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "busy" } }));
+  assertEquals(h.db.payments.get(id)!.status, "created");
+  assertEquals(h.sessions.size, 0);
+});
+Deno.test("an attempt left by the previous version (Stripe refuses the re-sent request) waits, then its page is expired and a new one made (review 4)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  // The previous version reserved the row and sent Stripe a request with other parameters; the answer was lost.
+  const id = crypto.randomUUID();
+  assertEquals(await h.db.reserveInvoiceAttempt(id, inv.id, "en", new Date(h.now()).toISOString()), "reserved");
+  await h.handlerFetch("https://api.stripe.com/v1/checkout/sessions", { method: "POST", headers: { "Idempotency-Key": `hansol-checkout-${id}` }, body: `mode=payment&older=version&client_reference_id=${id}` });
+  await captureErrors(async () => assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "busy" } }));
+  assertEquals([h.db.payments.get(id)!.status, [...h.sessions.values()].join()], ["created", "open"]); // nothing closed yet, no second page
+  h.advance(5 * 60_000);
+  const x = await invoiceCheckout(h, inv.token);
+  assertEquals(x.status, 200);
+  assert(x.body.url.endsWith("cs_test_2"));
+  assertEquals([...h.sessions.entries()], [["cs_test_1", "expired"], ["cs_test_2", "open"]]);
+});
+Deno.test("rows left by the old function (two open attempts) are closed one by one, after asking Stripe, before a new page is made (review 1)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const base: PaymentRow = { id: "", kind: "invoice", product: null, invoice_id: inv.id, name: "Min Park", email: "min@example.com", amount_cents: 125000, currency: "usd",
+    lang: "en", status: "created", livemode: false, stripe_session_id: null, stripe_session_url: null, stripe_payment_intent: null, created_at: "" };
+  const ago = (min: number) => new Date(h.now() - min * 60_000).toISOString();
+  h.db.payments.set("old1", { ...base, id: "old1", created_at: ago(50) });                                                    // timed out, no page
+  h.db.payments.set("old2", { ...base, id: "old2", created_at: ago(20), stripe_session_id: "cs_old2", stripe_session_url: "https://checkout.stripe.com/c/pay/cs_old2" });
+  h.sessions.set("cs_old2", "open");
+  h.db.payments.set("old3", { ...base, id: "old3", created_at: ago(10), stripe_session_id: "cs_old3", stripe_session_url: "https://checkout.stripe.com/c/pay/cs_old3" });
+  h.sessions.set("cs_old3", "open");
+  const r = await invoiceCheckout(h, inv.token);
+  // The one without a page is closed; the older of the two pages is expired at Stripe; the newest page is the one
+  // open attempt left and is reused. No new page is made, and exactly one page can be paid.
+  assertEquals([r.status, r.body.url], [200, "https://checkout.stripe.com/c/pay/cs_old3"]);
+  assertEquals([h.sessions.get("cs_old2"), h.sessions.get("cs_old3")], ["expired", "open"]);
+  assertEquals([...h.db.payments.values()].map((p) => p.status), ["expired", "expired", "created"]);
+  assertEquals(h.stripe.filter((x) => x.url.endsWith("/checkout/sessions")).length, 0);
+});
+Deno.test("an invoice with a bank payment on its way cannot be voided (review 3)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  const p = [...h.db.payments.values()][0];
+  assertEquals((await webhook(h, "checkout.session.completed", session(p, { payment_status: "unpaid" }))).status, 200);
+  assertEquals(h.db.payments.get(p.id)!.status, "processing");
+  const v = await h.handler(admin("/admin/invoice/void", { id: inv.id }));
+  assertEquals([v.status, await v.json()], [409, { ok: false, error: "payment_processing", status: "open" }]);
+  // The debit clears: paid, with the normal receipt. (Had it failed, the invoice would be open and voidable.)
+  assertEquals((await webhook(h, "checkout.session.async_payment_succeeded", session(p))).status, 200);
+  assertEquals(h.db.invoices.get(inv.id)!.status, "paid");
+  const h2 = setup();
+  const inv2 = await makeInvoice(h2);
+  await invoiceCheckout(h2, inv2.token);
+  const p2 = [...h2.db.payments.values()][0];
+  await webhook(h2, "checkout.session.completed", session(p2, { payment_status: "unpaid" }));
+  await webhook(h2, "checkout.session.async_payment_failed", session(p2));
+  assertEquals(await (await h2.handler(admin("/admin/invoice/void", { id: inv2.id }))).json(), { ok: true, status: "void" });
+});
+Deno.test("an invoice voided while its Stripe page was being made does not leave a payable page", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const orig = h.db.claimPaymentSession.bind(h.db);
+  h.db.claimPaymentSession = async (...a: Parameters<typeof orig>) => {
+    const r = await orig(...a);
+    await h.db.updateInvoice(inv.id, ["open"], { status: "void" });
+    return r;
+  };
+  assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "void" } });
+  assertEquals(h.sessions.get("cs_test_1"), "expired");
+  assertEquals([...h.db.payments.values()].map((p) => p.status), ["expired"]);
+});
+Deno.test("a paid invoice whose settlement did not finish cannot get another Stripe page (review 1)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  const p = [...h.db.payments.values()][0];
+  // The webhook marked the payment paid, then failed before it could mark the invoice paid.
+  const orig = h.db.updateInvoice.bind(h.db);
+  h.db.updateInvoice = () => Promise.reject(new Error("db down"));
+  await captureErrors(async () => assertEquals((await webhook(h, "checkout.session.completed", session(p))).status, 500));
+  assertEquals([h.db.payments.get(p.id)!.status, h.db.invoices.get(inv.id)!.status], ["paid", "open"]);
+  assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "processing" } });
+  assertEquals(h.sessions.size, 1);
+  h.db.updateInvoice = orig; // Stripe redelivers; the invoice is settled
+  assertEquals((await webhook(h, "checkout.session.completed", session(p), { id: "evt_again" })).status, 200);
+  assertEquals(h.db.invoices.get(inv.id)!.status, "paid");
+  assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "paid" } });
+});
+Deno.test("voiding while a Stripe page is being made: the void waits for it and closes it; nobody is given its address (review 1)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  const attempt: PaymentRow = { id: crypto.randomUUID(), kind: "invoice", product: null, invoice_id: inv.id, name: "Min Park", email: "min@example.com",
+    amount_cents: 125000, currency: "usd", lang: "en", status: "created", livemode: false, stripe_session_id: null, stripe_session_url: null,
+    stripe_payment_intent: null, created_at: new Date(h.now()).toISOString() };
+  assertEquals(await h.db.reserveInvoiceAttempt(attempt.id, inv.id, "en", attempt.created_at), "reserved");
+  // No session shows up within the wait: the void says a page may still be open.
+  const v1 = await h.handler(admin("/admin/invoice/void", { id: inv.id }));
+  assertEquals(await v1.json(), { ok: true, status: "void", open_sessions_not_expired: 1 });
+
+  // Second case: the session arrives while the void is waiting; the void closes it and reports a clean result.
+  const h2 = setup();
+  const inv2 = await makeInvoice(h2);
+  const a2 = { ...attempt, id: crypto.randomUUID(), invoice_id: inv2.id, created_at: new Date(h2.now()).toISOString() };
+  assertEquals(await h2.db.reserveInvoiceAttempt(a2.id, inv2.id, "en", a2.created_at), "reserved");
+  const getP = h2.db.getPayment.bind(h2.db);
+  let looks = 0;
+  h2.db.getPayment = async (id: string) => {
+    if (id === a2.id && ++looks === 3) { h2.sessions.set("cs_test_mid", "open"); await h2.db.setPaymentSession(a2.id, "cs_test_mid", "https://checkout.stripe.com/c/pay/cs_test_mid"); }
+    return getP(id);
+  };
+  const v2 = await h2.handler(admin("/admin/invoice/void", { id: inv2.id }));
+  assertEquals(await v2.json(), { ok: true, status: "void" });
+  assertEquals(h2.sessions.get("cs_test_mid"), "expired");
+  assertEquals(h2.db.payments.get(a2.id)!.status, "expired");
+});
+Deno.test("an existing page's address is not handed out if the invoice was voided a moment ago (review 1)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  // The request passes its first "is it open" look, then the invoice is voided before the address is returned.
+  const byToken = h.db.getInvoiceByToken.bind(h.db);
+  h.db.getInvoiceByToken = async (tok: string) => {
+    const row = await byToken(tok);
+    await h.db.updateInvoice(inv.id, ["open"], { status: "void" });
+    return row;
+  };
+  assertEquals(await invoiceCheckout(h, inv.token), { status: 409, body: { ok: false, error: "void" } });
+});
+Deno.test("a retry of the same attempt from the page in the other language sends Stripe identical parameters (review 4)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  h.o.stripe = "hang";
+  await captureErrors(async () => assertEquals((await h.handler(post("/invoice-checkout", { token: inv.token, lang: "en" }))).status, 500));
+  h.o.stripe = "ok";
+  assertEquals((await h.handler(post("/invoice-checkout", { token: inv.token, lang: "ko" }))).status, 200);
+  const creates = h.stripe.filter((x) => x.url.endsWith("/checkout/sessions"));
+  assertEquals(creates.length, 2);
+  assertEquals(creates[0].body, creates[1].body);
+  assertEquals(h.sessions.size, 1);
+});
+Deno.test("paying an invoice closes any other open session left for it (failures do not fail the webhook)", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  const first = [...h.db.payments.values()][0];
+  // A leftover open row from before the one-attempt rule (the rule itself no longer lets one be made).
+  h.db.payments.set("old", { ...first, id: "old", stripe_session_id: "cs_test_old", stripe_session_url: "https://checkout.stripe.com/c/pay/cs_test_old" });
+  h.o.expireFails = true;
+  const r = await captureErrors(() => webhook(h, "checkout.session.completed", session(first)));
+  void r;
+  assertEquals(h.expired, ["cs_test_old"]);
   assertEquals(h.db.invoices.get(inv.id)!.status, "paid");
 });
 Deno.test("voiding an invoice expires its open sessions", async () => {
@@ -738,7 +1220,7 @@ Deno.test("admin: invoice email goes to the owner as [TEST] in test mode, to the
   const h = setup();
   const j = await (await h.handler(admin("/admin/invoice", body))).json();
   assert(/^[A-Za-z0-9_-]{43}$/.test(j.token));
-  assertEquals(j.pay_url, `https://hansolcpa.com/?pay=${j.token}#pay`);
+  assertEquals(j.pay_url, `https://hansolcpa.com/#pay=${j.token}`);
   assertEquals([j.emailed, j.livemode], [true, false]);
   const m = h.emails[0];
   assertEquals(m.to, [OWNER]);
@@ -857,7 +1339,7 @@ Deno.test("async_payment_failed alerts the owner and, in live mode, tells the cl
   assertEquals(client.length, 1);
   assertEquals(client[0].subject, "Hansol CPA: your bank payment did not go through"); // page language was en
   assert(client[0].html.includes("The invoice is still open"));
-  assert(client[0].html.includes(`?pay=${inv.token}#pay`));
+  assert(client[0].html.includes(`/#pay=${inv.token}`));
   // redelivery does not send again
   h.db.events.get("evt_fail")!.processed = false;
   await webhook(h, "checkout.session.async_payment_failed", session(p, { payment_status: "unpaid" }), { livemode: true, id: "evt_fail" });

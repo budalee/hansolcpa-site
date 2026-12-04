@@ -20,8 +20,13 @@ export function supabaseStore(url: string, serviceKey: string): Store {
       if (r.error) throw new Error(`pay_request_log count: ${JSON.stringify(r.error)}`);
       return r.count ?? 0;
     },
-    async logRequest(ipHash, kind) {
-      must(await db.from("pay_request_log").insert({ ip_hash: ipHash, kind }), "pay_request_log insert");
+    // One database function call: lock, count, insert. See the 20261204 migration.
+    async rateHit(ipHash, kind, max, windowSeconds, globalMax) {
+      const n = must(await db.rpc("pay_rate_hit", { p_ip_hash: ipHash, p_kind: kind, p_max: max, p_window_seconds: windowSeconds, p_global_max: globalMax }), "pay_rate_hit");
+      return Number(n);
+    },
+    async rateRelease(id) {
+      must(await db.from("pay_request_log").delete().eq("id", id), "pay_request_log release");
     },
 
     async insertPayment(p) {
@@ -30,6 +35,17 @@ export function supabaseStore(url: string, serviceKey: string): Store {
     async setPaymentSession(id, sessionId, sessionUrl) {
       must(await db.from("pay_payments").update({ stripe_session_id: sessionId, stripe_session_url: sessionUrl || null, updated_at: now() })
         .eq("id", id).is("stripe_session_id", null), "pay_payments set session");
+    },
+    // The next two are each ONE conditional UPDATE, so on a given row exactly one of them can succeed.
+    async claimPaymentSession(id, sessionId, sessionUrl) {
+      const rows = must(await db.from("pay_payments").update({ stripe_session_id: sessionId, stripe_session_url: sessionUrl || null, updated_at: now() })
+        .eq("id", id).eq("status", "created").is("stripe_session_id", null).select("id"), "pay_payments claim session") as { id: string }[];
+      return rows.length > 0;
+    },
+    async writeOffAttempt(id) {
+      const rows = must(await db.from("pay_payments").update({ status: "expired", updated_at: now() })
+        .eq("id", id).eq("status", "created").is("stripe_session_id", null).select("id"), "pay_payments write off") as { id: string }[];
+      return rows.length > 0;
     },
     async getPayment(id) {
       return must(await db.from("pay_payments").select("*").eq("id", id).maybeSingle(), "pay_payments get") as PaymentRow | null;
@@ -56,11 +72,23 @@ export function supabaseStore(url: string, serviceKey: string): Store {
       if (r.error) throw new Error(`pay_payments processing: ${JSON.stringify(r.error)}`);
       return (r.count ?? 0) > 0;
     },
-    async findReusableSession(invoiceId, sinceIso) {
-      const rows = must(await db.from("pay_payments").select("*").eq("invoice_id", invoiceId).eq("status", "created")
-        .not("stripe_session_id", "is", null).not("stripe_session_url", "is", null).gte("created_at", sinceIso)
-        .order("created_at", { ascending: false }).limit(1), "pay_payments reusable") as PaymentRow[];
-      return rows[0] ?? null;
+    // The three calls below are database functions that lock the invoice row first (20261204 migration), so a
+    // reservation, a void and "this payment is paid" cannot interleave.
+    async reserveInvoiceAttempt(id, invoiceId, lang, createdAtIso) {
+      return String(must(await db.rpc("pay_reserve_invoice_attempt", { p_id: id, p_invoice_id: invoiceId, p_lang: lang, p_created_at: createdAtIso }), "pay_reserve_invoice_attempt"));
+    },
+    async voidInvoice(id) {
+      return String(must(await db.rpc("pay_void_invoice", { p_id: id }), "pay_void_invoice"));
+    },
+    async markPaymentProcessing(id, paymentIntent) {
+      return must(await db.rpc("pay_mark_payment_processing", { p_id: id, p_intent: paymentIntent }), "pay_mark_payment_processing") === true;
+    },
+    async markPaymentPaid(id, paymentIntent) {
+      return must(await db.rpc("pay_mark_payment_paid", { p_id: id, p_intent: paymentIntent }), "pay_mark_payment_paid") === true;
+    },
+    async invoiceLiveRows(invoiceId) {
+      return must(await db.from("pay_payments").select("*").eq("invoice_id", invoiceId).eq("kind", "invoice")
+        .in("status", ["created", "processing", "paid"]).order("created_at", { ascending: false }).limit(20), "pay_payments live rows") as PaymentRow[];
     },
     async openSessionsForInvoice(invoiceId) {
       return must(await db.from("pay_payments").select("*").eq("invoice_id", invoiceId).eq("status", "created")

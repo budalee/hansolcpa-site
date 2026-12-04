@@ -685,6 +685,30 @@
 
 <script>
 {
+  // Invoice link token. It arrives as /#pay=<token> (a fragment is never sent to a web server) or, in older emails,
+  // /?pay=<token>. It is taken out of the address FIRST, before anything else on the page runs (the widget scripts
+  // are deferred and run after this script), so it does not stay in the address bar, is not copied with the URL
+  // and is not passed on. It is kept for this browser tab only, so a reload still shows the invoice.
+  const payToken = (() => {
+    const RE = /^[A-Za-z0-9_-]{20,100}$/, KEY = "hansol-invoice-token";
+    let found = "", store = null;
+    try { store = window.sessionStorage; } catch (e) {}
+    try {
+      const u = new URL(location.href), m = /^#pay=([A-Za-z0-9_-]{20,100})$/.exec(u.hash), q = u.searchParams.get("pay") || "";
+      if (m) { found = m[1]; u.hash = ""; }
+      if (u.searchParams.has("pay")) { if (!found && RE.test(q)) found = q; u.searchParams.delete("pay"); if (u.hash === "#pay") u.hash = ""; }
+      if (u.href !== location.href) history.replaceState(null, "", u.href);
+    } catch (e) {}
+    try {
+      if (new URLSearchParams(location.search).get("paid") === "1") { if (store) store.removeItem(KEY); return ""; } // paid: nothing more to show
+      if (found && store) store.setItem(KEY, found);
+      if (!found && store) { const kept = store.getItem(KEY) || ""; if (RE.test(kept)) found = kept; }
+    } catch (e) {}
+    return RE.test(found) ? found : "";
+  })();
+  // Another invoice link opened in the same tab only changes the fragment, so the page is not loaded again and the
+  // code above does not run: reload, so the new token is taken out of the address and the new invoice is shown.
+  window.addEventListener("hashchange", () => { if (/^#pay=[A-Za-z0-9_-]{20,100}$/.test(location.hash)) location.reload(); });
   const CONFIG = {
     // Online payments (Stripe Checkout). The pay UI stays hidden unless GET /config says it is enabled.
     payApi: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/pay",
@@ -776,7 +800,8 @@
     notFound: ["We could not find this invoice. Please check the link in your email, or email contact@hansolcpa.com.", "청구서를 찾을 수 없습니다. 이메일로 받으신 링크를 확인하시거나 contact@hansolcpa.com 으로 문의해 주십시오."],
     paid: ["This invoice has been paid. Thank you.", "이미 결제가 완료된 청구서입니다. 감사합니다."],
     void: ["This invoice has been cancelled. If you have a question, please email contact@hansolcpa.com.", "취소된 청구서입니다. 궁금하신 점은 contact@hansolcpa.com 으로 문의해 주십시오."],
-    processing: ["Your bank payment is being processed. You do not need to pay again.", "은행 결제가 처리 중입니다. 다시 결제하지 않으셔도 됩니다."]
+    processing: ["Your bank payment is being processed. You do not need to pay again.", "은행 결제가 처리 중입니다. 다시 결제하지 않으셔도 됩니다."],
+    busy: ["An earlier payment page for this invoice is still open. Please finish it there, or try again in about 30 minutes.", "이 청구서의 이전 결제 화면이 아직 열려 있습니다. 그 화면에서 결제를 마치시거나 30분쯤 뒤에 다시 시도해 주십시오."]
   };
   const pm = k => both(PM[k][0], PM[k][1]);
   const dollars = c => "$" + Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + String(c % 100).padStart(2, "0");
@@ -799,7 +824,7 @@
   // the payment itself is recorded by the Stripe webhook on the server. Shown only when payments are enabled.
   const paidFlag = params.get("paid");
   if (paidFlag === "1" || paidFlag === "0") {
-    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + (location.hash.indexOf("#pay=") === 0 ? "" : location.hash)); } catch (e) {}
   }
   const showReturn = () => {
     if (paidFlag !== "1" && paidFlag !== "0") return;
@@ -853,8 +878,8 @@
     });
   }
 
-  // Invoice pay view: /?pay=<token>#pay
-  const payToken = params.get("pay");
+  // Invoice pay view. The link is /#pay=<token> (older emails: /?pay=<token>#pay); payToken was taken out of the
+  // address at the top of this script.
   const payBox = document.getElementById("payBox"), paySec = document.getElementById("pay");
   async function showInvoice(enabled) {
     paySec.hidden = false;
@@ -885,7 +910,7 @@
       try { r = await payCall("/invoice-checkout", { token: payToken, lang }); } catch (e) {}
       if (r && r.status === 200 && goStripe(r.data.url)) return;
       if (r && r.status === 409 && INV_STATES.includes(r.data.error)) { showInvoice(true); return; } // paid, void or processing meanwhile
-      err.innerHTML = pm(r && r.status === 429 ? "rate" : "fail");
+      err.innerHTML = pm(r && r.status === 429 ? "rate" : r && r.status === 409 && r.data.error === "busy" ? "busy" : "fail");
       btn.disabled = false;
     };
   }

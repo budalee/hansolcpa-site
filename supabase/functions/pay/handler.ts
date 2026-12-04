@@ -18,6 +18,18 @@ const SESSION_TTL_S = 35 * 60; // Stripe's minimum is 30 minutes
 const REUSE_WINDOW_MS = 30 * 60_000; // reuse an invoice's open session younger than this
 const MIN_ADMIN_TOKEN = 32;
 const LIMITS = { checkout: 10, invoice: 30, invoiceCheckout: 10, adminFailPerIp: 10, adminFailAlert: 50 }; // per hour
+// Ceilings across ALL addresses per hour, so many addresses together cannot make unlimited Stripe pages or lookups.
+// Far above this firm's real traffic; when one is reached the owner is emailed once an hour.
+const CEILINGS = { checkout: 200, invoice: 600, invoiceCheckout: 200 };
+const WINDOW_S = 3600;
+// An invoice attempt whose Stripe page is not on record yet (another request is creating it, or one died half-way):
+// wait this long for it, and within RETRY_CREATE_MS ask Stripe again with the SAME idempotency key and parameters.
+// Two separate windows with a quiet minute between them, so a re-sent create request can never overlap with the
+// check that decides an attempt has no page: a create is only SENT while the attempt is younger than RESEND_UNTIL_MS
+// (looked at immediately before sending; the request itself is cut off after 10 s), and Stripe is only asked "was a
+// page made for this attempt?" once it is older than RETRY_CREATE_MS.
+const ATTEMPT_WAIT_MS = 4000, ATTEMPT_POLL_MS = 400, RESEND_UNTIL_MS = 3 * 60_000, RETRY_CREATE_MS = 4 * 60_000;
+const IP_RE = /^[0-9A-Fa-f:.]{3,45}$/;
 const NIL_UUID = "00000000-0000-0000-0000-000000000000";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HANDLED = new Set([
@@ -67,19 +79,68 @@ export interface InvoiceRow {
 
 /** Everything the handler needs from the database. db.ts implements it with the service-role Supabase client. */
 export interface Store {
-  /** Rows in pay_request_log of this kind since `sinceIso`; ipHash null counts all IPs. */
+  /** Rows in pay_request_log of this kind since `sinceIso`; ipHash null counts all IPs. Read only. */
   countRequests(ipHash: string | null, kind: string, sinceIso: string): Promise<number>;
-  logRequest(ipHash: string, kind: string): Promise<void>;
+  /**
+   * Counts and records one request in a single atomic step (a database function holding a lock), so simultaneous
+   * requests cannot all slip under the limit. Returns the id of the recorded row (> 0) when allowed, 0 when this
+   * address already has `max` in the window, -1 when all addresses together have `globalMax`. Nothing is recorded
+   * when it is refused.
+   */
+  rateHit(ipHash: string, kind: string, max: number, windowSeconds: number, globalMax: number | null): Promise<number>;
+  /** Removes a row recorded by rateHit (used when a reserved "failed attempt" turns out to be a correct token). */
+  rateRelease(id: number): Promise<void>;
   insertPayment(p: PaymentRow): Promise<void>;
+  /** Records the session on a row that has none yet, whatever its status (used by the webhook). */
   setPaymentSession(id: string, sessionId: string, sessionUrl: string): Promise<void>;
+  /**
+   * Records the session on a row ONLY if the row is still "created" and has no session yet: one atomic update.
+   * True if this call recorded it. It is the counterpart of writeOffAttempt: of the two, exactly one can succeed
+   * on a row, so a page's address is only ever handed out for an attempt that was not written off.
+   */
+  claimPaymentSession(id: string, sessionId: string, sessionUrl: string): Promise<boolean>;
+  /**
+   * Closes an attempt that has NO session on record: "created" with no session becomes "expired", one atomic update.
+   * True if it did. False means a session was recorded meanwhile (or the row already moved on): look again.
+   */
+  writeOffAttempt(id: string): Promise<boolean>;
   getPayment(id: string): Promise<PaymentRow | null>;
   getPaymentBySession(sessionId: string): Promise<PaymentRow | null>;
   getPaymentByIntent(paymentIntent: string): Promise<PaymentRow | null>;
   /** Conditional update: changes the row only if its status is in `from`. True if a row changed. */
   updatePayment(id: string, from: PayStatus[], patch: Partial<PaymentRow>): Promise<boolean>;
   invoiceHasProcessing(invoiceId: string): Promise<boolean>;
-  /** Newest "created" payment for the invoice with a session id and url, created at or after sinceIso. */
-  findReusableSession(invoiceId: string, sinceIso: string): Promise<PaymentRow | null>;
+  /**
+   * The invoice's payment rows that still matter for "may another Stripe page be made?", read in ONE query so they
+   * are a consistent picture: its open attempt (status "created" or "processing"; the database allows only one,
+   * which is what makes "one payable Stripe page per invoice" hold under concurrency) and any "paid" row (a payment
+   * that arrived; if the invoice still says open, its settlement is still in progress).
+   */
+  invoiceLiveRows(invoiceId: string): Promise<PaymentRow[]>;
+  /**
+   * Reserves the invoice's one open attempt in a single database step that locks the invoice row (function
+   * pay_reserve_invoice_attempt), so it is atomic with or without the unique index. The new row's name, email, amount,
+   * currency and mode are copied from the invoice inside the database. Answers: "reserved"; "exists" (it already
+   * has an open attempt); "processing" (a payment arrived and is being settled); "paid" / "void" (not open);
+   * "not_found".
+   */
+  reserveInvoiceAttempt(id: string, invoiceId: string, lang: Lang, createdAtIso: string): Promise<string>;
+  /**
+   * Voids an open invoice under the same invoice lock (function pay_void_invoice). Answers: "voided"; "paid" / "void"
+   * (it was not open); "payment_received" (a payment for it has arrived and is being recorded: not voided);
+   * "not_found".
+   */
+  voidInvoice(id: string): Promise<string>;
+  /**
+   * Marks a payment paid (from created, processing or expired) under the invoice lock (function
+   * pay_mark_payment_paid), so it cannot interleave with a void or a new reservation. True if the row changed.
+   */
+  markPaymentPaid(id: string, paymentIntent: string | null): Promise<boolean>;
+  /**
+   * Marks a payment "processing" (from created: Stripe reported the page completed, a bank debit is on its way)
+   * under the same invoice lock (function pay_mark_payment_processing), so a void either sees it or commits first.
+   */
+  markPaymentProcessing(id: string, paymentIntent: string | null): Promise<boolean>;
   /** All "created" payments for the invoice that have a Stripe session. */
   openSessionsForInvoice(invoiceId: string): Promise<PaymentRow[]>;
   insertInvoice(inv: InvoiceRow): Promise<void>;
@@ -97,6 +158,7 @@ export interface Deps {
   env: (name: string) => string | undefined;
   now: () => number; // epoch milliseconds
   timeoutMs?: number; // outbound HTTP timeout, default 10 s
+  sleep?: (ms: number) => Promise<void>; // waiting for an attempt another request is creating (tests: instant)
 }
 
 // ---------- small helpers (same conventions as the intake function) ----------
@@ -136,21 +198,15 @@ export function money(cents: number): string {
 }
 
 /**
- * Client IP for rate limiting. RE-CHECK THIS AGAINST THE DEPLOYED GATEWAY: only headers set by the proxy in
- * front of the function can be trusted. The first X-Forwarded-For value is whatever the client sent, so it is
- * never used; proxies append the address they saw, which makes the last value the one added by our gateway.
+ * Client address for rate limiting, from ONE header that the gateway in front of the function overwrites with the
+ * address it saw (Supabase Edge Functions sit behind Cloudflare: CF-Connecting-IP). X-Forwarded-For and X-Real-IP
+ * are never read: a caller can send any value there and get a fresh allowance each time. If the header is missing
+ * or is not an address, every such request shares one "unknown" allowance. Checked against the live function
+ * after each deployment (see the site README, "Payments").
  */
-export function clientIp(req: Request): string {
-  const cf = req.headers.get("cf-connecting-ip")?.trim();
-  if (cf) return cf;
-  const real = req.headers.get("x-real-ip")?.trim();
-  if (real) return real;
-  const xff = (req.headers.get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-  return xff.at(-1) ?? "unknown";
-}
-
-async function ipHash(req: Request): Promise<string> {
-  return hex((await sha256(clientIp(req) + "|hansol")).slice(0, 12));
+export function clientIp(req: Request, header = "cf-connecting-ip"): string {
+  const v = req.headers.get(header)?.trim() ?? "";
+  return IP_RE.test(v) ? v.toLowerCase() : "unknown";
 }
 
 /** Verifies a Stripe-Signature header against the raw body bytes. */
@@ -238,11 +294,25 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     }
   }
 
-  async function limited(req: Request, kind: string, max: number): Promise<boolean> {
-    const h = await ipHash(req);
-    const n = await db.countRequests(h, kind, new Date(deps.now() - 3600_000).toISOString());
-    await db.logRequest(h, kind);
-    return n >= max;
+  // PAY_IP_HEADER lets the header be changed without a code change if the gateway ever changes; default Cloudflare's.
+  const ipHeader = () => (/^[a-z0-9-]{3,40}$/.test(env("PAY_IP_HEADER").toLowerCase()) ? env("PAY_IP_HEADER").toLowerCase() : "cf-connecting-ip");
+  const ipHash = async (req: Request) => hex((await sha256(clientIp(req, ipHeader()) + "|hansol")).slice(0, 12));
+  const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+
+  /** One atomic count-and-record per request. True = refuse with 429. */
+  async function limited(req: Request, kind: string, max: number, ceiling: number): Promise<boolean> {
+    const r = await db.rateHit(await ipHash(req), kind, max, WINDOW_S, ceiling);
+    if (r > 0) return false;
+    if (r === -1) {
+      const hour = Math.floor(deps.now() / 3600_000);
+      try {
+        await alertOwner("Payment function: hourly ceiling reached", [
+          `More than ${ceiling} "${kind}" requests arrived in the last hour across all addresses, so further ones are refused until the hour passes.`,
+          "Real clients may see \"Too many attempts\" meanwhile. If this is not expected traffic, it is likely automated.",
+        ], `hansol-ceiling-${kind}-${hour}`, true);
+      } catch { /* the refusal does not depend on the alert */ }
+    }
+    return true;
   }
 
   async function readJson(req: Request): Promise<Record<string, unknown> | null> {
@@ -275,9 +345,109 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
         info = { type: e.type, code: e.code, message: String(e.message ?? "").slice(0, 200) };
       } catch { /* not JSON: log nothing from the body */ }
       console.error("pay: stripe error", r.status, info);
-      throw new Error("stripe_request_failed");
+      throw Object.assign(new Error("stripe_request_failed"), { stripeStatus: r.status, stripeType: info.type });
     }
     return JSON.parse(text);
+  }
+  /** Stripe refused a re-sent request because the same idempotency key was first used with other parameters. */
+  const isKeyMismatch = (e: unknown) => (e as { stripeStatus?: number })?.stripeStatus === 400 && (e as { stripeType?: unknown })?.stripeType === "idempotency_error";
+  async function stripeGet(path: string) {
+    const r = await timedFetch(`${STRIPE_API}${path}`, {
+      method: "GET",
+      headers: { "Authorization": `Bearer ${stripeKey()}`, "Stripe-Version": STRIPE_VERSION },
+    });
+    if (!r.ok) {
+      console.error("pay: stripe error", r.status);
+      throw new Error("stripe_request_failed");
+    }
+    return JSON.parse(r.text);
+  }
+
+  /**
+   * Makes sure a Stripe page can no longer be paid and says what became of it. "expired": it is dead.
+   * "complete": someone finished paying on it. "open": Stripe would not expire it. Throws if Stripe cannot be asked,
+   * so a page whose fate is unknown is never treated as gone.
+   */
+  async function closeSession(sessionId: string): Promise<"expired" | "complete" | "open"> {
+    const path = `/checkout/sessions/${encodeURIComponent(sessionId)}`;
+    try {
+      const r = await stripePost(`${path}/expire`, [], `hansol-expire-${sessionId}`);
+      if (r?.status === "expired") return "expired";
+    } catch { /* already expired or already paid: read its state below */ }
+    const s = await stripeGet(path);
+    return s?.status === "expired" ? "expired" : s?.status === "complete" ? "complete" : "open";
+  }
+
+  /**
+   * After an invoice was voided: an attempt with no Stripe session on record yet (its page is being made right now).
+   * Waits briefly for the session and closes it. Returns 1 if a page may still be open afterwards, else 0. Never throws.
+   */
+  async function closeInFlightAttempt(invoiceId: string): Promise<number> {
+    try {
+      const cur = (await db.invoiceLiveRows(invoiceId)).find((r) => r.status === "created" && !r.stripe_session_id);
+      if (!cur) return 0;
+      for (let waited = 0; waited <= ATTEMPT_WAIT_MS; waited += ATTEMPT_POLL_MS) {
+        const again = await db.getPayment(cur.id);
+        if (!again || again.status !== "created") return 0; // its own request already closed it
+        if (again.stripe_session_id) {
+          const st = await closeSession(again.stripe_session_id).catch(() => "open" as const);
+          if (st === "expired") await db.updatePayment(again.id, ["created"], { status: "expired" });
+          return st === "expired" ? 0 : 1;
+        }
+        await sleep(ATTEMPT_POLL_MS);
+      }
+      return 1;
+    } catch (e) {
+      console.error("pay: could not check for an attempt in flight", invoiceId, e instanceof Error ? e.message : "error");
+      return 1;
+    }
+  }
+
+  /**
+   * For an attempt with NO session on record: asks Stripe whether a Checkout Session was nevertheless created for it
+   * (the answer to the create request may have been lost). Sessions carry the attempt id as client_reference_id.
+   * Returns the session's id and status, or null if Stripe has none. Throws if Stripe cannot be asked or the list is
+   * too long to be sure, so "none" is only ever said when Stripe really shows none.
+   */
+  async function findSessionOfAttempt(p: PaymentRow): Promise<{ id: string; status: string } | null> {
+    const t0 = Math.floor(Date.parse(p.created_at) / 1000);
+    let after = "";
+    for (let page = 0; page < 10; page++) {
+      const q = new URLSearchParams({ "created[gte]": String(t0 - 120), "created[lte]": String(t0 + RETRY_CREATE_MS / 1000 + 120), limit: "100" });
+      if (after) q.set("starting_after", after);
+      const r = await stripeGet(`/checkout/sessions?${q}`);
+      const data: Record<string, any>[] = Array.isArray(r?.data) ? r.data : [];
+      const hit = data.find((s) => s?.client_reference_id === p.id && typeof s?.id === "string");
+      if (hit) return { id: hit.id, status: String(hit.status ?? "") };
+      if (r?.has_more !== true || !data.length) return null;
+      after = String(data[data.length - 1].id);
+    }
+    throw new Error("stripe_list_too_long");
+  }
+
+  /**
+   * Closes an attempt that has no session on record, after making sure at Stripe that no page for it can be paid:
+   * a session found open is expired first. "closed": written off. "complete": someone paid on a page of it (the
+   * session is now recorded on the row and the webhook settles it). "busy": could not be made sure; nothing changed.
+   */
+  async function closeAttemptWithoutSession(p: PaymentRow): Promise<"closed" | "complete" | "busy"> {
+    let found: { id: string; status: string } | null;
+    try {
+      found = await findSessionOfAttempt(p);
+      if (found && found.status !== "expired") {
+        const st = await closeSession(found.id);
+        if (st === "complete") {
+          await db.setPaymentSession(p.id, found.id, "");
+          return "complete";
+        }
+        if (st !== "expired") return "busy";
+      }
+    } catch (e) {
+      console.error("pay: could not check Stripe for an attempt's session", p.id, e instanceof Error ? e.message : "error");
+      return "busy";
+    }
+    await db.writeOffAttempt(p.id);
+    return "closed";
   }
 
   async function createCheckout(p: PaymentRow, itemName: string, meta: [string, string][]): Promise<string> {
@@ -296,7 +466,9 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       ["success_url", `${siteUrl()}/?paid=1&session_id={CHECKOUT_SESSION_ID}#paid`],
       ["cancel_url", `${siteUrl()}/?paid=0#pricing`],
       ["locale", p.lang === "ko" ? "ko" : "en"],
-      ["expires_at", String(Math.floor(deps.now() / 1000) + SESSION_TTL_S)],
+      // From the attempt's own creation time, so asking Stripe again for the same attempt sends identical parameters
+      // (same idempotency key, same answer: the one session).
+      ["expires_at", String(Math.floor(Date.parse(p.created_at) / 1000) + SESSION_TTL_S)],
       ["adaptive_pricing[enabled]", "false"], // keep the amount in USD; no conversion to the payer's currency
     ];
     const s = await stripePost("/checkout/sessions", params, `hansol-checkout-${p.id}`);
@@ -304,7 +476,15 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       console.error("pay: unexpected checkout session response");
       throw new Error("stripe_bad_response");
     }
-    await db.setPaymentSession(p.id, s.id, s.url);
+    if (!(await db.claimPaymentSession(p.id, s.id, s.url))) {
+      // Not recorded by this call. Fine if a simultaneous request for the same attempt recorded this very session.
+      // Otherwise the attempt was closed while Stripe was answering: this page must not be handed out or stay payable.
+      const now = await db.getPayment(p.id);
+      if (!(now && now.status === "created" && now.stripe_session_id === s.id)) {
+        await closeSession(s.id).catch(() => "open" as const);
+        throw new Error("attempt_closed");
+      }
+    }
     return s.url;
   }
 
@@ -443,7 +623,8 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       return;
     }
     if (p.status !== "paid") {
-      const changed = await db.updatePayment(p.id, ["created", "processing"], { status: "paid", stripe_payment_intent: intent });
+      // "expired" too: Stripe saying "paid" is the fact, even if this attempt had already been written off here.
+      const changed = await db.markPaymentPaid(p.id, intent ?? null);
       if (!changed) {
         const fresh = await db.getPayment(p.id);
         if (!fresh || fresh.status !== "paid") return; // failed, expired, refunded or mismatch: leave it
@@ -479,7 +660,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     const inv = p.invoice_id ? await db.getInvoice(p.invoice_id) : null;
     const item = p.kind === "product" && p.product ? PRODUCTS[p.product] : null;
     const label = (lang: Lang) => item ? item[lang] : inv?.description ?? (lang === "ko" ? "청구서" : "Invoice");
-    const payAgain = inv && inv.status === "open" ? `${siteUrl()}/?pay=${inv.token}#pay` : null;
+    const payAgain = inv && inv.status === "open" ? `${siteUrl()}/#pay=${inv.token}` : null;
     await alertOwner(`Bank payment failed: ${amount} — ${label("en")} — ${p.name}`, [
       `The bank payment of ${amount} for ${label("en")} from ${p.name} (${p.email}) did not go through.`,
       p.invoice_id ? "The invoice is open again and the client can pay it with the same link." : "Nothing was delivered for this payment.",
@@ -521,10 +702,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       case "checkout.session.completed":
         if (obj.payment_status === "paid") await markPaid(p, obj);
         else if (obj.payment_status === "unpaid") { // e.g. a bank debit that has not cleared yet
-          await db.updatePayment(p.id, ["created"], {
-            status: "processing",
-            stripe_payment_intent: typeof obj.payment_intent === "string" ? obj.payment_intent : null,
-          });
+          await db.markPaymentProcessing(p.id, typeof obj.payment_intent === "string" ? obj.payment_intent : null);
         }
         return;
       case "checkout.session.async_payment_succeeded":
@@ -553,11 +731,16 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     const expected = env("ADMIN_TOKEN");
     if (expected.length < MIN_ADMIN_TOKEN) return "disabled";
     const h = await ipHash(req);
-    const since = new Date(deps.now() - 3600_000).toISOString();
-    if ((await db.countRequests(h, "pay_admin_fail", since)) >= LIMITS.adminFailPerIp) return "limited";
+    const since = new Date(deps.now() - WINDOW_S * 1000).toISOString();
+    // A "failed attempt" slot is reserved atomically BEFORE the token is compared, and given back if the token is
+    // right. So simultaneous wrong guesses cannot outrun the limit: at most adminFailPerIp comparisons per hour.
+    const slot = await db.rateHit(h, "pay_admin_fail", LIMITS.adminFailPerIp, WINDOW_S, null);
+    if (slot <= 0) return "limited";
     const given = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
-    if (given && safeEqual(await sha256(given), await sha256(expected))) return "ok";
-    await db.logRequest(h, "pay_admin_fail");
+    if (given && safeEqual(await sha256(given), await sha256(expected))) {
+      await db.rateRelease(slot);
+      return "ok";
+    }
     await maybeAlertAdminFailures(since);
     return "denied";
   }
@@ -566,9 +749,8 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     const total = await db.countRequests(null, "pay_admin_fail", sinceIso);
     if (total < LIMITS.adminFailAlert) return;
     const hour = Math.floor(deps.now() / 3600_000);
-    const hourStart = new Date(hour * 3600_000).toISOString();
-    if ((await db.countRequests(null, "pay_admin_alert", hourStart)) > 0) return; // already alerted this clock hour
-    await db.logRequest("all", "pay_admin_alert");
+    // One alert per clock hour, reserved atomically (one row per hour) so simultaneous failures cannot both send it.
+    if ((await db.rateHit(`hour-${hour}`, "pay_admin_alert", 1, 2 * WINDOW_S, null)) <= 0) return;
     await alertOwner("Many failed admin attempts on the payment function", [
       `${total} requests with a wrong admin token in the last hour, across all addresses.`,
       "Each address is blocked after 10 failures; your own correct token keeps working from other addresses.",
@@ -668,7 +850,9 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
           currency: CURRENCY, lang, status: "open", livemode: mode, paid_at: null, stripe_session_id: null,
         };
         await db.insertInvoice(inv);
-        const pay_url = `${siteUrl()}/?pay=${token}#pay`;
+        // The token is in the fragment (#...), which browsers never send to a web server, so it does not reach the
+        // site host's logs. The page takes it out of the address bar as soon as it loads.
+        const pay_url = `${siteUrl()}/#pay=${token}`;
         let emailed = false;
         if (body.send_email === true) {
           const a = money(amount);
@@ -691,15 +875,26 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       if (path === "/admin/invoice/void") {
         const id = clean(body.id, 40);
         if (!UUID_RE.test(id)) return json({ ok: false, error: "id" }, 400, null);
-        if (await db.updateInvoice(id, ["open"], { status: "void" })) {
+        const r = await db.voidInvoice(id);
+        if (r === "voided") {
           const notExpired = await expireOtherSessions(id, null);
+          // A payment attempt whose Stripe page is being made at this very moment has no session on record yet, so
+          // the step above cannot see it. Wait briefly for it and close it; if it does not show up, say so. (The
+          // request making it also closes it when Stripe answers, and never hands its address to the visitor.)
+          const inFlight = await closeInFlightAttempt(id);
           // Sessions that could not be expired can still be paid until Stripe expires them (at most 35 minutes);
           // such a payment only alerts the owner. null = the open sessions could not even be listed.
-          return json(notExpired === 0 ? { ok: true, status: "void" } : { ok: true, status: "void", open_sessions_not_expired: notExpired }, 200, null);
+          return json(notExpired === 0 && !inFlight ? { ok: true, status: "void" }
+            : { ok: true, status: "void", open_sessions_not_expired: notExpired === null ? null : notExpired + inFlight }, 200, null);
         }
-        const inv = await db.getInvoice(id);
-        if (!inv) return json({ ok: false, error: "not_found" }, 404, null);
-        return json({ ok: false, error: "not_open", status: inv.status }, 409, null);
+        if (r === "not_found") return json({ ok: false, error: "not_found" }, 404, null);
+        // A payment for this invoice has already arrived and is being recorded: it is not voided. It will show as
+        // paid within moments (or after Stripe redelivers the event); refund it in Stripe if it was not wanted.
+        if (r === "payment_received") return json({ ok: false, error: "payment_received", status: "open" }, 409, null);
+        // A bank payment for it is on its way (Stripe reported the page completed, the debit has not cleared yet): it
+        // is not voided either. It becomes paid when the debit clears, or open again (and voidable) if the debit fails.
+        if (r === "payment_processing") return json({ ok: false, error: "payment_processing", status: "open" }, 409, null);
+        return json({ ok: false, error: "not_open", status: r }, 409, null);
       }
       return json({ ok: false, error: "not_found" }, 404, null);
     }
@@ -720,7 +915,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
 
       // The token is in the POST body, not the URL, so it does not land in request logs.
       if (path === "/invoice") {
-        if (await limited(req, "pay_invoice", LIMITS.invoice)) return json({ ok: false, error: "rate_limited" }, 429, origin);
+        if (await limited(req, "pay_invoice", LIMITS.invoice, CEILINGS.invoice)) return json({ ok: false, error: "rate_limited" }, 429, origin);
         const inv = await findInvoice();
         // Unknown and malformed tokens take the same path and get the same answer.
         const processing = await db.invoiceHasProcessing(inv?.id ?? NIL_UUID);
@@ -740,7 +935,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       if (!enabled()) return json({ ok: false, error: "disabled" }, 503, origin);
 
       if (path === "/checkout") {
-        if (await limited(req, "pay_checkout", LIMITS.checkout)) return json({ ok: false, error: "rate_limited" }, 429, origin);
+        if (await limited(req, "pay_checkout", LIMITS.checkout, CEILINGS.checkout)) return json({ ok: false, error: "rate_limited" }, 429, origin);
         const product = body.product;
         if (!isProduct(product)) return json({ ok: false, error: "product" }, 400, origin);
         const name = clean(body.name, 120);
@@ -760,25 +955,100 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       }
 
       // /invoice-checkout
-      if (await limited(req, "pay_invoice_checkout", LIMITS.invoiceCheckout)) {
+      if (await limited(req, "pay_invoice_checkout", LIMITS.invoiceCheckout, CEILINGS.invoiceCheckout)) {
         return json({ ok: false, error: "rate_limited" }, 429, origin);
       }
       const inv = await findInvoice();
       if (!inv) return json({ ok: false, error: "not_found" }, 404, origin);
       if (inv.status !== "open") return json({ ok: false, error: inv.status }, 409, origin);
       if (await db.invoiceHasProcessing(inv.id)) return json({ ok: false, error: "processing" }, 409, origin);
-      // A recent unfinished session for this invoice is reused, so two tabs or two clicks cannot pay twice.
-      const reuse = await db.findReusableSession(inv.id, new Date(deps.now() - REUSE_WINDOW_MS).toISOString());
-      if (reuse?.stripe_session_url?.startsWith(CHECKOUT_PREFIX)) return json({ ok: true, url: reuse.stripe_session_url }, 200, origin);
-      const p: PaymentRow = {
-        id: crypto.randomUUID(), kind: "invoice", product: null, invoice_id: inv.id, name: inv.client_name,
-        email: inv.client_email, amount_cents: inv.amount_cents, currency: inv.currency, lang, status: "created",
-        livemode: inv.livemode, stripe_session_id: null, stripe_session_url: null, stripe_payment_intent: null, created_at: nowIso(),
+      // An invoice has ONE open payment attempt at a time, enforced by the database (unique index), so two tabs, two
+      // clicks or two simultaneous requests can never get two payable Stripe pages. A new attempt starts only after
+      // Stripe confirms the previous page can no longer be paid.
+      // Everything Stripe is asked for comes from the attempt row (its language, its creation time), never from the
+      // request in hand: a retry of the same attempt, even from the page in the other language, sends identical parameters.
+      const start = async (p: PaymentRow): Promise<Response> => {
+        const itemName = (p.lang === "ko" ? "한솔회계법인 · 청구서: " : "Hansol CPA · Invoice: ") + inv.description;
+        const checkoutUrl = await createCheckout(p, itemName, [["invoice_id", inv.id]]);
+        // The invoice may have been voided or paid while Stripe was making the page: then it must not stay payable.
+        const fresh = await db.getInvoice(inv.id);
+        if (!fresh || fresh.status !== "open") {
+          const made = await db.getPayment(p.id);
+          const st = made?.stripe_session_id ? await closeSession(made.stripe_session_id).catch(() => "open" as const) : "expired";
+          if (st === "expired") await db.updatePayment(p.id, ["created"], { status: "expired" });
+          return json({ ok: false, error: fresh?.status ?? "not_found" }, 409, origin);
+        }
+        return json({ ok: true, url: checkoutUrl }, 200, origin);
       };
-      await db.insertPayment(p);
-      const itemName = (lang === "ko" ? "한솔회계법인 · 청구서: " : "Hansol CPA · Invoice: ") + inv.description;
-      const checkoutUrl = await createCheckout(p, itemName, [["invoice_id", inv.id]]);
-      return json({ ok: true, url: checkoutUrl }, 200, origin);
+      /** Hands out an existing page's address only if the invoice is still open at this moment. */
+      const give = async (url: string): Promise<Response> => {
+        const fresh = await db.getInvoice(inv.id);
+        return fresh && fresh.status === "open" ? json({ ok: true, url }, 200, origin) : json({ ok: false, error: fresh?.status ?? "not_found" }, 409, origin);
+      };
+      // An attempt is written off ("expired") only after Stripe confirmed that no page of it can be paid: its page
+      // was expired or had expired, or (for an attempt with no page on record) Stripe was asked and shows no open
+      // session made for it. A page's address is only returned after claimPaymentSession recorded it on an attempt
+      // that is still open, and that cannot succeed on a written-off attempt.
+      for (let round = 0; round < 5; round++) { // more than one round only when an earlier attempt had to be closed first
+        const rows = await db.invoiceLiveRows(inv.id);
+        // A payment already arrived for this invoice and the invoice still says open: its settlement is in progress
+        // (the webhook finishes it, on Stripe's redelivery if need be). No other page may be made meanwhile.
+        if (rows.some((r) => r.status === "paid")) return json({ ok: false, error: "processing" }, 409, origin);
+        if (rows.some((r) => r.status === "processing")) return json({ ok: false, error: "processing" }, 409, origin);
+        // Oldest first: rows left by the function that ran before this rule existed are closed one by one.
+        const cur = rows.filter((r) => r.status === "created").sort((x, y) => x.created_at.localeCompare(y.created_at))[0] ?? null;
+        if (!cur) {
+          const id = crypto.randomUUID();
+          const r = await db.reserveInvoiceAttempt(id, inv.id, lang, nowIso());
+          if (r === "exists") continue; // another request reserved the invoice first: use its attempt
+          if (r !== "reserved") return json({ ok: false, error: r }, 409, origin); // processing, paid, void or not_found
+          const p = await db.getPayment(id);
+          if (!p) throw new Error("reserved attempt not found");
+          return start(p);
+        }
+        const age = deps.now() - Date.parse(cur.created_at);
+        const open = rows.filter((r) => r.status === "created").length;
+        if (cur.stripe_session_url?.startsWith(CHECKOUT_PREFIX) && age < REUSE_WINDOW_MS && open === 1) return give(cur.stripe_session_url);
+        if (!cur.stripe_session_id) {
+          // Reserved, but its Stripe page is not on record yet: another request is creating it, or one died half-way.
+          if (age < RETRY_CREATE_MS) {
+            for (let waited = 0; waited < ATTEMPT_WAIT_MS; waited += ATTEMPT_POLL_MS) {
+              await sleep(ATTEMPT_POLL_MS);
+              const again = await db.getPayment(cur.id);
+              if (again?.stripe_session_url?.startsWith(CHECKOUT_PREFIX)) return give(again.stripe_session_url);
+              if (!again || again.status !== "created") break;
+            }
+            const again = await db.getPayment(cur.id);
+            if (!again || again.status !== "created") continue;
+            if (again.stripe_session_id) continue; // recorded meanwhile: look again
+            // Looked at again here, after the wait: past this point no create request is sent for the attempt.
+            if (deps.now() - Date.parse(again.created_at) >= RESEND_UNTIL_MS) return json({ ok: false, error: "busy" }, 409, origin);
+            try {
+              // Same attempt, same idempotency key, same parameters: Stripe returns the one session, never a second.
+              return await start(again);
+            } catch (e) {
+              // Stripe says this key was first used with other parameters: the attempt was made by the version of this
+              // function that ran before (it sent a different expiry time), so it cannot be asked for again. It waits
+              // until the retry window is over and is then closed like any attempt without a page (below).
+              if (!isKeyMismatch(e)) throw e;
+              return json({ ok: false, error: "busy" }, 409, origin);
+            }
+          }
+          // The retry window is over and there is still no page on record. Stripe is asked whether one was made
+          // after all (its answer may have been lost); if so it is expired before the attempt is closed.
+          const end = await closeAttemptWithoutSession(cur);
+          if (end === "complete") return json({ ok: false, error: "processing" }, 409, origin);
+          if (end === "busy") return json({ ok: false, error: "busy" }, 409, origin);
+          continue;
+        }
+        // It has a page (older than the reuse window, or one of several left from before): the page must be dead at
+        // Stripe before another one is made.
+        const st = await closeSession(cur.stripe_session_id);
+        if (st === "complete") return json({ ok: false, error: "processing" }, 409, origin); // paid just now; the webhook records it
+        if (st !== "expired") return json({ ok: false, error: "busy" }, 409, origin);
+        await db.updatePayment(cur.id, ["created"], { status: "expired" });
+      }
+      return json({ ok: false, error: "busy" }, 409, origin);
     }
 
     return json({ ok: false, error: "not_found" }, 404, origin);
