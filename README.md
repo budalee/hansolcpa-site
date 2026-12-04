@@ -3,6 +3,7 @@
 - `index.html` is built: edit `src/template.html`, `src/prices.json` (prices) or `src/rules.json` (questionnaire and document requests), then run `python3 src/build.py .`
 - `supabase/functions/intake/` is the backend function (Supabase project `hansolcpa-site`). `rules.ts` must match `src/rules.json`.
 - Branch `main` is the live site. Branch `redesign` is the renewal awaiting approval.
+- Files served besides `index.html`: `404.html` (Cloudflare Pages returns it with status 404 for unknown paths), `logo.png` and `favicon.ico` (made by `python3 tools/make_icons.py .`, needs Pillow), `favicon.png`, `og.png`, `robots.txt`, `sitemap.xml`. Copy all of them when deploying (agent-org RUN-020).
 - Search and sharing: `robots.txt`, `sitemap.xml` (update `lastmod` when the page changes), and `og.png`, the picture shown when the link is shared. Redraw it with `python3 tools/make_og.py .` (needs Pillow). The page head has the canonical URL, Open Graph tags and the firm's details as schema.org `AccountingService`; keep the address and phone there in step with the Contact section.
 
 ## Online payments
