@@ -21,6 +21,9 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"Hansol CPA LLC","alternateName":"한솔회계법인","url":"https://hansolcpa.com/","logo":"https://hansolcpa.com/favicon.png","image":"https://hansolcpa.com/og.png","description":"Tax planning, inheritance and gift tax, investment tax, IRS audit advisory, nonprofit and entity setup services by a CPA and former IRS Revenue Agent. Consultation in English and Korean.","email":"contact@hansolcpa.com","telephone":"+1-770-383-5455","address":{"@type":"PostalAddress","streetAddress":"4550 N Point Pkwy, Suite 200","addressLocality":"Alpharetta","addressRegion":"GA","postalCode":"30022","addressCountry":"US"},"areaServed":"US","availableLanguage":["English","Korean"]}</script>
+<!-- Inquiry form and newsletter signup are FirmKit products (Hansol CPA is tenant #1). Payments below stay on Hansol's own pay function. -->
+<script src="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/w/firmkit-intake.js?v=3" defer></script>
+<script src="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/w/firmkit-newsletter.js?v=3" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
@@ -193,7 +196,15 @@
   .aside .ph{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#b9cdbd}
   .aside .ph a{color:#fff;font-weight:700}
   @media(max-width:900px){.inq{grid-template-columns:1fr}.aside{position:static}}
-  .wiz{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px;box-shadow:0 22px 48px rgba(12,33,22,.09)}
+  .wiz{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px;box-shadow:0 22px 48px rgba(12,33,22,.09)}
+  firmkit-intake::part(card){border:0;padding:0;background:transparent}
+  firmkit-intake::part(options){grid-template-columns:1fr 1fr;gap:10px}
+  firmkit-intake::part(option){border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px;align-items:center;font-size:15px}
+  firmkit-intake::part(input){border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font:16px 'Noto Sans KR',sans-serif}
+  @media(max-width:560px){firmkit-intake::part(options){grid-template-columns:1fr}}
+  .news firmkit-newsletter::part(input){border:0;border-radius:999px;padding:14px 18px;font:16px 'Noto Sans KR',sans-serif}
+  .news firmkit-newsletter::part(button){background:var(--f8);padding:14px 22px}
+  .news firmkit-newsletter::part(message){color:var(--f8);font-weight:600;margin-top:6px}
   .prog{display:flex;gap:6px;margin-bottom:24px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:linear-gradient(90deg,var(--g2),var(--gold))}
   .wiz h3{font-size:20px;color:var(--f8);margin-bottom:6px}
   .wiz .hint{color:var(--gray);font-size:14px;margin-bottom:18px}
@@ -578,7 +589,7 @@
           </ol>
           <p class="ph"><span class="en">Prefer email?</span><span class="ko">이메일을 원하시면</span> <a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></p>
         </aside>
-        <div class="wiz" id="wiz" aria-live="polite"></div>
+        <firmkit-intake class="wiz" id="wiz" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-intake>
       </div>
     </div>
   </section>
@@ -625,12 +636,7 @@
       <p><span class="en">Planning ideas and IRS updates for high-income households, a few times a year. No spam.</span><span class="ko">고소득 가구를 위한 절세 아이디어와 IRS 소식을 연 몇 차례 보내 드립니다.</span></p>
     </div>
     <div>
-      <form id="newsForm" novalidate>
-        <input type="email" id="newsEmail" required autocomplete="email" aria-label="Email" placeholder="you@example.com">
-        <input class="hp" type="text" id="newsHp" name="hz_ignore2" tabindex="-1" autocomplete="new-password" aria-hidden="true" data-lpignore="true" data-1p-ignore data-form-type="other">
-        <button class="btn btn-light" type="submit"><span class="en">Subscribe</span><span class="ko">구독하기</span></button>
-      </form>
-      <div class="msg" id="newsMsg" role="status"></div>
+      <firmkit-newsletter id="news" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-newsletter>
       <div class="tiny"><span class="en">Unsubscribe with one click from any email.</span><span class="ko">모든 이메일에서 클릭 한 번으로 수신 거부할 수 있습니다.</span></div>
     </div>
   </div>
@@ -662,42 +668,16 @@
 <script>
 {
   const CONFIG = {
-    api: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/intake",
     // Online payments (Stripe Checkout). The pay UI stays hidden unless GET /config says it is enabled.
     payApi: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/pay",
     // Stripe payment links. While empty, the booking buttons open the inquiry form instead.
     pay: { call20: "", call45: "" }
   };
-  const RULES = {"services":{"planning":{"en":"Tax planning (high income / high net worth)","ko":"고소득·고액자산가 절세 플랜"},"estate":{"en":"Inheritance, gift & estate tax planning","ko":"상속·증여세 플랜"},"investment":{"en":"Investment tax consulting","ko":"투자 관련 세무 컨설팅"},"audit":{"en":"IRS audit or notice","ko":"IRS 감사·통지서 대응"},"filing":{"en":"Tax return preparation","ko":"세금보고"},"nonprofit":{"en":"Nonprofit formation, tax-exempt status & filing","ko":"비영리단체 설립·면세 승인·신고"},"entity":{"en":"Business entity registration, EIN & registered agent","ko":"법인 설립 등록·EIN·등록대리인"},"unsure":{"en":"Not sure yet","ko":"아직 잘 모르겠음"}},"base":{"planning":["prior_returns"],"estate":["asset_list"],"investment":["prior_returns","brokerage_1099"],"audit":["irs_letter","return_under_exam"],"filing":["prior_returns"],"unsure":[],"nonprofit":[],"entity":[]},"questions":{"planning":[{"id":"income","multi":true,"en":"Where does your income come from?","ko":"소득은 어디에서 발생합니까?","opts":[{"v":"w2","en":"Salary (W-2)","ko":"급여 (W-2)","docs":["w2_paystubs"]},{"v":"business","en":"Business I own","ko":"본인 소유 사업체","docs":["business_financials","k1s"]},{"v":"rental","en":"Rental real estate","ko":"임대 부동산","docs":["rental_schedule"]},{"v":"equity","en":"Stock compensation (RSU, options)","ko":"주식 보상 (RSU, 스톡옵션)","docs":["equity_statements"]},{"v":"portfolio","en":"Investment portfolio","ko":"투자 포트폴리오","docs":["brokerage_1099"]},{"v":"foreign","en":"Foreign income or assets","ko":"해외 소득 또는 자산","docs":["foreign_accounts"]}]},{"id":"level","multi":false,"en":"Approximate household income per year","ko":"연간 가구 소득 (대략)","opts":[{"v":"u250","en":"Under $250,000","ko":"$250,000 미만","docs":[]},{"v":"250_500","en":"$250,000 – $500,000","ko":"$250,000 – $500,000","docs":[]},{"v":"500_1m","en":"$500,000 – $1 million","ko":"$500,000 – $100만","docs":[]},{"v":"1m","en":"Over $1 million","ko":"$100만 초과","docs":[]}]},{"id":"event","multi":true,"en":"Anything major expected in the next 12 months?","ko":"앞으로 12개월 안에 예상되는 큰 변화가 있습니까?","opts":[{"v":"sale","en":"Selling a business or property","ko":"사업체 또는 부동산 매각","docs":["sale_details"]},{"v":"stock","en":"Large stock sale","ko":"대규모 주식 매도","docs":["sale_details","brokerage_1099"]},{"v":"retire","en":"Retirement","ko":"은퇴","docs":["retirement_statements"]},{"v":"move","en":"Moving to another state or country","ko":"다른 주 또는 국가로 이주","docs":["residency_dates"]},{"v":"none","en":"Nothing major","ko":"특별한 변화 없음","docs":[]}]}],"estate":[{"id":"goal","multi":true,"en":"What are you trying to do?","ko":"어떤 일을 계획하고 계십니까?","opts":[{"v":"children","en":"Pass wealth to children or family","ko":"자녀·가족에게 자산 이전","docs":["beneficiaries"]},{"v":"gift","en":"Make gifts now","ko":"지금 증여","docs":["gift_history"]},{"v":"inherit","en":"I received or expect an inheritance","ko":"상속을 받았거나 받을 예정","docs":["inheritance_docs"]},{"v":"abroad","en":"Family or assets outside the U.S. (e.g. Korea)","ko":"미국 외 가족 또는 자산 (예: 한국)","docs":["foreign_accounts","inheritance_docs"]},{"v":"succession","en":"Business succession","ko":"사업 승계","docs":["business_ownership","business_financials"]}]},{"id":"size","multi":false,"en":"Approximate total net worth","ko":"총 순자산 (대략)","opts":[{"v":"u5","en":"Under $5 million","ko":"$500만 미만","docs":[]},{"v":"5_15","en":"$5 – $15 million","ko":"$500만 – $1,500만","docs":[]},{"v":"15_30","en":"$15 – $30 million","ko":"$1,500만 – $3,000만","docs":[]},{"v":"30","en":"Over $30 million","ko":"$3,000만 초과","docs":[]}]},{"id":"docs","multi":false,"en":"Do you already have a will or trust?","ko":"유언장이나 신탁(trust)이 이미 있습니까?","opts":[{"v":"yes","en":"Yes","ko":"예","docs":["estate_docs"]},{"v":"no","en":"No","ko":"아니오","docs":[]},{"v":"unsure","en":"Not sure","ko":"잘 모르겠음","docs":[]}]}],"investment":[{"id":"assets","multi":true,"en":"What do you hold?","ko":"어떤 자산을 보유하고 계십니까?","opts":[{"v":"stocks","en":"Stocks, ETFs, mutual funds","ko":"주식, ETF, 뮤추얼펀드","docs":[]},{"v":"realestate","en":"Investment real estate","ko":"투자용 부동산","docs":["property_closing","rental_schedule"]},{"v":"private","en":"Private funds or partnerships (K-1)","ko":"사모펀드·파트너십 (K-1)","docs":["k1s"]},{"v":"crypto","en":"Crypto","ko":"가상자산","docs":["crypto_records"]},{"v":"concentrated","en":"One large stock position","ko":"특정 종목 집중 보유","docs":["equity_statements"]}]},{"id":"action","multi":false,"en":"What are you considering?","ko":"무엇을 고려하고 계십니까?","opts":[{"v":"sell","en":"Selling an appreciated asset","ko":"가치가 오른 자산 매도","docs":["sale_details"]},{"v":"buy","en":"The tax effect of buying real estate","ko":"부동산 매입에 따른 세금 영향","docs":[]},{"v":"1031","en":"1031 exchange","ko":"1031 교환","docs":["sale_details","property_closing"]},{"v":"review","en":"A general tax review of my portfolio","ko":"포트폴리오 전반의 세무 검토","docs":[]}]}],"audit":[{"id":"what","multi":false,"en":"What did you receive?","ko":"무엇을 받으셨습니까?","opts":[{"v":"notice","en":"An IRS notice (CP2000 or similar)","ko":"IRS 통지서 (CP2000 등)","docs":[]},{"v":"exam","en":"An IRS audit (examination) letter","ko":"IRS 감사(examination) 통지","docs":["supporting_records"]},{"v":"state","en":"A state tax notice","ko":"주(state) 세무 통지서","docs":[]},{"v":"ongoing","en":"I am already in an audit","ko":"이미 감사가 진행 중","docs":["supporting_records","irs_correspondence"]},{"v":"worried","en":"Nothing yet, but I am concerned","ko":"아직 없지만 우려됨","docs":[]}]},{"id":"years","multi":false,"en":"How many tax years are involved?","ko":"관련된 과세연도는 몇 개입니까?","opts":[{"v":"1","en":"One year","ko":"1개 연도","docs":[]},{"v":"2_3","en":"Two or three years","ko":"2–3개 연도","docs":[]},{"v":"more","en":"More than three","ko":"3개 연도 초과","docs":[]}]},{"id":"deadline","multi":false,"en":"When is the response deadline on the letter?","ko":"통지서에 적힌 회신 기한은 언제입니까?","opts":[{"v":"soon","en":"Within 30 days","ko":"30일 이내","docs":[],"urgent":true},{"v":"later","en":"More than 30 days away","ko":"30일 이후","docs":[]},{"v":"passed","en":"Already passed","ko":"이미 지남","docs":[],"urgent":true},{"v":"na","en":"No deadline or not sure","ko":"기한 없음 또는 모름","docs":[]}]},{"id":"prior_irs","multi":false,"en":"Has an IRS employee already examined or contacted you about this matter?","ko":"이 건으로 이미 IRS 직원의 조사나 연락을 받았습니까?","opts":[{"v":"yes","en":"Yes","ko":"예","docs":["examiner_details"],"conflict":true},{"v":"no","en":"No","ko":"아니오","docs":[]},{"v":"unsure","en":"Not sure","ko":"잘 모르겠음","docs":["examiner_details"],"conflict":true}]}],"filing":[{"id":"type","multi":true,"en":"Which returns do you need?","ko":"어떤 세금보고가 필요합니까?","opts":[{"v":"individual","en":"Individual (Form 1040)","ko":"개인 (Form 1040)","docs":["w2_paystubs","brokerage_1099"]},{"v":"business","en":"Business (LLC, S corporation, partnership)","ko":"사업체 (LLC, S corporation, 파트너십)","docs":["business_financials","business_ownership"]},{"v":"trust","en":"Trust or estate","ko":"신탁 또는 유산(estate)","docs":["estate_docs"]},{"v":"foreign","en":"Foreign account reporting (FBAR, Form 8938)","ko":"해외 계좌 보고 (FBAR, Form 8938)","docs":["foreign_accounts"]}]},{"id":"prior","multi":false,"en":"Who prepared last year's return?","ko":"작년 세금보고는 누가 했습니까?","opts":[{"v":"self","en":"I did","ko":"본인이 직접","docs":[]},{"v":"preparer","en":"Another preparer","ko":"다른 세무 대리인","docs":[]},{"v":"unfiled","en":"I have unfiled years","ko":"미신고 연도가 있음","docs":["irs_correspondence"]}]}],"unsure":[],"nonprofit":[{"id":"stage","multi":false,"en":"Where is your organization now?","ko":"단체는 현재 어느 단계입니까?","opts":[{"v":"idea","en":"Not formed yet","ko":"아직 설립 전","docs":["org_plan"]},{"v":"formed","en":"Formed, not yet tax-exempt","ko":"설립했으나 면세 승인 전","docs":["articles","bylaws","board_list","budget"]},{"v":"exempt","en":"Already tax-exempt","ko":"이미 면세 승인 받음","docs":["determination_letter","prior_990s"]}]},{"id":"need","multi":true,"en":"What do you need?","ko":"무엇이 필요하십니까?","opts":[{"v":"apply","en":"Tax-exempt status application (Form 1023 / 1023-EZ)","ko":"면세 지위 신청 (Form 1023 / 1023-EZ)","docs":["org_plan","budget"]},{"v":"consult","en":"Advice on keeping tax-exempt status","ko":"면세 지위 유지 자문","docs":["determination_letter"]},{"v":"filing","en":"Annual return (Form 990 series)","ko":"연간 신고 (Form 990 계열)","docs":["financials_np","prior_990s"]},{"v":"audit","en":"IRS audit or notice","ko":"IRS 감사 또는 통지서","docs":["irs_letter","prior_990s"]}]},{"id":"receipts","multi":false,"en":"Approximate gross receipts per year","ko":"연간 총수입 (대략)","opts":[{"v":"none","en":"Not started yet","ko":"아직 수입 없음","docs":[]},{"v":"u50","en":"Under $50,000","ko":"$50,000 미만","docs":[]},{"v":"50_200","en":"$50,000 – $200,000","ko":"$50,000 – $200,000","docs":[]},{"v":"200_1m","en":"$200,000 – $1 million","ko":"$200,000 – $100만","docs":[]},{"v":"1m","en":"Over $1 million","ko":"$100만 초과","docs":[]}]},{"id":"prior_irs","multi":false,"en":"Has an IRS employee already examined or contacted your organization about this matter?","ko":"이 건으로 이미 IRS 직원의 조사나 연락을 받았습니까?","opts":[{"v":"yes","en":"Yes","ko":"예","docs":["examiner_details"],"conflict":true},{"v":"no","en":"No","ko":"아니오","docs":[]},{"v":"na","en":"Not applicable","ko":"해당 없음","docs":[]}]}],"entity":[{"id":"need","multi":true,"en":"What do you need?","ko":"무엇이 필요하십니까?","opts":[{"v":"choose","en":"Help choosing the entity type","ko":"법인 형태 선택 자문","docs":["business_purpose","owner_info"]},{"v":"register","en":"Register a new entity in Georgia","ko":"조지아주 신규 법인 등록","docs":["business_purpose","owner_info"]},{"v":"ein","en":"EIN (federal tax ID) application","ko":"EIN(연방 납세자번호) 신청","docs":["formation_docs","owner_info"]},{"v":"agent","en":"Georgia registered agent service","ko":"조지아주 등록대리인 서비스","docs":["formation_docs"]},{"v":"foreign","en":"Register an out-of-state company in Georgia","ko":"타주 법인의 조지아주 등록","docs":["formation_docs","good_standing"]}]},{"id":"type","multi":false,"en":"Which entity type are you considering?","ko":"어떤 법인 형태를 고려하고 계십니까?","opts":[{"v":"llc","en":"LLC","ko":"LLC","docs":[]},{"v":"scorp","en":"S corporation","ko":"S corporation","docs":[]},{"v":"ccorp","en":"C corporation","ko":"C corporation","docs":[]},{"v":"partnership","en":"Partnership","ko":"파트너십","docs":[]},{"v":"unsure","en":"Not sure","ko":"잘 모르겠음","docs":[]}]},{"id":"owners","multi":false,"en":"How many owners?","ko":"소유주는 몇 명입니까?","opts":[{"v":"1","en":"One","ko":"1명","docs":[]},{"v":"2_5","en":"Two to five","ko":"2–5명","docs":[]},{"v":"more","en":"More than five","ko":"5명 초과","docs":[]}]}]},"docs":{"prior_returns":{"en":"Federal and state tax returns for the last 2 years (all pages)","ko":"최근 2년 연방·주 세금보고서 (전체 페이지)"},"w2_paystubs":{"en":"Latest W-2 and most recent pay stub","ko":"최근 W-2와 최신 급여명세서"},"k1s":{"en":"Schedule K-1s for the last 2 years","ko":"최근 2년 Schedule K-1"},"business_financials":{"en":"Business profit and loss statement and balance sheet (latest year and year to date)","ko":"사업체 손익계산서와 재무상태표 (최근 연도 및 올해 누계)"},"business_ownership":{"en":"Business ownership documents (operating agreement, ownership percentages)","ko":"사업체 소유 관련 서류 (운영계약서, 지분율)"},"rental_schedule":{"en":"Rental income and expense summary and depreciation schedule for each property","ko":"부동산별 임대 수입·비용 요약과 감가상각 명세"},"equity_statements":{"en":"Stock grant, vesting and exercise statements","ko":"주식 부여·베스팅·행사 명세서"},"brokerage_1099":{"en":"Year-end brokerage statements and Forms 1099","ko":"증권 계좌 연말 명세서와 Form 1099"},"foreign_accounts":{"en":"List of foreign accounts and assets with the highest balance during the year","ko":"해외 계좌·자산 목록과 연중 최고 잔액"},"sale_details":{"en":"For the planned sale: expected price, original cost and purchase date","ko":"예정된 매각 건: 예상 매각가, 취득가, 취득일"},"retirement_statements":{"en":"Retirement account statements (401(k), IRA, pension)","ko":"은퇴 계좌 명세서 (401(k), IRA, 연금)"},"residency_dates":{"en":"Planned move date and the states or countries involved","ko":"이주 예정일과 관련 주 또는 국가"},"asset_list":{"en":"List of assets and debts with approximate values and whose name each is in","ko":"자산·부채 목록 (대략적 가액과 명의 포함)"},"beneficiaries":{"en":"Names, ages and residency of the people you want to benefit","ko":"자산을 물려줄 사람의 이름, 나이, 거주지"},"gift_history":{"en":"Any gift tax returns filed before (Form 709)","ko":"과거에 제출한 증여세 신고서 (Form 709)"},"inheritance_docs":{"en":"Documents on the inheritance: what was received, from whom, when, and its value","ko":"상속 관련 서류: 받은 재산, 피상속인, 시기, 가액"},"estate_docs":{"en":"Copies of the will and trust documents","ko":"유언장과 신탁 문서 사본"},"property_closing":{"en":"Closing statements for each investment property","ko":"투자 부동산별 클로징 명세서"},"crypto_records":{"en":"Crypto transaction history export from each exchange or wallet","ko":"거래소·지갑별 가상자산 거래 내역"},"irs_letter":{"en":"Every IRS or state letter you received (all pages)","ko":"받은 IRS·주 정부 통지서 전부 (전체 페이지)"},"return_under_exam":{"en":"The tax return for each year in question","ko":"해당 연도 세금보고서"},"supporting_records":{"en":"Records for the items being questioned (receipts, bank statements, logs)","ko":"지적된 항목의 증빙 (영수증, 은행 명세서, 기록)"},"irs_correspondence":{"en":"Any earlier letters to or from the IRS on this matter","ko":"이 건으로 IRS와 주고받은 이전 서신"},"examiner_details":{"en":"Name of the IRS employee who examined or contacted you, and the tax years involved (shown on the IRS letter)","ko":"조사 또는 연락한 IRS 직원의 이름과 해당 과세연도 (IRS 통지서에 기재됨)"},"org_plan":{"en":"A short description of the planned activities, who will run the organization, and how it will be funded","ko":"계획 중인 활동, 운영자, 자금 조달 방법에 대한 간단한 설명"},"articles":{"en":"Articles of incorporation filed with the state","ko":"주 정부에 제출한 설립 정관(Articles of incorporation)"},"bylaws":{"en":"Bylaws adopted by the board","ko":"이사회가 채택한 내규(Bylaws)"},"board_list":{"en":"Names and roles of officers and directors","ko":"임원과 이사의 이름 및 직책"},"budget":{"en":"Current-year budget and projected budgets for the next two years","ko":"올해 예산과 향후 2년 예상 예산"},"determination_letter":{"en":"IRS determination letter recognizing tax-exempt status","ko":"면세 지위를 인정한 IRS 결정서(determination letter)"},"prior_990s":{"en":"Form 990 returns for the last 2 years","ko":"최근 2년 Form 990 신고서"},"financials_np":{"en":"Financial statements or income and expense summary for the year","ko":"해당 연도 재무제표 또는 수입·지출 요약"},"owner_info":{"en":"Name, address and ownership percentage of each owner (do not email Social Security numbers)","ko":"소유주별 이름, 주소, 지분율 (사회보장번호는 이메일로 보내지 마십시오)"},"business_purpose":{"en":"Planned business name (with a backup) and a one-line description of the business","ko":"희망 상호(예비 상호 포함)와 사업 내용 한 줄 설명"},"formation_docs":{"en":"Articles of organization or incorporation and the state filing number","ko":"설립 서류(Articles of organization/incorporation)와 주 정부 등록번호"},"good_standing":{"en":"Certificate of good standing (existence) from your home state","ko":"설립 주의 존속 증명서(Certificate of good standing)"}}};
-  const T = {
-    en: { s1: "What do you need help with?", s1h: "Choose one.", s2: "A few questions", s2h: "Your answers decide which documents we ask for.", s3: "Your contact details", s3h: "We reply to the email you enter here.",
-      many: "choose all that apply", name: "Full name", email: "Email", phone: "Phone (optional)", msg: "Anything we should know? (optional)",
-      consent: "I understand this inquiry does not create a client relationship, and I agree to be contacted about it.",
-      next: "Next", back: "Back", send: "Submit inquiry", sending: "Sending…",
-      eSvc: "Please choose one.", eQ: "Please answer each question.", eName: "Please enter your name.", eEmail: "Please enter a valid email address.", eConsent: "Please tick the box to continue.",
-      okT: "Inquiry received.", okB: "Here is what to prepare before your call.", urgent: "Your deadline is close, so this inquiry is marked for first review.",
-      failT: "Your inquiry was not sent.", failB: "Please press Try again. If it still does not go through, email contact@hansolcpa.com or call (770) 383-5455 and we will follow up. Your document list is below.", retry: "Try again", mail: "Email us instead",
-      rate: "Too many attempts. Please try again in an hour or email contact@hansolcpa.com.",
-      docs: "Documents to prepare", none: "No documents are needed yet. We will go over your situation on the call.",
-      secure: "Please do not email tax documents or your Social Security number. After engagement we tell you how to share documents securely.",
-      book: "Next, we email you to confirm a call time and send a payment link.", again: "Start another inquiry", plan: "Selected", nOk: "You are subscribed. Thank you.", nBad: "Please enter a valid email address.", nFail: "We could not subscribe you. Please try again later." },
-    ko: { s1: "어떤 도움이 필요하십니까?", s1h: "하나를 선택해 주십시오.", s2: "몇 가지 질문", s2h: "답변에 따라 요청할 서류가 정해집니다.", s3: "연락처", s3h: "입력하신 이메일로 회신합니다.",
-      many: "해당 항목 모두 선택", name: "성함", email: "이메일", phone: "전화번호 (선택)", msg: "미리 알려 주실 내용 (선택)",
-      consent: "이 문의만으로는 고객 관계가 성립하지 않음을 이해하며, 문의와 관련한 연락을 받는 데 동의합니다.",
-      next: "다음", back: "이전", send: "문의 제출", sending: "전송 중…",
-      eSvc: "하나를 선택해 주십시오.", eQ: "모든 질문에 답해 주십시오.", eName: "성함을 입력해 주십시오.", eEmail: "올바른 이메일 주소를 입력해 주십시오.", eConsent: "계속하려면 동의란에 체크해 주십시오.",
-      okT: "문의를 접수했습니다.", okB: "통화 전에 아래 서류를 준비해 주십시오.", urgent: "기한이 임박하여 우선 검토 대상으로 표시했습니다.",
-      failT: "문의가 전송되지 않았습니다.", failB: "다시 시도를 눌러 주십시오. 그래도 전송되지 않으면 contact@hansolcpa.com 으로 이메일을 보내시거나 (770) 383-5455 로 연락해 주십시오. 준비 서류 목록은 아래와 같습니다.", retry: "다시 시도", mail: "이메일로 보내기",
-      rate: "시도 횟수가 많습니다. 1시간 뒤 다시 시도하시거나 contact@hansolcpa.com 으로 이메일을 보내 주십시오.",
-      docs: "준비할 서류", none: "아직 필요한 서류는 없습니다. 통화에서 상황을 함께 살펴보겠습니다.",
-      secure: "세무 서류나 사회보장번호(SSN)는 이메일로 보내지 마십시오. 계약 후 서류를 안전하게 전달하는 방법을 안내해 드립니다.",
-      book: "다음으로 통화 시간 확정과 결제 링크를 이메일로 보내 드립니다.", again: "새 문의 작성", plan: "선택 항목", nOk: "구독이 완료되었습니다. 감사합니다.", nBad: "올바른 이메일 주소를 입력해 주십시오.", nFail: "구독을 처리하지 못했습니다. 잠시 후 다시 시도해 주십시오." }
-  };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const body = document.body, langBtn = document.getElementById("langBtn"), wiz = document.getElementById("wiz");
-  const st = { step: 1, service: "", plan: "", answers: {}, name: "", email: "", phone: "", message: "", consent: false, err: "", done: null, busy: false };
+  const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
+  wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
   let lang = "en";
-  const t = k => T[lang][k];
 
   // Labels hold both languages and CSS hides one, but screen readers build a field's name from the whole label,
   // so "Full name성함" was read out. Give such fields (and the payment dialog) a name in the current language only.
@@ -715,138 +695,17 @@
     langBtn.textContent = l === "en" ? "한국어" : "English";
     syncNames();
     try { localStorage.setItem("hansol-lang", l); } catch (e) {}
-    render();
+    // FirmKit widgets switch language with the page (they are ready once their scripts load).
+    for (const w of document.querySelectorAll("firmkit-intake, firmkit-newsletter")) if (w.setLang) w.setLang(l);
   };
-
-  const post = async payload => {
-    const r = await fetch(CONFIG.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    const j = await r.json().catch(() => ({}));
-    return { status: r.status, ok: r.ok && j.ok, data: j };
-  };
-
-  const localDocs = () => {
-    const docs = [...(RULES.base[st.service] || [])]; let urgent = false;
-    for (const q of RULES.questions[st.service] || []) for (const o of q.opts) if ((st.answers[q.id] || []).includes(o.v)) {
-      if (o.urgent) urgent = true;
-      for (const d of o.docs) if (!docs.includes(d)) docs.push(d);
-    }
-    return { docs, urgent };
-  };
-
-  const save = () => { // keep typed values when the form re-renders
-    for (const id of ["name", "email", "phone", "message"]) { const el = document.getElementById("f_" + id); if (el) st[id] = el.value; }
-    const c = document.getElementById("f_consent"); if (c) st.consent = c.checked;
-  };
-
-  // If sending fails, let the visitor send the same inquiry by email instead of losing it.
-  const mailFallback = () => {
-    const svc = st.service && RULES.services[st.service] ? RULES.services[st.service][lang] : "";
-    const lines = [svc && "Service: " + svc, "Name: " + st.name, "Email: " + st.email, st.phone && "Phone: " + st.phone, st.message && "Message: " + st.message].filter(Boolean);
-    return "mailto:contact@hansolcpa.com?subject=" + encodeURIComponent("Inquiry: " + (svc || "Hansol CPA")) + "&body=" + encodeURIComponent(lines.join("\n"));
-  };
-
-  function render() {
-    const prog = `<div class="prog">${[1, 2, 3].map(i => `<i class="${st.step >= i || st.done ? "on" : ""}"></i>`).join("")}</div>`;
-    const planNote = st.plan ? `<p class="hint">${esc(t("plan"))}: <b>${esc(st.plan)}</b></p>` : "";
-    if (st.done) {
-      const d = st.done, list = d.docs.map(k => `<li>${esc(RULES.docs[k][lang])}</li>`).join("");
-      wiz.innerHTML = prog + `<div class="result">
-        ${d.saved ? `<div class="ok"><b>${esc(t("okT"))}</b> ${esc(d.docs.length ? t("okB") : "")}${d.urgent ? "<br>" + esc(t("urgent")) : ""}</div>`
-                  : `<div class="warn fail" role="alert"><b>${esc(t("failT"))}</b> ${esc(d.rate ? t("rate") : t("failB"))}</div>`}
-        <h3>${esc(t("docs"))}</h3>
-        ${list ? `<ol>${list}</ol>` : `<p class="hint">${esc(t("none"))}</p>`}
-        <p class="secure">${esc(t("secure"))}</p>
-        ${d.saved ? `<p class="hint">${esc(t("book"))}</p><div class="wnav"><button class="btn btn-ghost" id="again">${esc(t("again"))}</button><span></span></div>`
-                  : `<div class="wnav"><a class="btn btn-ghost" href="${esc(mailFallback())}">${esc(t("mail"))}</a>${d.rate ? "<span></span>" : `<button class="btn btn-primary" id="retry">${esc(t("retry"))}</button>`}</div>`}</div>`;
-      const again = document.getElementById("again"), retry = document.getElementById("retry");
-      if (again) again.onclick = () => { Object.assign(st, { step: 1, service: "", plan: "", answers: {}, message: "", consent: false, done: null, err: "" }); render(); };
-      if (retry) retry.onclick = () => { st.done = null; st.step = 3; render(); advance(); };
-      return;
-    }
-    let h = prog;
-    if (st.step === 1) {
-      h += `<h3>${esc(t("s1"))}</h3><p class="hint">${esc(t("s1h"))}</p>${planNote}<div class="opts">` +
-        Object.keys(RULES.services).map(k => `<label class="opt"><input type="radio" name="svc" value="${k}" ${st.service === k ? "checked" : ""}>${esc(RULES.services[k][lang])}</label>`).join("") + `</div>`;
-    } else if (st.step === 2) {
-      h += `<h3>${esc(t("s2"))}</h3><p class="hint">${esc(t("s2h"))}</p>` + RULES.questions[st.service].map(q =>
-        `<p class="q">${esc(q[lang])}${q.multi ? `<small>(${esc(t("many"))})</small>` : ""}</p><div class="opts">` +
-        q.opts.map(o => `<label class="opt"><input type="${q.multi ? "checkbox" : "radio"}" name="q_${q.id}" value="${o.v}" ${(st.answers[q.id] || []).includes(o.v) ? "checked" : ""}>${esc(o[lang])}</label>`).join("") + `</div>`).join("");
-    } else {
-      h += `<h3>${esc(t("s3"))}</h3><p class="hint">${esc(t("s3h"))}</p>
-        <div class="two"><div class="field"><label for="f_name">${esc(t("name"))}</label><input id="f_name" autocomplete="name" maxlength="120" value="${esc(st.name)}"></div>
-        <div class="field"><label for="f_email">${esc(t("email"))}</label><input id="f_email" type="email" autocomplete="email" maxlength="200" value="${esc(st.email)}"></div></div>
-        <div class="field"><label for="f_phone">${esc(t("phone"))}</label><input id="f_phone" type="tel" autocomplete="tel" maxlength="40" value="${esc(st.phone)}"></div>
-        <div class="field"><label for="f_message">${esc(t("msg"))}</label><textarea id="f_message" rows="3" maxlength="2000">${esc(st.message)}</textarea></div>
-        <input class="hp" type="text" id="f_hz" name="hz_ignore" tabindex="-1" autocomplete="new-password" aria-hidden="true" data-lpignore="true" data-1p-ignore data-form-type="other">
-        <label class="consent"><input type="checkbox" id="f_consent" ${st.consent ? "checked" : ""}><span>${esc(t("consent"))}</span></label>`;
-    }
-    h += `<div class="err" role="alert">${esc(st.err)}</div><div class="wnav">
-      ${st.step > 1 ? `<button class="btn btn-ghost" id="back" ${st.busy ? "disabled" : ""}>${esc(t("back"))}</button>` : "<span></span>"}
-      <button class="btn btn-primary" id="next" ${st.busy ? "disabled" : ""}>${esc(st.busy ? t("sending") : st.step === 3 ? t("send") : t("next"))}</button></div>`;
-    wiz.innerHTML = h;
-    wiz.querySelectorAll("input[name=svc]").forEach(i => i.onchange = () => { st.service = i.value; st.answers = {}; });
-    wiz.querySelectorAll("input[name^=q_]").forEach(i => i.onchange = () => {
-      const id = i.name.slice(2);
-      st.answers[id] = [...wiz.querySelectorAll(`input[name="${i.name}"]:checked`)].map(x => x.value);
-    });
-    const back = document.getElementById("back");
-    if (back) back.onclick = () => { save(); st.err = ""; st.step = st.step === 3 && !RULES.questions[st.service].length ? 1 : st.step - 1; render(); };
-    document.getElementById("next").onclick = advance;
-  }
-
-  async function advance() {
-    save(); st.err = "";
-    if (st.step === 1) {
-      if (!st.service) st.err = t("eSvc"); else st.step = RULES.questions[st.service].length ? 2 : 3;
-      return render();
-    }
-    if (st.step === 2) {
-      if (RULES.questions[st.service].some(q => !(st.answers[q.id] || []).length)) st.err = t("eQ"); else st.step = 3;
-      return render();
-    }
-    if (st.name.trim().length < 2) st.err = t("eName");
-    else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(st.email.trim())) st.err = t("eEmail");
-    else if (!st.consent) st.err = t("eConsent");
-    if (st.err) return render();
-    const hp = document.getElementById("f_hz").value;
-    st.busy = true; render();
-    const local = localDocs();
-    let res = null;
-    // One automatic retry if the network drops or the server errors, before telling the visitor it failed.
-    for (let attempt = 0; attempt < 2 && (!res || res.status >= 500); attempt++) {
-      if (attempt) await new Promise(r => setTimeout(r, 1500));
-      try {
-        res = await post({ type: "lead", lang, name: st.name.trim(), email: st.email.trim(), phone: st.phone.trim(), service: st.service, plan: st.plan, answers: st.answers, message: st.message.trim(), website: hp });
-      } catch (e) { res = null; }
-    }
-    st.busy = false;
-    st.done = res && res.ok ? { saved: true, docs: res.data.docs || local.docs, urgent: !!res.data.urgent }
-                            : { saved: false, rate: !!res && res.status === 429, docs: local.docs, urgent: local.urgent };
-    render();
-    document.getElementById("inquiry").scrollIntoView();
-  }
 
   // Service cards, plan buttons and booking buttons preselect the inquiry form.
   document.querySelectorAll("[data-svc],[data-plan],[data-pay]").forEach(a => a.addEventListener("click", e => {
     const link = CONFIG.pay[a.dataset.pay || ""];
     if (link) { e.preventDefault(); location.href = link; return; }
-    if (st.done) Object.assign(st, { done: null, answers: {}, consent: false });
-    if (a.dataset.plan) st.plan = a.dataset.plan;
-    if (a.dataset.svc && a.dataset.svc !== st.service) { st.service = a.dataset.svc; st.answers = {}; }
-    st.step = 1; st.err = ""; render();
+    if (wiz.select) wiz.select(a.dataset.svc || "", a.dataset.plan || "");
+    else { if (a.dataset.svc) wiz.setAttribute("service", a.dataset.svc); if (a.dataset.plan) wiz.setAttribute("plan", a.dataset.plan); }
   }));
-
-  const nf = document.getElementById("newsForm"), nm = document.getElementById("newsMsg");
-  nf.addEventListener("submit", async e => {
-    e.preventDefault();
-    const email = document.getElementById("newsEmail").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { nm.textContent = t("nBad"); return; }
-    nm.textContent = "…";
-    let ok = false;
-    try { ok = (await post({ type: "newsletter", lang, email, website: document.getElementById("newsHp").value })).ok; } catch (err) {}
-    nm.textContent = ok ? t("nOk") : t("nFail");
-    if (ok) nf.reset();
-  });
 
   // ---- Online payment (Stripe Checkout) ----
   // Feature flag: nothing below shows unless GET /config returns enabled:true. If the pay function is
@@ -1002,7 +861,7 @@
     }
   })();
 
-  langBtn.addEventListener("click", () => { save(); setLang(lang === "en" ? "ko" : "en"); });
+  langBtn.addEventListener("click", () => setLang(lang === "en" ? "ko" : "en"));
   let saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
   setLang(saved || ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en"));
   document.getElementById("yr").textContent = new Date().getFullYear();
