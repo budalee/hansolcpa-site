@@ -157,7 +157,10 @@ Deno.serve(async (req: Request) => {
   } catch {
     return json({ ok: false, error: "bad_json" }, 400, origin);
   }
-  if (clean(body.website, 50)) return json({ ok: true }, 200, origin); // spam trap: pretend success
+  // Spam trap (a hidden field people never see). Browser or password-manager autofill can fill it too, so a filled
+  // trap no longer drops an inquiry silently: newsletter signups are still ignored, but inquiries are saved and sent
+  // to the firm marked as possible spam, without emailing the address that was entered.
+  const trapped = !!clean(body.website, 50);
 
   const hash = await ipHash(req);
   if (await tooMany(hash, clean(body.type, 20))) return json({ ok: false, error: "rate_limited" }, 429, origin);
@@ -167,6 +170,7 @@ Deno.serve(async (req: Request) => {
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "email" }, 400, origin);
 
   if (body.type === "newsletter") {
+    if (trapped) return json({ ok: true }, 200, origin);
     const { data: existing } = await db.from("newsletter_subscribers").select("id,unsubscribed_at").eq("email", email).maybeSingle();
     if (existing) {
       if (existing.unsubscribed_at) await db.from("newsletter_subscribers").update({ unsubscribed_at: null, lang }).eq("id", existing.id);
@@ -205,7 +209,7 @@ Deno.serve(async (req: Request) => {
   const c = clientEmail(name, service, docs, lang, urgent);
   const svcEn = (RULES.services as any)[service].en;
   const docsEn = docs.map((d) => `<li>${esc((RULES.docs as any)[d].en)}</li>`).join("");
-  const ownerHtml = wrap(`<p><b>${urgent ? "URGENT — " : ""}New inquiry</b></p>
+  const ownerHtml = wrap(`${trapped ? `<p style="background:#fdf5e4;border-left:4px solid #b98a2f;padding:10px 12px"><b>Possible spam:</b> the hidden spam-trap field was filled (a bot, or browser autofill). No confirmation was emailed to the address below. If this is a real person, reply to them directly.</p>` : ""}<p><b>${urgent ? "URGENT — " : ""}New inquiry</b></p>
 ${conflict ? `<p style="background:#fdf5e4;border-left:4px solid #b98a2f;padding:10px 12px"><b>Conflict check (former IRS employment):</b> the client says an IRS employee already examined or contacted them on this matter. Before accepting, confirm you did not work on this matter or have official responsibility for it at the IRS (Circular 230 §10.25, 18 U.S.C. 207).</p>` : ""}
 <p><b>Next:</b> confirm a call time and send the client a payment link.</p>
 <p><b>${esc(name)}</b> · ${esc(email)}${phone ? " · " + esc(phone) : ""} · language: ${lang}</p>
@@ -214,9 +218,11 @@ ${conflict ? `<p style="background:#fdf5e4;border-left:4px solid #b98a2f;padding
 ${message ? `<p><b>Message:</b><br>${esc(message)}</p>` : ""}
 ${docsEn ? `<p><b>Documents automatically requested:</b></p><ol>${docsEn}</ol>` : ""}`);
 
-  await deliver([
+  const ownerMail = { lead_id: lead.id, to_email: OWNER_EMAIL, subject: `${trapped ? "[POSSIBLE SPAM] " : ""}${urgent ? "[URGENT] " : ""}${conflict ? "[CONFLICT CHECK] " : ""}New inquiry: ${name} — ${svcEn}`,
+    body_html: ownerHtml };
+  await deliver(trapped ? [ownerMail] : [
     { lead_id: lead.id, to_email: email, subject: c.subject, body_html: c.html },
-    { lead_id: lead.id, to_email: OWNER_EMAIL, subject: `${urgent ? "[URGENT] " : ""}${conflict ? "[CONFLICT CHECK] " : ""}New inquiry: ${name} — ${svcEn}`, body_html: ownerHtml },
+    ownerMail,
   ]);
   return json({ ok: true, id: lead.id, docs, urgent }, 200, origin);
 });
