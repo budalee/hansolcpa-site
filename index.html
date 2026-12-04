@@ -217,6 +217,8 @@
   .err{color:#a12b2b;font-size:14px;margin-bottom:12px;min-height:1px}
   .result .ok{background:var(--mint);border-left:4px solid var(--g2);padding:14px 16px;border-radius:8px;margin-bottom:18px}
   .result .warn{background:#fbf3e2;border-left:4px solid var(--gold);padding:14px 16px;border-radius:8px;margin-bottom:18px}
+  .result .warn.fail{background:#fdecea;border-left-color:#b3261e;color:#5c1410}
+  .result .warn.fail b{display:block;font-size:1.08em;margin-bottom:4px}
   .result ol{margin:10px 0 18px 22px}.result li{margin-bottom:7px}
   .secure{font-size:13.5px;color:#555;background:var(--cream);padding:12px 14px;border-radius:8px;margin-bottom:20px}
 
@@ -674,7 +676,7 @@
       next: "Next", back: "Back", send: "Submit inquiry", sending: "Sending…",
       eSvc: "Please choose one.", eQ: "Please answer each question.", eName: "Please enter your name.", eEmail: "Please enter a valid email address.", eConsent: "Please tick the box to continue.",
       okT: "Inquiry received.", okB: "Here is what to prepare before your call.", urgent: "Your deadline is close, so this inquiry is marked for first review.",
-      failT: "We could not record your inquiry.", failB: "Your document list is below. Please email contact@hansolcpa.com so we can follow up.",
+      failT: "Your inquiry was not sent.", failB: "Please press Try again. If it still does not go through, email contact@hansolcpa.com or call (770) 383-5455 and we will follow up. Your document list is below.", retry: "Try again", mail: "Email us instead",
       rate: "Too many attempts. Please try again in an hour or email contact@hansolcpa.com.",
       docs: "Documents to prepare", none: "No documents are needed yet. We will go over your situation on the call.",
       secure: "Please do not email tax documents or your Social Security number. After engagement we tell you how to share documents securely.",
@@ -685,7 +687,7 @@
       next: "다음", back: "이전", send: "문의 제출", sending: "전송 중…",
       eSvc: "하나를 선택해 주십시오.", eQ: "모든 질문에 답해 주십시오.", eName: "성함을 입력해 주십시오.", eEmail: "올바른 이메일 주소를 입력해 주십시오.", eConsent: "계속하려면 동의란에 체크해 주십시오.",
       okT: "문의를 접수했습니다.", okB: "통화 전에 아래 서류를 준비해 주십시오.", urgent: "기한이 임박하여 우선 검토 대상으로 표시했습니다.",
-      failT: "문의를 저장하지 못했습니다.", failB: "준비 서류 목록은 아래와 같습니다. 후속 연락을 위해 contact@hansolcpa.com 으로 이메일을 보내 주십시오.",
+      failT: "문의가 전송되지 않았습니다.", failB: "다시 시도를 눌러 주십시오. 그래도 전송되지 않으면 contact@hansolcpa.com 으로 이메일을 보내시거나 (770) 383-5455 로 연락해 주십시오. 준비 서류 목록은 아래와 같습니다.", retry: "다시 시도", mail: "이메일로 보내기",
       rate: "시도 횟수가 많습니다. 1시간 뒤 다시 시도하시거나 contact@hansolcpa.com 으로 이메일을 보내 주십시오.",
       docs: "준비할 서류", none: "아직 필요한 서류는 없습니다. 통화에서 상황을 함께 살펴보겠습니다.",
       secure: "세무 서류나 사회보장번호(SSN)는 이메일로 보내지 마십시오. 계약 후 서류를 안전하게 전달하는 방법을 안내해 드립니다.",
@@ -736,6 +738,13 @@
     const c = document.getElementById("f_consent"); if (c) st.consent = c.checked;
   };
 
+  // If sending fails, let the visitor send the same inquiry by email instead of losing it.
+  const mailFallback = () => {
+    const svc = st.service && RULES.services[st.service] ? RULES.services[st.service][lang] : "";
+    const lines = [svc && "Service: " + svc, "Name: " + st.name, "Email: " + st.email, st.phone && "Phone: " + st.phone, st.message && "Message: " + st.message].filter(Boolean);
+    return "mailto:contact@hansolcpa.com?subject=" + encodeURIComponent("Inquiry: " + (svc || "Hansol CPA")) + "&body=" + encodeURIComponent(lines.join("\n"));
+  };
+
   function render() {
     const prog = `<div class="prog">${[1, 2, 3].map(i => `<i class="${st.step >= i || st.done ? "on" : ""}"></i>`).join("")}</div>`;
     const planNote = st.plan ? `<p class="hint">${esc(t("plan"))}: <b>${esc(st.plan)}</b></p>` : "";
@@ -743,12 +752,15 @@
       const d = st.done, list = d.docs.map(k => `<li>${esc(RULES.docs[k][lang])}</li>`).join("");
       wiz.innerHTML = prog + `<div class="result">
         ${d.saved ? `<div class="ok"><b>${esc(t("okT"))}</b> ${esc(d.docs.length ? t("okB") : "")}${d.urgent ? "<br>" + esc(t("urgent")) : ""}</div>`
-                  : `<div class="warn"><b>${esc(t("failT"))}</b> ${esc(d.rate ? t("rate") : t("failB"))}</div>`}
+                  : `<div class="warn fail" role="alert"><b>${esc(t("failT"))}</b> ${esc(d.rate ? t("rate") : t("failB"))}</div>`}
         <h3>${esc(t("docs"))}</h3>
         ${list ? `<ol>${list}</ol>` : `<p class="hint">${esc(t("none"))}</p>`}
         <p class="secure">${esc(t("secure"))}</p>
-        ${d.saved ? `<p class="hint">${esc(t("book"))}</p>` : ""}<div class="wnav"><button class="btn btn-ghost" id="again">${esc(t("again"))}</button><span></span></div></div>`;
-      document.getElementById("again").onclick = () => { Object.assign(st, { step: 1, service: "", plan: "", answers: {}, message: "", consent: false, done: null, err: "" }); render(); };
+        ${d.saved ? `<p class="hint">${esc(t("book"))}</p><div class="wnav"><button class="btn btn-ghost" id="again">${esc(t("again"))}</button><span></span></div>`
+                  : `<div class="wnav"><a class="btn btn-ghost" href="${esc(mailFallback())}">${esc(t("mail"))}</a>${d.rate ? "<span></span>" : `<button class="btn btn-primary" id="retry">${esc(t("retry"))}</button>`}</div>`}</div>`;
+      const again = document.getElementById("again"), retry = document.getElementById("retry");
+      if (again) again.onclick = () => { Object.assign(st, { step: 1, service: "", plan: "", answers: {}, message: "", consent: false, done: null, err: "" }); render(); };
+      if (retry) retry.onclick = () => { st.done = null; st.step = 3; render(); advance(); };
       return;
     }
     let h = prog;
@@ -800,9 +812,13 @@
     st.busy = true; render();
     const local = localDocs();
     let res = null;
-    try {
-      res = await post({ type: "lead", lang, name: st.name.trim(), email: st.email.trim(), phone: st.phone.trim(), service: st.service, plan: st.plan, answers: st.answers, message: st.message.trim(), website: hp });
-    } catch (e) {}
+    // One automatic retry if the network drops or the server errors, before telling the visitor it failed.
+    for (let attempt = 0; attempt < 2 && (!res || res.status >= 500); attempt++) {
+      if (attempt) await new Promise(r => setTimeout(r, 1500));
+      try {
+        res = await post({ type: "lead", lang, name: st.name.trim(), email: st.email.trim(), phone: st.phone.trim(), service: st.service, plan: st.plan, answers: st.answers, message: st.message.trim(), website: hp });
+      } catch (e) { res = null; }
+    }
     st.busy = false;
     st.done = res && res.ok ? { saved: true, docs: res.data.docs || local.docs, urgent: !!res.data.urgent }
                             : { saved: false, rate: !!res && res.status === 429, docs: local.docs, urgent: local.urgent };
