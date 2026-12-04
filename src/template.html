@@ -21,6 +21,9 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"Hansol CPA LLC","alternateName":"한솔회계법인","url":"https://hansolcpa.com/","logo":"https://hansolcpa.com/favicon.png","image":"https://hansolcpa.com/og.png","description":"Tax planning, inheritance and gift tax, investment tax, IRS audit advisory, nonprofit and entity setup services by a CPA and former IRS Revenue Agent. Consultation in English and Korean.","email":"contact@hansolcpa.com","telephone":"+1-770-383-5455","address":{"@type":"PostalAddress","streetAddress":"4550 N Point Pkwy, Suite 200","addressLocality":"Alpharetta","addressRegion":"GA","postalCode":"30022","addressCountry":"US"},"areaServed":"US","availableLanguage":["English","Korean"]}</script>
+<!-- Inquiry form and newsletter signup are FirmKit products (Hansol CPA is tenant #1). Payments below stay on Hansol's own pay function. -->
+<script src="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/w/firmkit-intake.js?v=3" defer></script>
+<script src="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/w/firmkit-newsletter.js?v=3" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
@@ -193,7 +196,15 @@
   .aside .ph{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#b9cdbd}
   .aside .ph a{color:#fff;font-weight:700}
   @media(max-width:900px){.inq{grid-template-columns:1fr}.aside{position:static}}
-  .wiz{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px;box-shadow:0 22px 48px rgba(12,33,22,.09)}
+  .wiz{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px;box-shadow:0 22px 48px rgba(12,33,22,.09)}
+  firmkit-intake::part(card){border:0;padding:0;background:transparent}
+  firmkit-intake::part(options){grid-template-columns:1fr 1fr;gap:10px}
+  firmkit-intake::part(option){border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px;align-items:center;font-size:15px}
+  firmkit-intake::part(input){border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font:16px 'Noto Sans KR',sans-serif}
+  @media(max-width:560px){firmkit-intake::part(options){grid-template-columns:1fr}}
+  .news firmkit-newsletter::part(input){border:0;border-radius:999px;padding:14px 18px;font:16px 'Noto Sans KR',sans-serif}
+  .news firmkit-newsletter::part(button){background:var(--f8);padding:14px 22px}
+  .news firmkit-newsletter::part(message){color:var(--f8);font-weight:600;margin-top:6px}
   .prog{display:flex;gap:6px;margin-bottom:24px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:linear-gradient(90deg,var(--g2),var(--gold))}
   .wiz h3{font-size:20px;color:var(--f8);margin-bottom:6px}
   .wiz .hint{color:var(--gray);font-size:14px;margin-bottom:18px}
@@ -578,7 +589,7 @@
           </ol>
           <p class="ph"><span class="en">Prefer email?</span><span class="ko">이메일을 원하시면</span> <a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></p>
         </aside>
-        <div class="wiz" id="wiz" aria-live="polite"></div>
+        <firmkit-intake class="wiz" id="wiz" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-intake>
       </div>
     </div>
   </section>
@@ -625,12 +636,7 @@
       <p><span class="en">Planning ideas and IRS updates for high-income households, a few times a year. No spam.</span><span class="ko">고소득 가구를 위한 절세 아이디어와 IRS 소식을 연 몇 차례 보내 드립니다.</span></p>
     </div>
     <div>
-      <form id="newsForm" novalidate>
-        <input type="email" id="newsEmail" required autocomplete="email" aria-label="Email" placeholder="you@example.com">
-        <input class="hp" type="text" id="newsHp" name="hz_ignore2" tabindex="-1" autocomplete="new-password" aria-hidden="true" data-lpignore="true" data-1p-ignore data-form-type="other">
-        <button class="btn btn-light" type="submit"><span class="en">Subscribe</span><span class="ko">구독하기</span></button>
-      </form>
-      <div class="msg" id="newsMsg" role="status"></div>
+      <firmkit-newsletter id="news" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-newsletter>
       <div class="tiny"><span class="en">Unsubscribe with one click from any email.</span><span class="ko">모든 이메일에서 클릭 한 번으로 수신 거부할 수 있습니다.</span></div>
     </div>
   </div>
@@ -662,42 +668,16 @@
 <script>
 {
   const CONFIG = {
-    api: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/intake",
     // Online payments (Stripe Checkout). The pay UI stays hidden unless GET /config says it is enabled.
     payApi: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/pay",
     // Stripe payment links. While empty, the booking buttons open the inquiry form instead.
     pay: { call20: "", call45: "" }
   };
-  const RULES = __RULES__;
-  const T = {
-    en: { s1: "What do you need help with?", s1h: "Choose one.", s2: "A few questions", s2h: "Your answers decide which documents we ask for.", s3: "Your contact details", s3h: "We reply to the email you enter here.",
-      many: "choose all that apply", name: "Full name", email: "Email", phone: "Phone (optional)", msg: "Anything we should know? (optional)",
-      consent: "I understand this inquiry does not create a client relationship, and I agree to be contacted about it.",
-      next: "Next", back: "Back", send: "Submit inquiry", sending: "Sending…",
-      eSvc: "Please choose one.", eQ: "Please answer each question.", eName: "Please enter your name.", eEmail: "Please enter a valid email address.", eConsent: "Please tick the box to continue.",
-      okT: "Inquiry received.", okB: "Here is what to prepare before your call.", urgent: "Your deadline is close, so this inquiry is marked for first review.",
-      failT: "Your inquiry was not sent.", failB: "Please press Try again. If it still does not go through, email contact@hansolcpa.com or call (770) 383-5455 and we will follow up. Your document list is below.", retry: "Try again", mail: "Email us instead",
-      rate: "Too many attempts. Please try again in an hour or email contact@hansolcpa.com.",
-      docs: "Documents to prepare", none: "No documents are needed yet. We will go over your situation on the call.",
-      secure: "Please do not email tax documents or your Social Security number. After engagement we tell you how to share documents securely.",
-      book: "Next, we email you to confirm a call time and send a payment link.", again: "Start another inquiry", plan: "Selected", nOk: "You are subscribed. Thank you.", nBad: "Please enter a valid email address.", nFail: "We could not subscribe you. Please try again later." },
-    ko: { s1: "어떤 도움이 필요하십니까?", s1h: "하나를 선택해 주십시오.", s2: "몇 가지 질문", s2h: "답변에 따라 요청할 서류가 정해집니다.", s3: "연락처", s3h: "입력하신 이메일로 회신합니다.",
-      many: "해당 항목 모두 선택", name: "성함", email: "이메일", phone: "전화번호 (선택)", msg: "미리 알려 주실 내용 (선택)",
-      consent: "이 문의만으로는 고객 관계가 성립하지 않음을 이해하며, 문의와 관련한 연락을 받는 데 동의합니다.",
-      next: "다음", back: "이전", send: "문의 제출", sending: "전송 중…",
-      eSvc: "하나를 선택해 주십시오.", eQ: "모든 질문에 답해 주십시오.", eName: "성함을 입력해 주십시오.", eEmail: "올바른 이메일 주소를 입력해 주십시오.", eConsent: "계속하려면 동의란에 체크해 주십시오.",
-      okT: "문의를 접수했습니다.", okB: "통화 전에 아래 서류를 준비해 주십시오.", urgent: "기한이 임박하여 우선 검토 대상으로 표시했습니다.",
-      failT: "문의가 전송되지 않았습니다.", failB: "다시 시도를 눌러 주십시오. 그래도 전송되지 않으면 contact@hansolcpa.com 으로 이메일을 보내시거나 (770) 383-5455 로 연락해 주십시오. 준비 서류 목록은 아래와 같습니다.", retry: "다시 시도", mail: "이메일로 보내기",
-      rate: "시도 횟수가 많습니다. 1시간 뒤 다시 시도하시거나 contact@hansolcpa.com 으로 이메일을 보내 주십시오.",
-      docs: "준비할 서류", none: "아직 필요한 서류는 없습니다. 통화에서 상황을 함께 살펴보겠습니다.",
-      secure: "세무 서류나 사회보장번호(SSN)는 이메일로 보내지 마십시오. 계약 후 서류를 안전하게 전달하는 방법을 안내해 드립니다.",
-      book: "다음으로 통화 시간 확정과 결제 링크를 이메일로 보내 드립니다.", again: "새 문의 작성", plan: "선택 항목", nOk: "구독이 완료되었습니다. 감사합니다.", nBad: "올바른 이메일 주소를 입력해 주십시오.", nFail: "구독을 처리하지 못했습니다. 잠시 후 다시 시도해 주십시오." }
-  };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const body = document.body, langBtn = document.getElementById("langBtn"), wiz = document.getElementById("wiz");
-  const st = { step: 1, service: "", plan: "", answers: {}, name: "", email: "", phone: "", message: "", consent: false, err: "", done: null, busy: false };
+  const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
+  wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
   let lang = "en";
-  const t = k => T[lang][k];
 
   // Labels hold both languages and CSS hides one, but screen readers build a field's name from the whole label,
   // so "Full name성함" was read out. Give such fields (and the payment dialog) a name in the current language only.
@@ -715,138 +695,17 @@
     langBtn.textContent = l === "en" ? "한국어" : "English";
     syncNames();
     try { localStorage.setItem("hansol-lang", l); } catch (e) {}
-    render();
+    // FirmKit widgets switch language with the page (they are ready once their scripts load).
+    for (const w of document.querySelectorAll("firmkit-intake, firmkit-newsletter")) if (w.setLang) w.setLang(l);
   };
-
-  const post = async payload => {
-    const r = await fetch(CONFIG.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    const j = await r.json().catch(() => ({}));
-    return { status: r.status, ok: r.ok && j.ok, data: j };
-  };
-
-  const localDocs = () => {
-    const docs = [...(RULES.base[st.service] || [])]; let urgent = false;
-    for (const q of RULES.questions[st.service] || []) for (const o of q.opts) if ((st.answers[q.id] || []).includes(o.v)) {
-      if (o.urgent) urgent = true;
-      for (const d of o.docs) if (!docs.includes(d)) docs.push(d);
-    }
-    return { docs, urgent };
-  };
-
-  const save = () => { // keep typed values when the form re-renders
-    for (const id of ["name", "email", "phone", "message"]) { const el = document.getElementById("f_" + id); if (el) st[id] = el.value; }
-    const c = document.getElementById("f_consent"); if (c) st.consent = c.checked;
-  };
-
-  // If sending fails, let the visitor send the same inquiry by email instead of losing it.
-  const mailFallback = () => {
-    const svc = st.service && RULES.services[st.service] ? RULES.services[st.service][lang] : "";
-    const lines = [svc && "Service: " + svc, "Name: " + st.name, "Email: " + st.email, st.phone && "Phone: " + st.phone, st.message && "Message: " + st.message].filter(Boolean);
-    return "mailto:contact@hansolcpa.com?subject=" + encodeURIComponent("Inquiry: " + (svc || "Hansol CPA")) + "&body=" + encodeURIComponent(lines.join("\n"));
-  };
-
-  function render() {
-    const prog = `<div class="prog">${[1, 2, 3].map(i => `<i class="${st.step >= i || st.done ? "on" : ""}"></i>`).join("")}</div>`;
-    const planNote = st.plan ? `<p class="hint">${esc(t("plan"))}: <b>${esc(st.plan)}</b></p>` : "";
-    if (st.done) {
-      const d = st.done, list = d.docs.map(k => `<li>${esc(RULES.docs[k][lang])}</li>`).join("");
-      wiz.innerHTML = prog + `<div class="result">
-        ${d.saved ? `<div class="ok"><b>${esc(t("okT"))}</b> ${esc(d.docs.length ? t("okB") : "")}${d.urgent ? "<br>" + esc(t("urgent")) : ""}</div>`
-                  : `<div class="warn fail" role="alert"><b>${esc(t("failT"))}</b> ${esc(d.rate ? t("rate") : t("failB"))}</div>`}
-        <h3>${esc(t("docs"))}</h3>
-        ${list ? `<ol>${list}</ol>` : `<p class="hint">${esc(t("none"))}</p>`}
-        <p class="secure">${esc(t("secure"))}</p>
-        ${d.saved ? `<p class="hint">${esc(t("book"))}</p><div class="wnav"><button class="btn btn-ghost" id="again">${esc(t("again"))}</button><span></span></div>`
-                  : `<div class="wnav"><a class="btn btn-ghost" href="${esc(mailFallback())}">${esc(t("mail"))}</a>${d.rate ? "<span></span>" : `<button class="btn btn-primary" id="retry">${esc(t("retry"))}</button>`}</div>`}</div>`;
-      const again = document.getElementById("again"), retry = document.getElementById("retry");
-      if (again) again.onclick = () => { Object.assign(st, { step: 1, service: "", plan: "", answers: {}, message: "", consent: false, done: null, err: "" }); render(); };
-      if (retry) retry.onclick = () => { st.done = null; st.step = 3; render(); advance(); };
-      return;
-    }
-    let h = prog;
-    if (st.step === 1) {
-      h += `<h3>${esc(t("s1"))}</h3><p class="hint">${esc(t("s1h"))}</p>${planNote}<div class="opts">` +
-        Object.keys(RULES.services).map(k => `<label class="opt"><input type="radio" name="svc" value="${k}" ${st.service === k ? "checked" : ""}>${esc(RULES.services[k][lang])}</label>`).join("") + `</div>`;
-    } else if (st.step === 2) {
-      h += `<h3>${esc(t("s2"))}</h3><p class="hint">${esc(t("s2h"))}</p>` + RULES.questions[st.service].map(q =>
-        `<p class="q">${esc(q[lang])}${q.multi ? `<small>(${esc(t("many"))})</small>` : ""}</p><div class="opts">` +
-        q.opts.map(o => `<label class="opt"><input type="${q.multi ? "checkbox" : "radio"}" name="q_${q.id}" value="${o.v}" ${(st.answers[q.id] || []).includes(o.v) ? "checked" : ""}>${esc(o[lang])}</label>`).join("") + `</div>`).join("");
-    } else {
-      h += `<h3>${esc(t("s3"))}</h3><p class="hint">${esc(t("s3h"))}</p>
-        <div class="two"><div class="field"><label for="f_name">${esc(t("name"))}</label><input id="f_name" autocomplete="name" maxlength="120" value="${esc(st.name)}"></div>
-        <div class="field"><label for="f_email">${esc(t("email"))}</label><input id="f_email" type="email" autocomplete="email" maxlength="200" value="${esc(st.email)}"></div></div>
-        <div class="field"><label for="f_phone">${esc(t("phone"))}</label><input id="f_phone" type="tel" autocomplete="tel" maxlength="40" value="${esc(st.phone)}"></div>
-        <div class="field"><label for="f_message">${esc(t("msg"))}</label><textarea id="f_message" rows="3" maxlength="2000">${esc(st.message)}</textarea></div>
-        <input class="hp" type="text" id="f_hz" name="hz_ignore" tabindex="-1" autocomplete="new-password" aria-hidden="true" data-lpignore="true" data-1p-ignore data-form-type="other">
-        <label class="consent"><input type="checkbox" id="f_consent" ${st.consent ? "checked" : ""}><span>${esc(t("consent"))}</span></label>`;
-    }
-    h += `<div class="err" role="alert">${esc(st.err)}</div><div class="wnav">
-      ${st.step > 1 ? `<button class="btn btn-ghost" id="back" ${st.busy ? "disabled" : ""}>${esc(t("back"))}</button>` : "<span></span>"}
-      <button class="btn btn-primary" id="next" ${st.busy ? "disabled" : ""}>${esc(st.busy ? t("sending") : st.step === 3 ? t("send") : t("next"))}</button></div>`;
-    wiz.innerHTML = h;
-    wiz.querySelectorAll("input[name=svc]").forEach(i => i.onchange = () => { st.service = i.value; st.answers = {}; });
-    wiz.querySelectorAll("input[name^=q_]").forEach(i => i.onchange = () => {
-      const id = i.name.slice(2);
-      st.answers[id] = [...wiz.querySelectorAll(`input[name="${i.name}"]:checked`)].map(x => x.value);
-    });
-    const back = document.getElementById("back");
-    if (back) back.onclick = () => { save(); st.err = ""; st.step = st.step === 3 && !RULES.questions[st.service].length ? 1 : st.step - 1; render(); };
-    document.getElementById("next").onclick = advance;
-  }
-
-  async function advance() {
-    save(); st.err = "";
-    if (st.step === 1) {
-      if (!st.service) st.err = t("eSvc"); else st.step = RULES.questions[st.service].length ? 2 : 3;
-      return render();
-    }
-    if (st.step === 2) {
-      if (RULES.questions[st.service].some(q => !(st.answers[q.id] || []).length)) st.err = t("eQ"); else st.step = 3;
-      return render();
-    }
-    if (st.name.trim().length < 2) st.err = t("eName");
-    else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(st.email.trim())) st.err = t("eEmail");
-    else if (!st.consent) st.err = t("eConsent");
-    if (st.err) return render();
-    const hp = document.getElementById("f_hz").value;
-    st.busy = true; render();
-    const local = localDocs();
-    let res = null;
-    // One automatic retry if the network drops or the server errors, before telling the visitor it failed.
-    for (let attempt = 0; attempt < 2 && (!res || res.status >= 500); attempt++) {
-      if (attempt) await new Promise(r => setTimeout(r, 1500));
-      try {
-        res = await post({ type: "lead", lang, name: st.name.trim(), email: st.email.trim(), phone: st.phone.trim(), service: st.service, plan: st.plan, answers: st.answers, message: st.message.trim(), website: hp });
-      } catch (e) { res = null; }
-    }
-    st.busy = false;
-    st.done = res && res.ok ? { saved: true, docs: res.data.docs || local.docs, urgent: !!res.data.urgent }
-                            : { saved: false, rate: !!res && res.status === 429, docs: local.docs, urgent: local.urgent };
-    render();
-    document.getElementById("inquiry").scrollIntoView();
-  }
 
   // Service cards, plan buttons and booking buttons preselect the inquiry form.
   document.querySelectorAll("[data-svc],[data-plan],[data-pay]").forEach(a => a.addEventListener("click", e => {
     const link = CONFIG.pay[a.dataset.pay || ""];
     if (link) { e.preventDefault(); location.href = link; return; }
-    if (st.done) Object.assign(st, { done: null, answers: {}, consent: false });
-    if (a.dataset.plan) st.plan = a.dataset.plan;
-    if (a.dataset.svc && a.dataset.svc !== st.service) { st.service = a.dataset.svc; st.answers = {}; }
-    st.step = 1; st.err = ""; render();
+    if (wiz.select) wiz.select(a.dataset.svc || "", a.dataset.plan || "");
+    else { if (a.dataset.svc) wiz.setAttribute("service", a.dataset.svc); if (a.dataset.plan) wiz.setAttribute("plan", a.dataset.plan); }
   }));
-
-  const nf = document.getElementById("newsForm"), nm = document.getElementById("newsMsg");
-  nf.addEventListener("submit", async e => {
-    e.preventDefault();
-    const email = document.getElementById("newsEmail").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { nm.textContent = t("nBad"); return; }
-    nm.textContent = "…";
-    let ok = false;
-    try { ok = (await post({ type: "newsletter", lang, email, website: document.getElementById("newsHp").value })).ok; } catch (err) {}
-    nm.textContent = ok ? t("nOk") : t("nFail");
-    if (ok) nf.reset();
-  });
 
   // ---- Online payment (Stripe Checkout) ----
   // Feature flag: nothing below shows unless GET /config returns enabled:true. If the pay function is
@@ -1002,7 +861,7 @@
     }
   })();
 
-  langBtn.addEventListener("click", () => { save(); setLang(lang === "en" ? "ko" : "en"); });
+  langBtn.addEventListener("click", () => setLang(lang === "en" ? "ko" : "en"));
   let saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
   setLang(saved || ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en"));
   document.getElementById("yr").textContent = new Date().getFullYear();
