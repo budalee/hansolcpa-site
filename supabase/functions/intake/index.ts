@@ -5,6 +5,11 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { RULES } from "./rules.ts";
 
 const ALLOWED = new Set(["https://hansolcpa.com", "https://www.hansolcpa.com"]);
+// Retired 2026-12-04 (security audit). The site's inquiry form and newsletter signup moved to FirmKit, and nothing on
+// hansolcpa.com posts here any more. While it stayed open, anyone outside a browser could make it send firm-branded
+// email to any address. The health check and the unsubscribe links in emails already sent (GET) keep working.
+// To bring the old form back, set this to false and redeploy.
+const RETIRED: boolean = true;
 const OWNER_EMAIL = Deno.env.get("OWNER_EMAIL") ?? "hansolcpa@gmail.com";
 const MAIL_FROM = Deno.env.get("MAIL_FROM") ?? "Hansol CPA <info@hansolcpa.com>";
 const RESEND_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
@@ -147,6 +152,7 @@ Deno.serve(async (req: Request) => {
     });
   }
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405, origin);
+  if (RETIRED) return json({ ok: false, error: "gone" }, 410, origin);
   if (!origin || !ALLOWED.has(origin)) return json({ ok: false, error: "origin" }, 403, origin);
 
   let body: any;
