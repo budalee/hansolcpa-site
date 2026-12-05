@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="vi" dir="ltr" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  // The English page at / is the default. A visitor whose saved choice is another language, or (with no saved choice)
+  // whose system language is Korean, is sent to that language's page. Query and fragment (invoice links) are kept.
+  if (document.documentElement.getAttribute("data-lang") !== "en" || location.pathname !== "/") return;
+  var saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
+  var want = saved || (/^ko\b/i.test(navigator.language || "") ? "ko" : "en");
+  if (want !== "en" && /^(es|zh|tl|vi|ar|fr|ko|pt|hi)$/.test(want)) location.replace("/" + want + "/" + location.search + location.hash);
+})();
+</script>
+<title>Hansol CPA — Hoạch định thuế bởi CPA và cựu IRS Revenue Agent (thanh tra thuế của IRS)</title>
+<meta name="description" content="Hansol CPA LLC, Alpharetta, Georgia. Hoạch định thuế cho cá nhân có thu nhập và tài sản lớn, hoạch định thuế thừa kế và thuế quà tặng, tư vấn thuế đầu tư, tư vấn kiểm toán của IRS, dịch vụ cho tổ chức phi lợi nhuận và tổ chức miễn thuế, và đăng ký pháp nhân kinh doanh, do một CPA và cựu IRS Revenue Agent (thanh tra thuế của IRS) thực hiện.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://hansolcpa.com/vi/">
+<link rel="alternate" hreflang="en" href="https://hansolcpa.com/">
+<link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/">
+<link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/">
+<link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/">
+<link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/">
+<link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/">
+<link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/">
+<link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/">
+<link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/">
+<meta name="theme-color" content="#12301f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hansol CPA">
+<meta property="og:url" content="https://hansolcpa.com/vi/">
+<meta property="og:title" content="Hansol CPA — Hoạch định thuế bởi CPA và cựu IRS Revenue Agent (thanh tra thuế của IRS)">
+<meta property="og:description" content="Hoạch định thuế, thuế thừa kế và quà tặng, thuế đầu tư và tư vấn kiểm toán của IRS, do một CPA và cựu IRS Revenue Agent (thanh tra thuế của IRS) tại Alpharetta, Georgia thực hiện.">
+<meta property="og:image" content="https://hansolcpa.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hansol CPA tại Alpharetta, Georgia">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"Hansol CPA LLC","alternateName":"한솔회계법인","url":"https://hansolcpa.com/","logo":"https://hansolcpa.com/favicon.png","image":"https://hansolcpa.com/og.png","description":"Tax planning, inheritance and gift tax, investment tax, IRS audit advisory, nonprofit and entity setup services by a CPA and former IRS Revenue Agent. Consultation in English and Korean.","email":"contact@hansolcpa.com","telephone":"+1-770-383-5455","address":{"@type":"PostalAddress","streetAddress":"4550 N Point Pkwy, Suite 200","addressLocality":"Alpharetta","addressRegion":"GA","postalCode":"30022","addressCountry":"US"},"areaServed":"US","availableLanguage":["English","Korean"]}</script>
+<!-- Inquiry form and newsletter signup are FirmKit products (Hansol CPA is tenant #1). Payments below stay on Hansol's own pay function. -->
+<script src="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/w/firmkit-intake.js?v=4" defer></script>
+<script src="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/w/firmkit-newsletter.js?v=4" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: calm, premium boutique practice; confident, not loud.
+     IDEA: the firm's name 한솔 means "great pine" and the logo is a peak, so the page reads like a forest at dawn.
+     PICTURE: layered pine ridge with a low gold sun in the hero; topographic lines as background texture.
+     COLOUR/TYPE: forest green dominant, sage support, warm gold accent on cream; Montserrat + Noto Sans KR, Playfair italic for emphasis.
+     LAYOUT: dark hero with credential card, overlapping 01–04 tiles, alternating cream, white and forest bands. */
+  :root{--f9:#0c2116;--f8:#12301f;--f7:#1a4129;--g3:#225a33;--g2:#33773a;--g1:#6ab04c;--sage:#dfe9dc;--mint:#eef5ea;--cream:#f8f5ee;--sand:#efe7d6;
+        --gold:#c9a24a;--gold2:#e3c57a;--ink:#1f2a22;--gray:#5f6b62;--line:#e2e7df;--teal:#2b7a78;--navy:#2d4a6b;--clay:#9a5632}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);line-height:1.65;background:#fff;overflow-x:clip}
+  body.lang-ko{word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  em.it{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;color:var(--gold2)}
+  .cpa{color:#8fdc6b}
+  .hl{background:linear-gradient(transparent 62%,rgba(201,162,74,.45) 0);padding:0 2px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;flex:none}
+  .brand img{height:40px;width:auto}
+  .brand b{display:block;font-family:Montserrat,sans-serif;font-weight:800;color:#5c5c5c;font-size:19px;letter-spacing:.5px;line-height:1.1}
+  .brand span{font-size:12.5px;color:#6d6d6d;font-weight:700;letter-spacing:2px}
+  nav ul{display:flex;gap:22px;list-style:none;align-items:center}
+  nav a{font-size:15px;font-weight:500;color:#3d463f}
+  nav a:hover{color:var(--g2)}
+  a[href^="tel:"],a[href^="mailto:"]{unicode-bidi:isolate;direction:ltr}
+  .ai-note{margin-top:8px;font-size:12.5px;opacity:.85}
+  .lang-li{position:relative}
+  .langmenu summary{list-style:none;display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--g2);color:var(--g2);border-radius:20px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer;min-height:36px}
+  .langmenu summary::-webkit-details-marker{display:none}
+  .langmenu summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
+  .langmenu[open] summary,.langmenu summary:hover{background:var(--g2);color:#fff}
+  .lm-code{display:none}
+  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
+  [dir=rtl] nav ul.lm-list{right:auto;left:0}
+  .lm-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15.5px;color:#26302a}
+  .lm-list a:hover{background:#f1f5f1;color:var(--g2)}
+  .lm-list a[aria-current]{background:#eaf1ea;font-weight:700}
+  @media(max-width:640px){.lm-name{display:none}.lm-code{display:inline}.langmenu summary{padding:6px 10px;gap:5px}}
+  nav a.nav-cta{background:var(--f8);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px}
+  nav a.nav-cta:hover{background:var(--g3)}
+  @media(max-width:1180px){nav li.hide-m{display:none}}
+  .menu-li{display:none}.menu-btn{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+  .menu-btn svg{width:22px;height:22px;stroke:var(--f8);stroke-width:2;stroke-linecap:round;fill:none}
+  .mmenu{border-top:1px solid var(--line);background:#fff;padding:6px 20px 12px}.mmenu a{display:block;padding:12px 4px;font-weight:600;color:var(--f8);border-bottom:1px solid var(--line)}.mmenu a:last-child{border-bottom:0}
+  @media(max-width:1180px){.menu-li{display:block}}@media(min-width:1181px){.mmenu{display:none}}
+  .mmenu a.mm-cta{background:var(--f8);color:#fff;border-radius:10px;text-align:center;margin:10px 0;border-bottom:0}
+  @media(max-width:420px){.brand b{font-size:14px;letter-spacing:.5px}.brand img{height:34px}.brand{gap:7px}nav ul{gap:6px}.menu-btn{width:34px;height:34px}nav a.nav-cta{padding:8px 11px;font-size:13px}}
+  @media(max-width:374px){.brand div{display:none}}
+  @media(max-width:420px){.brand span{display:none}.brand b{font-size:16px}}
+
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:2px solid transparent;cursor:pointer;text-align:center;min-height:48px}
+  .btn-primary{background:var(--g3);color:#fff}.btn-primary:hover{background:var(--f8)}
+  .btn-gold{background:var(--gold);color:var(--f9)}.btn-gold:hover{background:var(--gold2)}
+  .btn-ghost{border-color:var(--g3);color:var(--g3);background:transparent}.btn-ghost:hover{background:var(--g3);color:#fff}
+  .btn-line{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}.btn-line:hover{background:rgba(255,255,255,.12)}
+  .btn-light{background:#fff;color:var(--f8)}.btn-light:hover{background:var(--cream)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,#24573a 0%,var(--f8) 45%,var(--f9) 100%);color:#fff;padding:0}
+  .hero .scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-top:88px;padding-bottom:150px}
+  .badge{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold2);margin-bottom:22px}
+  .badge::before{content:"";width:28px;height:2px;background:var(--gold)}
+  body.lang-ko .badge{text-transform:none;letter-spacing:.5px;font-size:13.5px}
+  h1{font-family:Montserrat,'Noto Sans KR',sans-serif;font-size:clamp(30px,4.3vw,47px);line-height:1.12;font-weight:800;margin-bottom:22px;text-wrap:balance}
+  body.lang-ko h1{font-family:'Noto Sans KR',sans-serif;font-weight:700;line-height:1.3}
+  .lead{font-size:18px;color:#d3e2d6;max-width:600px;margin-bottom:32px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .cred{background:rgba(12,33,22,.62);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:26px 24px;backdrop-filter:blur(6px);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+  .cred .top{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .cred .top img{height:38px;width:auto;background:#fff;border-radius:10px;padding:5px}
+  .cred .top b{font-family:Montserrat,sans-serif;font-size:15px;letter-spacing:.5px}
+  .cred .top small{display:block;color:#b9cdbd;font-size:12.5px}
+  .cred div.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+  .cred div.row:last-child{border-bottom:0;padding-bottom:0}
+  .cred i{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(201,162,74,.18);display:grid;place-items:center;color:var(--gold2);font-style:normal;font-weight:800;font-size:13px}
+  .cred b{display:block;font-size:15px}
+  .cred span.s{font-size:13.5px;color:#b9cdbd}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding-top:56px;padding-bottom:130px;gap:32px}}
+
+  .tiles{position:relative;z-index:2;margin-top:-92px}
+  .tiles .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 18px 40px rgba(12,33,22,.14);border-top:4px solid var(--tc,var(--g2));transition:.2s;display:block}
+  .tile:hover{transform:translateY(-4px)}
+  .tile .n{font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:var(--tc,var(--g2));letter-spacing:1px}
+  .tile b{display:block;font-size:16.5px;margin:6px 0 4px;line-height:1.35}
+  .tile span.s{font-size:13.5px;color:var(--gray)}
+  @media(max-width:900px){.tiles .wrap{grid-template-columns:1fr 1fr}}@media(max-width:480px){.tiles .wrap{grid-template-columns:1fr}}
+
+  section{padding:96px 0;position:relative}
+  .sec-head{text-align:center;margin-bottom:52px}
+  .sec-head h2,.h2{font-size:clamp(26px,3.4vw,36px);color:var(--f8);font-weight:700;margin-bottom:12px;line-height:1.25;text-wrap:balance}
+  .sec-head p{color:var(--gray);max-width:660px;margin:0 auto;font-size:16.5px}
+  .bar{width:56px;height:3px;background:var(--gold);margin:0 auto 20px;border-radius:2px}
+  .alt{background:var(--cream)}
+  .topo{background-color:var(--cream);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cg fill='none' stroke='%23c9b78a' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M0 60 C120 20 220 110 340 70 S520 20 600 60'/%3E%3Cpath d='M0 110 C130 70 230 160 350 120 S530 70 600 110'/%3E%3Cpath d='M0 160 C140 120 240 210 360 170 S540 120 600 160'/%3E%3Cpath d='M0 210 C150 170 250 260 370 220 S550 170 600 210'/%3E%3Cpath d='M0 260 C160 220 260 310 380 270 S560 220 600 260'/%3E%3C/g%3E%3C/svg%3E");background-size:600px 300px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .card{--tc:var(--g2);border:1px solid var(--line);border-radius:18px;padding:30px 26px;background:#fff;transition:.25s;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--tc)}
+  .card:hover{box-shadow:0 22px 44px rgba(12,33,22,.10);transform:translateY(-4px)}
+  #services .grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){#services .grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){#services .grid{grid-template-columns:1fr}}
+  .c1{--tc:var(--g2)}.c2{--tc:var(--clay)}.c3{--tc:var(--teal)}.c4{--tc:var(--navy)}.c5{--tc:#6d4c7d}.c6{--tc:#8a6d1f}
+  .icon{width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--tc,var(--g2)) 13%,#fff);display:grid;place-items:center;margin-bottom:18px;flex:none}
+  .icon svg{width:26px;height:26px;stroke:var(--tc,var(--g2));fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:19.5px;margin-bottom:8px;line-height:1.35;color:var(--f8)}
+  .card p{color:#56625a;font-size:15px}
+  .card ul{list-style:none;margin:14px 0 0;color:#4a554d;font-size:14.5px;display:grid;gap:6px}
+  .card li{padding-left:18px;position:relative}
+  .card li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--tc)}
+  .card .more{margin-top:auto;padding-top:18px;color:var(--tc);font-weight:700;font-size:14.5px}
+  .fine{text-align:center;color:var(--gray);font-size:13.5px;margin-top:24px;max-width:780px;margin-left:auto;margin-right:auto}
+
+  .about{background:var(--f8);color:#e4ede6;overflow:hidden}
+  .about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+  .about .h2{color:#fff}
+  .about p{color:#cbdacf;margin-bottom:14px}
+  .about .bar{margin:0 0 20px}
+  .about .note{font-size:13.5px;color:#9fb3a5}
+  .points{list-style:none;display:grid;gap:14px}
+  .points li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:20px 22px;border-radius:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+  .points li::before{content:attr(data-n);grid-row:span 2;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:30px;color:var(--gold2);line-height:1}
+  .points b{display:block;color:#fff}
+  .points span{font-size:14.5px;color:#bccbc0}
+  .about .pine{position:absolute;right:-80px;bottom:-110px;width:420px;opacity:.08;pointer-events:none}
+  @media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:30px}}
+
+  .kr{background:linear-gradient(180deg,#fff 0%,var(--mint) 100%)}
+  .kr .grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+  .issue{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px;transition:.2s}
+  .issue:hover{border-color:var(--g1);box-shadow:0 14px 30px rgba(12,33,22,.08)}
+  .issue .flag{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--g2),var(--teal))}
+  .issue b{display:block;color:var(--f8);margin-bottom:2px}
+  .issue span.s{font-size:14px;color:var(--gray)}
+
+  .entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:34px}
+  .entry a{display:flex;justify-content:space-between;align-items:center;gap:14px;border-radius:16px;padding:18px 22px;background:#fff;border:1px solid var(--sand);box-shadow:0 8px 22px rgba(12,33,22,.05)}
+  .entry a:hover{border-color:var(--gold)}
+  .entry b{color:var(--f8)}.entry small{display:block;color:var(--gray);font-size:13px}
+  .entry .p{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;color:var(--clay);white-space:nowrap}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .tier{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;position:relative}
+  .tier.rec{background:linear-gradient(160deg,var(--f7),var(--f9));color:#fff;border:0;box-shadow:0 28px 56px rgba(12,33,22,.28);transform:translateY(-10px)}
+  .tier .tag{position:absolute;top:-13px;left:26px;background:var(--gold);color:var(--f9);font-size:12.5px;font-weight:800;padding:4px 14px;border-radius:12px}
+  .tier h3{font-size:21px;color:var(--f8)}.tier.rec h3{color:#fff}
+  .tier .who{color:var(--gray);font-size:14px;min-height:44px;margin-top:4px}.tier.rec .who{color:#bccbc0}
+  .tier .price{font-family:Montserrat,sans-serif;font-weight:800;font-size:36px;margin:16px 0 2px;white-space:nowrap}
+  .tier .price small{font-size:14px;color:var(--gray);font-weight:600;font-family:'Noto Sans KR',sans-serif}
+  .tier.rec .price small,.tier.rec .per,.tier.rec .scope{color:#bccbc0}
+  .tier .per{font-size:13px;color:var(--gray);margin-bottom:6px}
+  .tier .scope{font-size:13px;color:var(--gray);margin-bottom:18px;line-height:1.5;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .tier.rec .scope{border-color:rgba(255,255,255,.16)}
+  .tier ul{list-style:none;margin-bottom:24px;display:grid;gap:10px;font-size:14.5px;color:#3f4a42}
+  .tier.rec ul{color:#e4ede6}
+  .tier li{padding-left:26px;position:relative}
+  .tier li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--g2);border-bottom:2px solid var(--g2);transform:rotate(-45deg)}
+  .tier.rec li::before{border-color:var(--gold2)}
+  .tier .btn{margin-top:auto}
+  .tier.rec .btn-primary{background:var(--gold);color:var(--f9)}.tier.rec .btn-primary:hover{background:var(--gold2)}
+  .loyal{margin-top:34px;background:#fff;border:1px solid var(--sand);border-radius:18px;padding:26px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .loyal b{display:block;color:var(--f8);margin-bottom:4px}.loyal span{font-size:14.5px;color:#4d5850}
+  .loyal>div{padding-left:16px;border-left:3px solid var(--gold)}
+  @media(max-width:880px){.tiers,.loyal{grid-template-columns:1fr}.tier .who{min-height:0}.tier.rec{transform:none}}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s;position:relative}
+  .steps::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 16px)}
+  .step{text-align:center;counter-increment:s;position:relative}
+  .step::before{content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:var(--f8);color:var(--gold2);font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;box-shadow:0 0 0 6px var(--cream)}
+  .step b{display:block;margin-bottom:6px;color:var(--f8)}.step span{font-size:14.5px;color:#56625a}
+  .step em{display:inline-block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--g3);background:var(--sage);padding:3px 11px;border-radius:10px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:34px}.steps::before{display:none}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+  .inq{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+  .aside{background:linear-gradient(165deg,var(--f7),var(--f9));color:#e4ede6;border-radius:20px;padding:32px 28px;position:sticky;top:96px;overflow:hidden}
+  .aside h3{color:#fff;font-size:20px;margin-bottom:16px}
+  .aside ol{list-style:none;display:grid;gap:16px;counter-reset:a}
+  .aside li{counter-increment:a;display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:14.5px;color:#cbdacf}
+  .aside li::before{content:counter(a);width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--f9);display:grid;place-items:center;font-weight:800;font-size:13px}
+  .aside .ph{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#b9cdbd}
+  .aside .ph a{color:#fff;font-weight:700}
+  @media(max-width:900px){.inq{grid-template-columns:1fr}.aside{position:static}}
+  .wiz{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px;box-shadow:0 22px 48px rgba(12,33,22,.09)}
+  firmkit-intake::part(card){border:0;padding:0;background:transparent}
+  firmkit-intake::part(options){grid-template-columns:1fr 1fr;gap:10px}
+  firmkit-intake::part(option){border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px;align-items:center;font-size:15px}
+  firmkit-intake::part(input){border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font:16px 'Noto Sans KR',sans-serif}
+  @media(max-width:560px){firmkit-intake::part(options){grid-template-columns:1fr}}
+  .news firmkit-newsletter::part(input){border:0;border-radius:999px;padding:14px 18px;font:16px 'Noto Sans KR',sans-serif}
+  .news firmkit-newsletter::part(button){background:var(--f8);padding:14px 22px}
+  .news firmkit-newsletter::part(message){color:var(--f8);font-weight:600;margin-top:6px}
+  .news firmkit-newsletter::part(error){color:#6e140c}
+  .prog{display:flex;gap:6px;margin-bottom:24px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:linear-gradient(90deg,var(--g2),var(--gold))}
+  .wiz h3{font-size:20px;color:var(--f8);margin-bottom:6px}
+  .wiz .hint{color:var(--gray);font-size:14px;margin-bottom:18px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;font-size:15px;min-height:50px;background:#fff}
+  .opt:hover{border-color:var(--g1)}
+  .opt input{accent-color:var(--g3);width:18px;height:18px;flex:none}
+  .opt:has(input:checked){border-color:var(--g2);background:var(--mint);font-weight:500}
+  .q{margin-bottom:6px;font-weight:700}
+  .q small{font-weight:400;color:var(--gray);margin-left:6px}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}.wiz{padding:24px 18px}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+  .field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font:16px 'Noto Sans KR',sans-serif;color:var(--ink);background:#fff}
+  .field input:focus,.field textarea:focus{border-color:var(--g2);outline:none}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#555;margin:6px 0 18px}
+  .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--g3);flex:none}
+  .wnav{display:flex;justify-content:space-between;gap:12px}
+  .err{color:#a12b2b;font-size:14px;margin-bottom:12px;min-height:1px}
+  .result .ok{background:var(--mint);border-left:4px solid var(--g2);padding:14px 16px;border-radius:8px;margin-bottom:18px}
+  .result .warn{background:#fbf3e2;border-left:4px solid var(--gold);padding:14px 16px;border-radius:8px;margin-bottom:18px}
+  .result .warn.fail{background:#fdecea;border-left-color:#b3261e;color:#5c1410}
+  .result .warn.fail b{display:block;font-size:1.08em;margin-bottom:4px}
+  .result ol{margin:10px 0 18px 22px}.result li{margin-bottom:7px}
+  .secure{font-size:13.5px;color:#555;background:var(--cream);padding:12px 14px;border-radius:8px;margin-bottom:20px}
+
+  .consult{background:radial-gradient(100% 120% at 15% 0%,#24573a 0%,var(--f8) 50%,var(--f9) 100%);color:#fff;overflow:hidden}
+  .consult .h2{color:#fff}
+  .consult p.sub{color:#cbdacf;max-width:640px;margin:0 auto 36px;text-align:center}
+  .consult .ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:160px;opacity:.5;pointer-events:none}
+  .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:780px;margin:0 auto;position:relative}
+  .call{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:28px;text-align:center;backdrop-filter:blur(4px)}
+  .call b{font-size:18px;display:block}.call .p{font-family:Montserrat,sans-serif;font-weight:800;font-size:38px;margin:6px 0 4px;color:var(--gold2)}
+  .call .d{font-size:14px;color:#cbdacf;margin-bottom:18px}
+  @media(max-width:600px){.calls{grid-template-columns:1fr}}
+
+  .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+  .faq details[open]{border-color:var(--g1);box-shadow:0 10px 24px rgba(12,33,22,.06)}
+  .faq summary{font-weight:700;cursor:pointer;font-size:16.5px;color:var(--f8)}
+  .faq p{margin-top:10px;color:#4d5850}
+
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .contact .item{--tc:var(--g2);text-align:center;padding:28px 18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+  .contact .item:nth-child(2){--tc:var(--teal)}.contact .item:nth-child(3){--tc:var(--clay)}
+  .contact .icon{margin:0 auto 12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .contact h3{font-size:13.5px;font-weight:700;color:var(--gray);margin-bottom:5px}
+  .contact a{font-size:16.5px;font-weight:700;color:var(--f8)}
+
+  .news{background:linear-gradient(120deg,var(--gold) 0%,#d8b664 100%);color:var(--f9);padding:56px 0}
+  .news .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .news h2{font-size:25px;margin-bottom:6px}.news p{color:#3b3420;font-size:15px}
+  .news form{display:flex;gap:10px}
+  .news input[type=email]{flex:1;border:0;border-radius:999px;padding:14px 18px;font:16px 'Noto Sans KR',sans-serif}
+  .news .btn-light{background:var(--f8);color:#fff}.news .btn-light:hover{background:var(--f9)}
+  .news .msg{font-size:14px;margin-top:10px;min-height:20px;color:var(--f8);font-weight:600}
+  .news .tiny{font-size:12.5px;color:#2e2818;margin-top:6px}
+  @media(max-width:820px){.news .wrap{grid-template-columns:1fr;gap:20px}}@media(max-width:480px){.news form{flex-direction:column}}
+
+  footer{background:var(--f9);color:#b9c4bb;padding:40px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+  footer .fb{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700}
+  footer .fb img{height:28px;width:auto;background:#fff;border-radius:7px;padding:3px}
+  footer small{display:block;margin-top:12px;color:#8a978d;font-size:12px;max-width:760px}
+
+  /* online payment: every element below stays hidden unless the pay function reports Stripe is configured */
+  .pay-ui[hidden]{display:none!important}
+  .entry .ei{display:flex;flex-direction:column;gap:8px}
+  .entry .ei>a{flex:1}
+  .pay-btn{padding:9px 18px;min-height:40px;font-size:14px}
+  .entry .pay-btn{align-self:flex-start}
+  .call .pay-btn{display:block;margin:10px auto 0}
+  .test-note{display:block;font-size:12.5px;font-weight:600;color:var(--clay)}
+  .call .test-note{color:var(--gold2);margin-top:6px}
+  .pay-sec{padding:44px 0;background:var(--cream);border-bottom:1px solid var(--line)}
+  .paybox{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-left:5px solid var(--g2);border-radius:16px;padding:26px 26px;box-shadow:0 18px 40px rgba(12,33,22,.08)}
+  .paybox h2{font-size:21px;color:var(--f8);margin-bottom:8px;line-height:1.35}
+  .paybox p{color:#4d5850;margin-bottom:10px}
+  .paybox dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:14px 0 18px;font-size:15px}
+  .paybox dt{color:var(--gray)}.paybox dd{font-weight:700;color:var(--f8)}
+  .paybox .btn{margin-top:4px}
+  .pay-off{font-size:14px;color:var(--gray);text-align:center;margin:-28px auto 30px;max-width:660px}
+  dialog.paydlg{border:0;border-radius:20px;padding:28px 26px;width:calc(100% - 32px);max-width:440px;margin:auto;color:var(--ink);box-shadow:0 30px 60px rgba(12,33,22,.3)}
+  dialog.paydlg::backdrop{background:rgba(12,33,22,.55)}
+  .paydlg h3{font-size:20px;color:var(--f8);margin-bottom:6px}
+  .paydlg .item{display:flex;justify-content:space-between;gap:12px;align-items:baseline;background:var(--mint);border-radius:10px;padding:12px 14px;margin:10px 0 18px}
+  .paydlg .item b{color:var(--f8)}
+  .paydlg .item .amt{font-family:Montserrat,sans-serif;font-weight:800;color:var(--clay);white-space:nowrap}
+  .paydlg .secure{margin-bottom:10px}
+  .paydlg .test-note{margin-bottom:12px}
+
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card:hover,.tile:hover{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="lang-vi">
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="/logo.png" alt="Logo Hansol CPA" id="brandLogo" width="113" height="120">
+      <div><b>HANSOL CPA</b><span>한솔회계법인</span></div>
+    </a>
+    <nav aria-label="Menu chính">
+      <ul>
+        <li class="hide-m"><a href="#about">Giới thiệu</a></li>
+        <li class="hide-m"><a href="#services">Dịch vụ</a></li>
+        <li class="hide-m"><a href="#intl">Quốc tế</a></li>
+        <li class="hide-m"><a href="#pricing">Bảng giá</a></li>
+        <li class="hide-m"><a href="#process">Quy trình</a></li>
+        <li class="hide-m"><a href="/portal/">Đăng nhập</a></li>
+        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">Tiếng Việt</span><span class="lm-code" aria-hidden="true">VI</span></summary><ul class="lm-list"><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
+        <li class="menu-li"><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></li>
+        <li class="hide-m"><a class="nav-cta" href="#inquiry">Liên hệ</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="mmenu" id="mmenu" hidden>
+    <a href="#about">Giới thiệu</a>
+    <a href="#services">Dịch vụ</a>
+    <a href="#intl">Quốc tế</a>
+    <a href="#pricing">Bảng giá</a>
+    <a href="#process">Quy trình</a>
+    <a class="mm-cta" href="#inquiry">Liên hệ</a>
+    <a href="/portal/">Khách hàng đăng nhập: tải tài liệu lên</a>
+  </div>
+</header>
+
+<main id="top">
+  <section id="paid" class="pay-sec pay-ui" hidden>
+    <div class="wrap">
+      <div class="paybox" role="status">
+        <h2>Xin cảm ơn Quý khách.</h2>
+        <p>Chúng tôi sẽ gửi email cho Quý khách ngay khi khoản thanh toán được xác nhận.</p>
+      </div>
+    </div>
+  </section>
+  <section id="pay" class="pay-sec pay-ui" hidden>
+    <div class="wrap"><div class="paybox" id="payBox" aria-live="polite"></div></div>
+  </section>
+  <section class="hero">
+    <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3d892" stop-opacity=".95"/><stop offset=".45" stop-color="#c9a24a" stop-opacity=".35"/><stop offset="1" stop-color="#c9a24a" stop-opacity="0"/></radialGradient><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b45"/><stop offset="1" stop-color="#1a4129"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a2e"/><stop offset="1" stop-color="#12301f"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14341f"/><stop offset="1" stop-color="#0c2116"/></linearGradient></defs><g fill="none" stroke="#e3c57a" stroke-opacity=".08"><path d="M0 120 C300 70 520 180 820 130 S1240 80 1440 140"/><path d="M0 175 C300 125 520 235 820 185 S1240 135 1440 195"/><path d="M0 230 C300 180 520 290 820 240 S1240 190 1440 250"/><path d="M0 285 C300 235 520 345 820 295 S1240 245 1440 305"/><path d="M0 340 C300 290 520 400 820 350 S1240 300 1440 360"/><path d="M0 395 C300 345 520 455 820 405 S1240 355 1440 415"/><path d="M0 450 C300 400 520 510 820 460 S1240 410 1440 470"/><path d="M0 505 C300 455 520 565 820 515 S1240 465 1440 525"/><path d="M0 560 C300 510 520 620 820 570 S1240 520 1440 580"/></g><circle cx="930" cy="250" r="280" fill="url(#sun)"/><circle cx="930" cy="250" r="56" fill="#f1d58e" opacity=".8"/><path d="M0 900 L0 600 L120 579 L240 604 L360 590 L480 608 L600 610 L720 565 L840 561 L960 627 L1080 581 L1200 579 L1320 640 L1440 598 L1440 900Z" fill="url(#r1)"/><path d="M500 560L513 602H487Z" fill="#2a5e3d"/><path d="M500 573L519 610H481Z" fill="#2a5e3d"/><path d="M500 585L525 617H475Z" fill="#2a5e3d"/><path d="M531 556L545 602H517Z" fill="#2a5e3d"/><path d="M531 569L552 610H510Z" fill="#2a5e3d"/><path d="M531 583L558 617H504Z" fill="#2a5e3d"/><path d="M564 566L575 605H552Z" fill="#2a5e3d"/><path d="M564 578L581 612H546Z" fill="#2a5e3d"/><path d="M564 589L586 618H541Z" fill="#2a5e3d"/><path d="M604 539L622 597H586Z" fill="#2a5e3d"/><path d="M604 556L630 608H578Z" fill="#2a5e3d"/><path d="M604 573L638 617H570Z" fill="#2a5e3d"/><path d="M657 524L674 578H641Z" fill="#2a5e3d"/><path d="M657 540L682 589H633Z" fill="#2a5e3d"/><path d="M657 556L690 597H625Z" fill="#2a5e3d"/><path d="M692 518L707 567H677Z" fill="#2a5e3d"/><path d="M692 532L714 576H670Z" fill="#2a5e3d"/><path d="M692 547L721 584H663Z" fill="#2a5e3d"/><path d="M729 519L741 559H716Z" fill="#2a5e3d"/><path d="M729 530L747 567H710Z" fill="#2a5e3d"/><path d="M729 542L753 573H705Z" fill="#2a5e3d"/><path d="M760 516L773 558H747Z" fill="#2a5e3d"/><path d="M760 528L778 566H741Z" fill="#2a5e3d"/><path d="M760 541L784 572H735Z" fill="#2a5e3d"/><path d="M817 495L835 551H800Z" fill="#2a5e3d"/><path d="M817 511L842 562H792Z" fill="#2a5e3d"/><path d="M817 528L850 570H784Z" fill="#2a5e3d"/><path d="M871 512L888 567H854Z" fill="#2a5e3d"/><path d="M871 528L896 578H846Z" fill="#2a5e3d"/><path d="M871 544L903 586H838Z" fill="#2a5e3d"/><path d="M905 546L918 590H891Z" fill="#2a5e3d"/><path d="M905 559L924 598H885Z" fill="#2a5e3d"/><path d="M905 572L930 605H879Z" fill="#2a5e3d"/><path d="M952 559L969 613H936Z" fill="#2a5e3d"/><path d="M952 575L977 623H928Z" fill="#2a5e3d"/><path d="M952 590L984 631H921Z" fill="#2a5e3d"/><path d="M1007 540L1025 598H990Z" fill="#2a5e3d"/><path d="M1007 557L1033 608H982Z" fill="#2a5e3d"/><path d="M1007 574L1041 617H974Z" fill="#2a5e3d"/><path d="M1038 537L1054 588H1022Z" fill="#2a5e3d"/><path d="M1038 552L1061 598H1015Z" fill="#2a5e3d"/><path d="M1038 567L1068 605H1008Z" fill="#2a5e3d"/><path d="M1087 524L1102 572H1072Z" fill="#2a5e3d"/><path d="M1087 538L1109 581H1065Z" fill="#2a5e3d"/><path d="M1087 552L1116 589H1058Z" fill="#2a5e3d"/><path d="M1120 524L1135 572H1106Z" fill="#2a5e3d"/><path d="M1120 538L1142 581H1099Z" fill="#2a5e3d"/><path d="M1120 552L1149 588H1092Z" fill="#2a5e3d"/><path d="M1151 509L1169 568H1133Z" fill="#2a5e3d"/><path d="M1151 526L1177 579H1125Z" fill="#2a5e3d"/><path d="M1151 544L1185 588H1116Z" fill="#2a5e3d"/><path d="M1206 524L1222 573H1191Z" fill="#2a5e3d"/><path d="M1206 538L1229 583H1184Z" fill="#2a5e3d"/><path d="M1206 553L1236 590H1177Z" fill="#2a5e3d"/><path d="M1244 531L1262 589H1226Z" fill="#2a5e3d"/><path d="M1244 548L1270 600H1218Z" fill="#2a5e3d"/><path d="M1244 565L1278 609H1209Z" fill="#2a5e3d"/><path d="M1290 555L1307 613H1272Z" fill="#2a5e3d"/><path d="M1290 572L1315 624H1264Z" fill="#2a5e3d"/><path d="M1290 589L1324 632H1256Z" fill="#2a5e3d"/><path d="M1345 574L1360 623H1330Z" fill="#2a5e3d"/><path d="M1345 588L1366 632H1323Z" fill="#2a5e3d"/><path d="M1345 603L1373 639H1316Z" fill="#2a5e3d"/><path d="M1385 557L1401 608H1370Z" fill="#2a5e3d"/><path d="M1385 572L1408 617H1363Z" fill="#2a5e3d"/><path d="M1385 587L1415 625H1356Z" fill="#2a5e3d"/><path d="M1427 556L1439 597H1414Z" fill="#2a5e3d"/><path d="M1427 568L1445 604H1409Z" fill="#2a5e3d"/><path d="M1427 580L1451 610H1403Z" fill="#2a5e3d"/><path d="M0 900 L0 690 L120 699 L240 707 L360 711 L480 721 L600 707 L720 720 L840 657 L960 688 L1080 721 L1200 700 L1320 718 L1440 663 L1440 900Z" fill="url(#r2)"/><path d="M500 626L523 702H477Z" fill="#173e27"/><path d="M500 648L534 716H466Z" fill="#173e27"/><path d="M500 670L544 727H456Z" fill="#173e27"/><path d="M568 631L588 697H548Z" fill="#173e27"/><path d="M568 651L597 709H539Z" fill="#173e27"/><path d="M568 670L607 719H530Z" fill="#173e27"/><path d="M614 650L629 700H598Z" fill="#173e27"/><path d="M614 664L636 709H591Z" fill="#173e27"/><path d="M614 679L643 716H584Z" fill="#173e27"/><path d="M675 636L695 701H655Z" fill="#173e27"/><path d="M675 655L704 713H646Z" fill="#173e27"/><path d="M675 674L713 723H637Z" fill="#173e27"/><path d="M741 634L760 696H722Z" fill="#173e27"/><path d="M741 652L769 708H713Z" fill="#173e27"/><path d="M741 670L777 717H705Z" fill="#173e27"/><path d="M807 604L825 663H789Z" fill="#173e27"/><path d="M807 621L833 674H781Z" fill="#173e27"/><path d="M807 638L841 682H773Z" fill="#173e27"/><path d="M874 576L897 649H852Z" fill="#173e27"/><path d="M874 598L907 663H842Z" fill="#173e27"/><path d="M874 619L917 674H831Z" fill="#173e27"/><path d="M926 597L947 665H905Z" fill="#173e27"/><path d="M926 617L956 677H896Z" fill="#173e27"/><path d="M926 637L965 687H887Z" fill="#173e27"/><path d="M988 629L1006 685H971Z" fill="#173e27"/><path d="M988 645L1014 695H963Z" fill="#173e27"/><path d="M988 662L1021 704H956Z" fill="#173e27"/><path d="M1046 619L1069 694H1022Z" fill="#173e27"/><path d="M1046 641L1080 708H1012Z" fill="#173e27"/><path d="M1046 663L1090 719H1001Z" fill="#173e27"/><path d="M1091 626L1115 702H1068Z" fill="#173e27"/><path d="M1091 648L1125 716H1057Z" fill="#173e27"/><path d="M1091 671L1136 727H1047Z" fill="#173e27"/><path d="M1154 614L1178 691H1130Z" fill="#173e27"/><path d="M1154 636L1188 705H1119Z" fill="#173e27"/><path d="M1154 659L1199 716H1109Z" fill="#173e27"/><path d="M1202 638L1219 691H1186Z" fill="#173e27"/><path d="M1202 654L1226 701H1179Z" fill="#173e27"/><path d="M1202 669L1233 709H1171Z" fill="#173e27"/><path d="M1270 618L1293 693H1246Z" fill="#173e27"/><path d="M1270 640L1304 708H1236Z" fill="#173e27"/><path d="M1270 662L1314 719H1225Z" fill="#173e27"/><path d="M1323 654L1339 707H1306Z" fill="#173e27"/><path d="M1323 670L1346 717H1299Z" fill="#173e27"/><path d="M1323 685L1354 725H1291Z" fill="#173e27"/><path d="M1365 612L1387 682H1344Z" fill="#173e27"/><path d="M1365 632L1397 695H1334Z" fill="#173e27"/><path d="M1365 653L1407 705H1324Z" fill="#173e27"/><path d="M1412 577L1437 657H1387Z" fill="#173e27"/><path d="M1412 600L1448 672H1376Z" fill="#173e27"/><path d="M1412 624L1459 684H1365Z" fill="#173e27"/><path d="M0 900 L0 790 L120 788 L240 784 L360 772 L480 808 L600 765 L720 790 L840 810 L960 769 L1080 793 L1200 796 L1320 767 L1440 784 L1440 900Z" fill="url(#r3)"/><path d="M380 671L407 757H353Z" fill="#0e2618"/><path d="M380 696L419 773H341Z" fill="#0e2618"/><path d="M380 722L431 786H329Z" fill="#0e2618"/><path d="M443 690L470 776H416Z" fill="#0e2618"/><path d="M443 715L482 792H404Z" fill="#0e2618"/><path d="M443 741L494 805H392Z" fill="#0e2618"/><path d="M495 683L525 779H466Z" fill="#0e2618"/><path d="M495 711L538 797H452Z" fill="#0e2618"/><path d="M495 739L552 811H439Z" fill="#0e2618"/><path d="M577 662L605 752H550Z" fill="#0e2618"/><path d="M577 688L618 768H537Z" fill="#0e2618"/><path d="M577 715L630 781H525Z" fill="#0e2618"/><path d="M627 667L653 751H601Z" fill="#0e2618"/><path d="M627 692L665 767H590Z" fill="#0e2618"/><path d="M627 716L677 779H578Z" fill="#0e2618"/><path d="M685 693L708 767H663Z" fill="#0e2618"/><path d="M685 715L718 780H653Z" fill="#0e2618"/><path d="M685 736L728 791H642Z" fill="#0e2618"/><path d="M774 669L806 773H742Z" fill="#0e2618"/><path d="M774 700L820 792H728Z" fill="#0e2618"/><path d="M774 730L835 807H713Z" fill="#0e2618"/><path d="M818 684L848 782H788Z" fill="#0e2618"/><path d="M818 713L862 800H774Z" fill="#0e2618"/><path d="M818 741L876 814H761Z" fill="#0e2618"/><path d="M890 696L914 775H866Z" fill="#0e2618"/><path d="M890 719L925 789H855Z" fill="#0e2618"/><path d="M890 742L936 801H844Z" fill="#0e2618"/><path d="M946 661L974 752H918Z" fill="#0e2618"/><path d="M946 688L986 769H905Z" fill="#0e2618"/><path d="M946 714L999 782H893Z" fill="#0e2618"/><path d="M1010 666L1038 757H982Z" fill="#0e2618"/><path d="M1010 693L1051 774H969Z" fill="#0e2618"/><path d="M1010 719L1063 787H957Z" fill="#0e2618"/><path d="M1085 710L1106 778H1063Z" fill="#0e2618"/><path d="M1085 730L1115 791H1054Z" fill="#0e2618"/><path d="M1085 750L1125 801H1044Z" fill="#0e2618"/><path d="M1164 666L1196 769H1132Z" fill="#0e2618"/><path d="M1164 696L1210 788H1118Z" fill="#0e2618"/><path d="M1164 726L1225 803H1104Z" fill="#0e2618"/><path d="M1254 674L1281 762H1227Z" fill="#0e2618"/><path d="M1254 700L1293 778H1214Z" fill="#0e2618"/><path d="M1254 725L1305 791H1202Z" fill="#0e2618"/><path d="M1298 696L1317 759H1278Z" fill="#0e2618"/><path d="M1298 715L1326 771H1270Z" fill="#0e2618"/><path d="M1298 733L1335 780H1261Z" fill="#0e2618"/><path d="M1346 644L1378 745H1315Z" fill="#0e2618"/><path d="M1346 674L1392 764H1301Z" fill="#0e2618"/><path d="M1346 703L1406 779H1287Z" fill="#0e2618"/><path d="M1403 683L1427 761H1379Z" fill="#0e2618"/><path d="M1403 706L1438 775H1368Z" fill="#0e2618"/><path d="M1403 729L1449 787H1357Z" fill="#0e2618"/></svg>
+    <div class="wrap hero-grid">
+      <div class="rv">
+        <div class="badge">CPA · Cựu IRS Revenue Agent (thanh tra thuế của IRS)</div>
+        <h1>Hoạch định thuế bởi một <span class="cpa">Kế toán viên Công chứng (CPA)</span> và cựu IRS Revenue Agent (thanh tra thuế của IRS), người hiểu rõ <em class="it">cả hai phía</em>: khách hàng và chính phủ.</h1>
+        <p class="lead">
+          Hansol CPA giúp các cá nhân có thu nhập cao và tài sản lớn hoạch định trước về thuế thu nhập, thuế thừa kế và thuế quà tặng, cũng như khía cạnh thuế của các quyết định đầu tư. Chúng tôi cũng tư vấn cho khách hàng đang bị IRS kiểm toán và thành lập tổ chức phi lợi nhuận cũng như pháp nhân kinh doanh, bằng tiếng Anh hoặc tiếng Hàn.
+        </p>
+        <div class="btns">
+          <a href="#inquiry" class="btn btn-gold">Gửi yêu cầu trong 2 phút</a>
+          <a href="#consult" class="btn btn-line">Đặt lịch tư vấn qua điện thoại</a>
+        </div>
+      </div>
+      <aside class="cred rv" aria-label="Chứng chỉ">
+        <div class="top"><img src="/logo.png" alt="" width="113" height="120"><div><b>HANSOL CPA LLC</b><small>Alpharetta, tiểu bang Georgia</small></div></div>
+        <div class="row"><i>01</i><div><b>Cựu IRS Revenue Agent</b><span class="s">Kinh nghiệm trực tiếp thực hiện các cuộc kiểm tra thuế của IRS</span></div></div>
+        <div class="row"><i>02</i><div><b>CPA có giấy phép hành nghề</b><span class="s">Alpharetta, tiểu bang Georgia</span></div></div>
+        <div class="row"><i>03</i><div><b>Một CPA, từ đầu đến cuối</b><span class="s">Quý khách trao đổi trực tiếp với CPA</span></div></div>
+        <div class="row"><i>04</i><div><b>Tiếng Anh · 한국어 + 8 ngôn ngữ</b><span class="s">Tư vấn bằng tiếng Anh hoặc tiếng Hàn · trang web có 10 ngôn ngữ</span></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="tiles">
+    <div class="wrap">
+      <a class="tile rv" href="#inquiry" data-svc="planning" style="--tc:var(--g2)"><span class="n">01</span><b>Hoạch định thuế</b><span class="s">Thu nhập cao và tài sản lớn</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="estate" style="--tc:var(--clay)"><span class="n">02</span><b>Thuế thừa kế &amp; quà tặng</b><span class="s">Chuyển giao tài sản cho thế hệ sau</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="investment" style="--tc:var(--teal)"><span class="n">03</span><b>Thuế đầu tư</b><span class="s">Chi phí thuế trước khi Quý khách ký</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="audit" style="--tc:var(--navy)"><span class="n">04</span><b>Tư vấn kiểm toán của IRS</b><span class="s">Thông báo và kiểm tra thuế</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="nonprofit" style="--tc:#6d4c7d"><span class="n">05</span><b>Phi lợi nhuận &amp; miễn thuế</b><span class="s">Nộp đơn, khai thuế hằng năm, kiểm toán của IRS</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="entity" style="--tc:#8a6d1f"><span class="n">06</span><b>Thành lập pháp nhân &amp; đại diện đăng ký</b><span class="s">Đăng ký tại Georgia, EIN, dịch vụ đại diện</span></a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>Dịch vụ của chúng tôi</h2>
+        <p>Sáu lĩnh vực trọng tâm, cùng với các tờ khai thuế đi kèm.</p>
+      </div>
+      <div class="grid">
+        <div class="card c1 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Hoạch định thuế cho cá nhân có tài sản lớn</h3>
+          <p>Một kế hoạch bằng văn bản được lập trước cuối năm, khi Quý khách vẫn còn nhiều lựa chọn.</p>
+          <ul>
+            <li>Thu nhập từ kinh doanh, cho thuê và thù lao bằng cổ phiếu</li>
+            <li>Thời điểm cho các giao dịch bán lớn và nghỉ hưu</li>
+            <li>Lịch nộp thuế ước tính</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="planning">Gửi yêu cầu →</a>
+        </div>
+        <div class="card c2 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M4 21h16M7 12h10"/></svg></div>
+          <h3>Hoạch định thuế thừa kế &amp; quà tặng</h3>
+          <p>Khía cạnh thuế của việc chuyển giao tài sản cho thế hệ sau.</p>
+          <ul>
+            <li>Dự tính thuế quà tặng và thuế di sản</li>
+            <li>Tờ khai thuế quà tặng (Form 709)</li>
+            <li>Thừa kế và quà tặng từ nước ngoài</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="estate">Gửi yêu cầu →</a>
+        </div>
+        <div class="card c3 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+          <h3>Tư vấn thuế đầu tư</h3>
+          <p>Một giao dịch mua, bán hoặc trao đổi sẽ tốn bao nhiêu tiền thuế, trước khi Quý khách ký.</p>
+          <ul>
+            <li>Bất động sản, trao đổi 1031, khấu hao</li>
+            <li>Quỹ tư nhân và thu nhập K-1</li>
+            <li>Lãi vốn từ các khoản đầu tư tập trung</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="investment">Gửi yêu cầu →</a>
+        </div>
+        <div class="card c4 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8.3-8 9-4.600-.7-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Tư vấn kiểm toán của IRS</h3>
+          <p>Lời khuyên từ người đã từng trực tiếp thực hiện các cuộc kiểm tra thuế của IRS.</p>
+          <ul>
+            <li>Xem xét thông báo của IRS và của tiểu bang</li>
+            <li>Chuẩn bị cho kiểm toán và chiến lược phản hồi</li>
+            <li>Rà soát tờ khai thuế về rủi ro bị kiểm toán</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="audit">Gửi yêu cầu →</a>
+        </div>
+        <div class="card c5 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+          <h3>Dịch vụ cho tổ chức phi lợi nhuận &amp; miễn thuế</h3>
+          <p>Từ đơn xin miễn thuế đến tờ khai hằng năm, và hỗ trợ khi IRS đặt câu hỏi.</p>
+          <ul>
+            <li>Nộp đơn xin tình trạng miễn thuế (Form 1023, 1023-EZ) và tư vấn</li>
+            <li>Tờ khai hằng năm cho tổ chức phi lợi nhuận (Form 990 các loại)</li>
+            <li>Tư vấn kiểm toán của IRS cho tổ chức phi lợi nhuận</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="nonprofit">Gửi yêu cầu →</a>
+        </div>
+        <div class="card c6 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+          <h3>Thành lập pháp nhân kinh doanh</h3>
+          <p>Chọn loại hình pháp nhân phù hợp với tình hình thuế của Quý khách, đăng ký tại Georgia và nhận EIN.</p>
+          <ul>
+            <li>Tư vấn chọn loại hình pháp nhân (LLC, S corporation, C corporation)</li>
+            <li>Đăng ký pháp nhân tại Georgia và nộp đơn xin EIN</li>
+            <li>Dịch vụ đại diện đăng ký (registered agent) tại Georgia</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="entity">Gửi yêu cầu →</a>
+        </div>
+      </div>
+      <p class="fine">Chúng tôi cũng chuẩn bị tờ khai thuế cá nhân, doanh nghiệp, quỹ tín thác (trust) và thuế quà tặng. Việc chuẩn bị tờ khai thuế đã bao gồm trong mọi gói hằng năm dưới đây. Chúng tôi không soạn thảo thỏa thuận điều hành (operating agreement), điều lệ hay các văn bản pháp lý khác; đối với những văn bản đó, chúng tôi phối hợp cùng luật sư của Quý khách.</p>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <svg class="pine" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 0L160 80H128L180 150H140L196 230H4L60 150H20L72 80H40Z" fill="#fff"/></svg>
+      <div>
+        <div class="bar" style="margin:0 0 18px"></div>
+        <h2 class="h2">Vì sao kinh nghiệm tại IRS lại quan trọng</h2>
+        <p>Người sáng lập Hansol CPA từng làm IRS Revenue Agent, tức là nhân viên IRS chuyên kiểm tra các tờ khai thuế. Vai trò đó mang lại kinh nghiệm trực tiếp về cách các cuộc kiểm tra thuế được tiến hành và những hồ sơ mà nhân viên kiểm tra yêu cầu.</p>
+        <p>Chúng tôi vận dụng kinh nghiệm đó theo hai cách: các kế hoạch được xây dựng trên những lập luận mà chúng tôi có thể chứng minh bằng hồ sơ, và khách hàng nhận được thư của IRS sẽ được tư vấn bởi một CPA từng làm việc trong các cuộc kiểm tra thuế của IRS.</p>
+        <p class="note">Việc từng làm việc tại IRS không có nghĩa là có bất kỳ quyền tiếp cận đặc biệt hay ảnh hưởng nào đối với IRS.</p>
+      </div>
+      <ul class="points">
+        <li data-n="01"><b>Một văn phòng chuyên biệt quy mô nhỏ</b><span>CPA trao đổi với Quý khách cũng chính là CPA thực hiện công việc.</span></li>
+        <li data-n="02"><b>Giấy tờ được tự động hóa</b><span>Việc tiếp nhận thông tin và yêu cầu tài liệu được thực hiện trực tuyến, nên thời gian gọi điện được dành cho các câu hỏi về thuế của Quý khách.</span></li>
+        <li data-n="03"><b>Phí trọn gói bằng văn bản</b><span>Quý khách chấp thuận mức phí trước khi công việc bắt đầu.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="intl" class="kr">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>Dành cho các gia đình có liên hệ với quốc gia khác</h2>
+        <p>Những câu hỏi về thuế Hoa Kỳ thường gặp nhất khi tiền bạc, tài sản hoặc gia đình ở ngoài Hoa Kỳ.</p>
+      </div>
+      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>Tài khoản ở nước ngoài</b><span class="s">Khai báo tài khoản ngân hàng và tài khoản chứng khoán ở nước ngoài (FBAR, Form 8938).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Quà tặng từ gia đình ở nước ngoài</b><span class="s">Khi nào phải khai báo quà tặng từ cha mẹ hoặc người thân ở nước ngoài (Form 3520).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Thừa kế từ nước ngoài</b><span class="s">Khai báo tại Hoa Kỳ và giá vốn tính thuế (tax basis) của tài sản thừa kế từ một quốc gia khác.</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>Bán tài sản ở nước ngoài</b><span class="s">Thuế Hoa Kỳ khi bán nhà hoặc đất ở một quốc gia khác.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Thu nhập bị đánh thuế ở hai quốc gia</b><span class="s">Yêu cầu khấu trừ thuế nước ngoài (foreign tax credit) cho khoản thuế đã nộp ở nước ngoài trên cùng một khoản thu nhập.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Chuyển đến hoặc rời khỏi Hoa Kỳ</b><span class="s">Tình trạng cư trú thuế và việc khai thuế trong năm Quý khách chuyển đi.</span></div></a></div>
+      <p class="fine">Chúng tôi tư vấn về thuế Hoa Kỳ. Đối với thuế và luật của quốc gia kia, chúng tôi phối hợp cùng cố vấn của Quý khách tại đó.</p>
+    </div>
+  </section>
+
+  <section id="pricing" class="topo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>Gói hằng năm, phí trọn gói</h2>
+        <p>Bắt đầu bằng một buổi rà soát, sau đó chọn gói hằng năm. Mỗi gói đều bao gồm tờ khai thuế của Quý khách.</p>
+      </div>
+      <p class="pay-off pay-ui" id="payCancelled" role="status" hidden>Thanh toán chưa hoàn tất. Quý khách chưa bị tính phí.</p>
+      <div class="entry">
+        <div class="ei">
+          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>Rà soát tờ khai thuế</b><small>Kiểm tra tờ khai năm trước để tìm khoản tiết kiệm bị bỏ sót và rủi ro bị kiểm toán. Được khấu trừ toàn bộ vào phí gói dịch vụ nếu ký trong vòng 60 ngày.</small></div><span class="p">$149</span></a>
+          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="REVIEW" hidden>Thanh toán trực tuyến</button>
+          <span class="test-note pay-ui pay-test" hidden>Chế độ thử nghiệm — không tính phí thật</span>
+        </div>
+        <div class="ei">
+          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b>Xem xét thông báo của IRS</b><small>Ý nghĩa của lá thư, cần gửi gì và hạn chót khi nào. Được khấu trừ toàn bộ vào phí tư vấn kiểm toán nếu ký trong vòng 60 ngày.</small></div><span class="p">$149</span></a>
+          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="NOTICE" hidden>Thanh toán trực tuyến</button>
+          <span class="test-note pay-ui pay-test" hidden>Chế độ thử nghiệm — không tính phí thật</span>
+        </div>
+      </div>
+      <div class="tiers">
+        <div class="tier rv">
+          <h3>Core</h3>
+          <p class="who">Thu nhập từ lương và đầu tư, một hộ gia đình.</p>
+          <div class="price"><small>từ </small>$950</div>
+          <p class="per">mỗi năm</p><p class="scope">Bao gồm một tờ khai cá nhân liên bang và một tờ khai cá nhân tiểu bang.</p>
+          <ul>
+            <li>Tờ khai thuế cá nhân liên bang và tiểu bang</li>
+            <li>Bản ghi nhớ hoạch định cuối năm</li>
+            <li>Kiểm tra khấu lưu thuế và thuế ước tính</li>
+            <li>Một cuộc gọi hoạch định</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-ghost" data-plan="core" data-svc="filing">Chọn gói Core</a>
+        </div>
+        <div class="tier rec rv">
+          <div class="tag">Khuyên dùng</div>
+          <h3>Wealth</h3>
+          <p class="who">Chủ doanh nghiệp, chủ cho thuê nhà, người nhận thù lao bằng cổ phiếu, nhà đầu tư có K-1.</p>
+          <div class="price"><small>từ </small>$2,800</div>
+          <p class="per">mỗi năm</p><p class="scope">Bao gồm một tờ khai cá nhân liên bang và một tờ khai cá nhân tiểu bang. Tờ khai doanh nghiệp, công ty hợp danh và quỹ tín thác được báo giá riêng.</p>
+          <ul>
+            <li>Mọi thứ trong gói Core</li>
+            <li>Kế hoạch thuế hằng năm bằng văn bản</li>
+            <li>Rà soát thuế đầu tư trước các giao dịch lớn</li>
+            <li>Cuộc gọi kiểm tra giữa năm</li>
+            <li>Bao gồm xem xét thông báo của IRS</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-primary" data-plan="wealth" data-svc="planning">Chọn gói Wealth</a>
+        </div>
+        <div class="tier rv">
+          <h3>Private Client</h3>
+          <p class="who">Nhiều pháp nhân, hoạch định di sản và quà tặng, tài sản ở nhiều quốc gia.</p>
+          <div class="price"><small>từ </small>$6,500</div>
+          <p class="per">mỗi năm</p><p class="scope">Bao gồm tờ khai cá nhân. Tờ khai doanh nghiệp, quỹ tín thác và thuế quà tặng được báo giá trong thư thỏa thuận dịch vụ (engagement letter).</p>
+          <ul>
+            <li>Mọi thứ trong gói Wealth</li>
+            <li>Kế hoạch thuế thừa kế và quà tặng, cập nhật hằng năm</li>
+            <li>Cuộc gọi hằng quý</li>
+            <li>Phối hợp với luật sư và cố vấn tài chính của Quý khách</li>
+            <li>Ưu tiên phản hồi, thường trong vòng một ngày làm việc</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-ghost" data-plan="private" data-svc="estate">Chọn gói Private Client</a>
+        </div>
+      </div>
+      <div class="loyal">
+        <div><b>Mức phí cho khách hàng cũ</b><span>Gia hạn trước ngày 31 tháng 1 và mức phí của Quý khách sẽ giữ nguyên như năm trước nếu Quý khách có cùng các tờ khai, pháp nhân và bất động sản như năm trước.</span></div>
+        <div><b>Gia hạn hằng năm</b><span>Gia hạn mỗi năm bằng một thư thỏa thuận dịch vụ mới. Chúng tôi sẽ liên hệ Quý khách trước khi năm dịch vụ kết thúc.</span></div>
+        <div><b>Hồ sơ của Quý khách được chuyển tiếp</b><span>Mỗi năm bắt đầu từ hồ sơ của năm trước, nên Quý khách chỉ cần gửi những gì đã thay đổi.</span></div>
+      </div>
+      <p class="fine">Giá niêm yết là mức phí khởi điểm. Mức phí cuối cùng tùy thuộc vào số lượng tờ khai tiểu bang, các bảng kê kinh doanh và cho thuê, số K-1s, các mẫu khai báo nước ngoài và các vấn đề từ năm trước, và được thỏa thuận bằng văn bản trước khi công việc bắt đầu. Mức phí đã công bố được giữ nguyên ít nhất 30 ngày sau bất kỳ thay đổi nào. Tư vấn kiểm toán của IRS, tờ khai doanh nghiệp, quỹ tín thác và thuế quà tặng, khai báo tài khoản nước ngoài, dịch vụ phi lợi nhuận, đăng ký pháp nhân và dịch vụ đại diện đăng ký được báo giá sau buổi tư vấn.</p>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>Quy trình làm việc</h2>
+        <p>Giấy tờ được tự động hóa, nên thời gian của Quý khách với CPA được dành cho việc tư vấn thực chất, qua điện thoại.</p>
+      </div>
+      <div class="steps">
+        <div class="step rv"><b>Trả lời một bảng câu hỏi ngắn</b><span>Hai phút, chưa cần tài liệu.</span><br><em>Tự động</em></div>
+        <div class="step rv"><b>Nhận danh sách tài liệu</b><span>Dựa trên câu trả lời, Quý khách sẽ thấy chính xác cần chuẩn bị những gì.</span><br><em>Tự động</em></div>
+        <div class="step rv"><b>Tư vấn qua điện thoại</b><span>Xác nhận thời gian gọi, sau đó trao đổi với CPA.</span><br><em>Với CPA</em></div>
+        <div class="step rv"><b>Thỏa thuận dịch vụ và thanh toán</b><span>Quý khách nhận thư thỏa thuận dịch vụ và hóa đơn qua email.<span class="pay-ui pay-flag" hidden> Hóa đơn có thể được thanh toán trực tuyến bằng thẻ.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inquiry">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>Yêu cầu tư vấn</h2>
+        <p>Hãy cho chúng tôi biết Quý khách cần gì. Quý khách sẽ nhận được danh sách tài liệu cần chuẩn bị ngay khi hoàn tất.</p>
+      </div>
+      <div class="inq">
+        <aside class="aside rv">
+          <h3>Các bước tiếp theo</h3>
+          <ol>
+            <li><span>Quý khách sẽ thấy danh sách tài liệu ngay khi gửi.</span></li>
+            <li><span>Chúng tôi sẽ gửi email để xác nhận thời gian gọi và gửi đường dẫn thanh toán.</span></li>
+            <li><span>Những lá thư có hạn phản hồi trong vòng 30 ngày sẽ được xem xét trước.</span></li>
+            <li><span>Phí tư vấn được khấu trừ toàn bộ nếu Quý khách ký trong vòng 60 ngày.</span></li>
+          </ol>
+          <p class="ph">Muốn liên hệ qua email? <a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></p>
+        </aside>
+        <firmkit-intake lang="vi" class="wiz" id="wiz" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-intake>
+      </div>
+    </div>
+  </section>
+
+  <section id="consult" class="consult">
+    <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V96L90 70L170 104L260 52L350 92L450 40L560 88L660 58L760 100L860 46L960 84L1060 60L1160 98L1260 54L1350 86L1440 66V160Z" fill="#0c2116"/></svg>
+    <div class="wrap">
+      <h2 class="h2" style="text-align:center">Tư vấn qua điện thoại với CPA</h2>
+      <p class="sub">Gửi yêu cầu và chúng tôi sẽ xác nhận thời gian gọi và gửi đường dẫn thanh toán. Phí tư vấn được khấu trừ toàn bộ vào phí dịch vụ nếu Quý khách ký trong vòng 60 ngày.</p>
+      <div class="calls">
+        <div class="call"><b>Cuộc gọi ngắn · 20 phút</b><div class="p">$90</div><p class="d">Một câu hỏi hoặc xem qua lần đầu một lá thư của IRS.</p><a class="btn btn-light" href="#inquiry" data-pay="call20" data-plan="call-20">Đặt 20 phút</a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL20" hidden>Thanh toán trực tuyến</button><span class="test-note pay-ui pay-test" hidden>Chế độ thử nghiệm — không tính phí thật</span></div>
+        <div class="call"><b>Tư vấn đầy đủ · 45 phút</b><div class="p">$180</div><p class="d">Hoạch định, thừa kế và quà tặng, hoặc chiến lược kiểm toán.</p><a class="btn btn-light" href="#inquiry" data-pay="call45" data-plan="call-45">Đặt 45 phút</a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL45" hidden>Thanh toán trực tuyến</button><span class="test-note pay-ui pay-test" hidden>Chế độ thử nghiệm — không tính phí thật</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><div class="bar"></div><h2>Hỏi &amp; Đáp (Q&amp;A)</h2></div>
+      <div class="faq">
+        <details><summary>Tôi có cần gửi tài liệu trước cuộc gọi không?</summary><p>Không. Quý khách chỉ cần để sẵn tài liệu khi gọi. Sau khi Quý khách ký thỏa thuận dịch vụ với chúng tôi, chúng tôi sẽ hướng dẫn cách chia sẻ tài liệu an toàn. Vui lòng không gửi tài liệu thuế hoặc số An sinh Xã hội (Social Security number) qua email.</p></details>
+        <details><summary>Tôi nhận được thư của IRS. Tôi nên làm gì trước tiên?</summary><p>Kiểm tra hạn phản hồi trên lá thư và đừng bỏ qua. Hãy gửi yêu cầu và chọn "Kiểm toán hoặc thông báo của IRS". Những lá thư có hạn chót trong vòng 30 ngày sẽ được đánh dấu để xem xét trước.</p></details>
+        <details><summary>Văn phòng có cung cấp tư vấn đầu tư không?</summary><p>Không. Chúng tôi tư vấn về kết quả thuế của các quyết định đầu tư. Chúng tôi không khuyến nghị chứng khoán hay quản lý tiền, và chúng tôi phối hợp cùng cố vấn tài chính của Quý khách.</p></details>
+        <details><summary>Văn phòng có phục vụ khách hàng ngoài Georgia không?</summary><p>Có. Buổi tư vấn diễn ra qua điện thoại và tài liệu được trao đổi trực tuyến.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactH">
+    <div class="wrap">
+      <h2 class="sr" id="contactH">Liên hệ</h2>
+      <div class="contact">
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div><h3>Email</h3><a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></div>
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></div><h3>Điện thoại</h3><a href="tel:+17703835455">(770) 383-5455</a><div style="font-size:.86em;opacity:.78;margin-top:2px">(hoan nghênh và ưu tiên nhắn tin)</div></div>
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Văn phòng</h3><a href="https://www.google.com/maps/search/?api=1&query=4550+N+Point+Pkwy+Suite+200+Alpharetta+GA+30022" target="_blank" rel="noopener">4550 N Point Pkwy, Suite 200<br>Alpharetta, GA 30022</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="news" id="newsletter">
+  <div class="wrap">
+    <div>
+      <h2>Bản tin hoạch định thuế</h2>
+      <p>Ý tưởng hoạch định và cập nhật từ IRS dành cho các hộ gia đình có thu nhập cao, vài lần mỗi năm. Không gửi thư rác.</p>
+    </div>
+    <div>
+      <firmkit-newsletter lang="vi" id="news" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-newsletter>
+      <div class="tiny">Hủy đăng ký chỉ với một cú nhấp từ bất kỳ email nào.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fb"><img src="/logo.png" alt="" width="113" height="120">Hansol CPA LLC · 한솔회계법인</div>
+      <small>Thông tin trên trang web này là thông tin chung và không phải là tư vấn thuế, pháp lý, kế toán hoặc đầu tư cho trường hợp của Quý khách. Việc liên hệ với chúng tôi hoặc thanh toán cho một buổi tư vấn không tạo ra quan hệ khách hàng; quan hệ này bắt đầu khi thư thỏa thuận dịch vụ được ký. Hansol CPA không cung cấp dịch vụ pháp lý hoặc dịch vụ tư vấn đầu tư.</small>
+    </div>
+    <div>© <span id="yr">2026</span> Hansol CPA LLC</div>
+    <p class="ai-note">Trang này được dịch với sự hỗ trợ của AI. Nếu có điều gì chưa rõ, trang tiếng Anh sẽ là bản chính thức, và chúng tôi sẵn lòng giải thích bằng tiếng Anh hoặc tiếng Hàn. <a href="/" hreflang="en" lang="en" data-lang="en">English</a></p>
+  </div>
+</footer>
+
+<dialog class="paydlg pay-ui" id="payDlg" aria-label="Thanh toán trực tuyến" hidden>
+  <form id="payForm" novalidate>
+    <h3 id="payDlgTitle">Thanh toán trực tuyến</h3>
+    <div class="item"><b id="payItem"></b><span class="amt" id="payAmt"></span></div>
+    <div class="field"><label for="p_name">Họ và tên</label><input id="p_name" autocomplete="name" maxlength="120"></div>
+    <div class="field"><label for="p_email">Email</label><input id="p_email" type="email" autocomplete="email" maxlength="200"></div>
+    <p class="secure">Quý khách sẽ được chuyển đến trang thanh toán bảo mật của Stripe. Thông tin thẻ được nhập tại đó, không phải trên trang web này.</p>
+    <span class="test-note pay-ui pay-test" hidden>Chế độ thử nghiệm — không tính phí thật</span>
+    <div class="err" id="payErr" role="alert"></div>
+    <div class="wnav"><button type="button" class="btn btn-ghost" id="payClose">Hủy</button><button type="submit" class="btn btn-primary" id="paySubmit">Tiếp tục thanh toán</button></div>
+  </form>
+</dialog>
+
+<script type="application/json" id="i18n">{"plan": "Gói {name}", "payFor": "Thanh toán trực tuyến: {item}", "items": {"REVIEW": "Rà soát tờ khai thuế", "NOTICE": "Xem xét thông báo của IRS", "CALL20": "Cuộc gọi ngắn · 20 phút", "CALL45": "Tư vấn đầy đủ · 45 phút"}, "inv": {"for": "Hóa đơn cho {name}", "yours": "Hóa đơn của Quý khách", "desc": "Mô tả", "amount": "Số tiền", "secure": "Quý khách sẽ được chuyển đến trang thanh toán bảo mật của Stripe. Thông tin thẻ được nhập tại đó, không phải trên trang web này.", "test": "Chế độ thử nghiệm — không tính phí thật", "pay": "Thanh toán hóa đơn"}, "pm": {"eName": "Vui lòng nhập họ tên.", "eEmail": "Vui lòng nhập địa chỉ email hợp lệ.", "rate": "Quá nhiều lần thử. Vui lòng thử lại sau một giờ hoặc gửi email đến contact@hansolcpa.com.", "fail": "Chúng tôi không thể mở trang thanh toán. Vui lòng thử lại, hoặc gửi email đến contact@hansolcpa.com.", "going": "Đang mở Stripe…", "loading": "Đang tải hóa đơn…", "unavailable": "Hiện không thể thanh toán trực tuyến. Vui lòng gửi email đến contact@hansolcpa.com và chúng tôi sẽ hỗ trợ Quý khách thanh toán.", "notFound": "Chúng tôi không tìm thấy hóa đơn này. Vui lòng kiểm tra đường dẫn trong email, hoặc gửi email đến contact@hansolcpa.com.", "paid": "Hóa đơn này đã được thanh toán. Xin cảm ơn Quý khách.", "void": "Hóa đơn này đã bị hủy. Nếu có thắc mắc, vui lòng gửi email đến contact@hansolcpa.com.", "processing": "Khoản thanh toán qua ngân hàng của Quý khách đang được xử lý. Quý khách không cần thanh toán lại.", "busy": "Một trang thanh toán trước đó cho hóa đơn này vẫn đang mở. Vui lòng hoàn tất tại đó, hoặc thử lại sau khoảng 30 phút."}}</script>
+<script>
+{
+  // Invoice link token. It arrives as /#pay=<token> (a fragment is never sent to a web server) or, in older emails,
+  // /?pay=<token>. It is taken out of the address FIRST, before anything else on the page runs (the widget scripts
+  // are deferred and run after this script), so it does not stay in the address bar, is not copied with the URL
+  // and is not passed on. It is kept for this browser tab only, so a reload still shows the invoice.
+  const payToken = (() => {
+    const RE = /^[A-Za-z0-9_-]{20,100}$/, KEY = "hansol-invoice-token";
+    let found = "", store = null;
+    try { store = window.sessionStorage; } catch (e) {}
+    try {
+      const u = new URL(location.href), m = /^#pay=([A-Za-z0-9_-]{20,100})$/.exec(u.hash), q = u.searchParams.get("pay") || "";
+      if (m) { found = m[1]; u.hash = ""; }
+      if (u.searchParams.has("pay")) { if (!found && RE.test(q)) found = q; u.searchParams.delete("pay"); if (u.hash === "#pay") u.hash = ""; }
+      if (u.href !== location.href) history.replaceState(null, "", u.href);
+    } catch (e) {}
+    try {
+      if (new URLSearchParams(location.search).get("paid") === "1") { if (store) store.removeItem(KEY); return ""; } // paid: nothing more to show
+      if (found && store) store.setItem(KEY, found);
+      if (!found && store) { const kept = store.getItem(KEY) || ""; if (RE.test(kept)) found = kept; }
+    } catch (e) {}
+    return RE.test(found) ? found : "";
+  })();
+  // Another invoice link opened in the same tab only changes the fragment, so the page is not loaded again and the
+  // code above does not run: reload, so the new token is taken out of the address and the new invoice is shown.
+  window.addEventListener("hashchange", () => { if (/^#pay=[A-Za-z0-9_-]{20,100}$/.test(location.hash)) location.reload(); });
+  const CONFIG = {
+    // Online payments (Stripe Checkout). The pay UI stays hidden unless GET /config says it is enabled.
+    payApi: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/pay",
+    // Stripe payment links. While empty, the booking buttons open the inquiry form instead.
+    pay: { call20: "", call45: "" }
+  };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const I = JSON.parse(document.getElementById("i18n").textContent);
+  const lang = document.documentElement.getAttribute("data-lang") || "en";
+  const wiz = document.getElementById("wiz");
+  const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
+  const setMenu = open => { mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
+  menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
+  mmenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
+  const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
+  wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
+
+  // Language menu: remember an explicit choice (the English page at / uses it), close on outside click or Escape.
+  const langMenu = document.getElementById("langMenu");
+  langMenu.addEventListener("toggle", () => { if (langMenu.open) setMenu(false); });
+  menuBtn.addEventListener("click", () => { langMenu.open = false; });
+  langMenu.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
+  document.addEventListener("click", e => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
+
+  // The name of the plan or paid item a button chose, shown above the form as "Selected: ...".
+  const planLabel = a => {
+    if (!a.dataset.plan) return null;
+    const tier = a.closest(".tier");
+    if (tier) return I.plan.replace("{name}", tier.querySelector("h3").textContent.trim());
+    const b = (a.closest(".call") || a).querySelector("b");
+    return b ? b.textContent.trim() : null;
+  };
+  // Service cards, plan buttons and booking buttons preselect the inquiry form.
+  document.querySelectorAll("[data-svc],[data-plan],[data-pay]").forEach(a => a.addEventListener("click", e => {
+    const link = CONFIG.pay[a.dataset.pay || ""];
+    if (link) { e.preventDefault(); location.href = link; return; }
+    if (wiz.select) wiz.select(a.dataset.svc || "", a.dataset.plan || "", planLabel(a));
+    else { if (a.dataset.svc) wiz.setAttribute("service", a.dataset.svc); if (a.dataset.plan) wiz.setAttribute("plan", a.dataset.plan); }
+    // On phones the form sits below the "What happens next" panel; go straight to the form.
+    if (a.getAttribute("href") === "#inquiry" && matchMedia("(max-width:860px)").matches) {
+      e.preventDefault(); wiz.scrollIntoView({ block: "start" });
+      try { history.replaceState(null, "", "#inquiry"); } catch (x) {}
+    }
+  }));
+
+  // ---- Online payment (Stripe Checkout) ----
+  // Feature flag: nothing below shows unless GET /config returns enabled:true. If the pay function is
+  // unreachable or returns anything else, the page stays exactly as it is without payments.
+  // The browser never decides an amount: the server prices fixed items and stores invoice amounts.
+  const PAY_ITEMS = {
+    REVIEW: { name: I.items.REVIEW, price: "149" },
+    NOTICE: { name: I.items.NOTICE, price: "149" },
+    CALL20: { name: I.items.CALL20, price: "90" },
+    CALL45: { name: I.items.CALL45, price: "180" }
+  };
+  const pm = k => esc(I.pm[k]);
+  // Each "Pay online" button says what it pays for.
+  document.querySelectorAll(".pay-btn[data-product]").forEach(b => {
+    const it = PAY_ITEMS[b.dataset.product];
+    if (it) b.setAttribute("aria-label", I.payFor.replace("{item}", it.name) + ", $" + it.price);
+  });
+  // The old payment service writes its emails in English or Korean.
+  const payLang = lang === "ko" ? "ko" : "en";
+  const dollars = c => "$" + Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + String(c % 100).padStart(2, "0");
+  const payCall = async (path, payload) => {
+    const ctl = "AbortController" in window ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), 10000) : 0;
+    try {
+      const init = payload ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) } : {};
+      if (ctl) init.signal = ctl.signal;
+      const r = await fetch(CONFIG.payApi + path, init);
+      const j = await r.json().catch(() => ({}));
+      return { status: r.status, data: j || {} };
+    } finally { clearTimeout(timer); }
+  };
+  const goStripe = url => { if (typeof url === "string" && url.indexOf("https://checkout.stripe.com/") === 0) { location.href = url; return true; } return false; };
+  const params = new URLSearchParams(location.search);
+  const INV_STATES = ["paid", "void", "processing"];
+
+  // Return from Stripe. The URL alone proves nothing, so this only tells the visitor what to expect;
+  // the payment itself is recorded by the Stripe webhook on the server. Shown only when payments are enabled.
+  const paidFlag = params.get("paid");
+  if (paidFlag === "1" || paidFlag === "0") {
+    try { history.replaceState(null, "", location.pathname + (location.hash.indexOf("#pay=") === 0 ? "" : location.hash)); } catch (e) {}
+  }
+  const showReturn = () => {
+    if (paidFlag !== "1" && paidFlag !== "0") return;
+    const el = document.getElementById(paidFlag === "1" ? "paid" : "payCancelled");
+    el.hidden = false;
+    el.scrollIntoView({ block: "center" });
+  };
+
+  // Fixed-price items: a small dialog for name and email, then Stripe Checkout.
+  const dlg = document.getElementById("payDlg"), payForm = document.getElementById("payForm");
+  const payErr = document.getElementById("payErr"), paySubmit = document.getElementById("paySubmit");
+  const canDialog = !!dlg && typeof dlg.showModal === "function";
+  let payProduct = "", payOpener = null;
+  const closeDlg = () => { if (dlg.open) dlg.close(); };
+  if (canDialog) {
+    dlg.addEventListener("close", () => { dlg.hidden = true; if (payOpener) payOpener.focus(); });
+    dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); }); // click on the backdrop
+    dlg.addEventListener("keydown", e => { // keep Tab inside the dialog; Esc is handled by the browser
+      if (e.key !== "Tab") return;
+      const f = [...dlg.querySelectorAll("input,button")].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    document.getElementById("payClose").onclick = closeDlg;
+    document.querySelectorAll(".pay-btn[data-product]").forEach(b => b.addEventListener("click", () => {
+      const it = PAY_ITEMS[b.dataset.product]; if (!it) return;
+      payProduct = b.dataset.product; payOpener = b;
+      document.getElementById("payItem").textContent = it.name;
+      document.getElementById("payAmt").textContent = "$" + it.price;
+      const n = document.getElementById("p_name"), m = document.getElementById("p_email");
+      if (!n.value && st.name) n.value = st.name;
+      if (!m.value && st.email) m.value = st.email;
+      payErr.innerHTML = ""; paySubmit.disabled = false;
+      dlg.hidden = false; dlg.showModal();
+      (n.value ? m.value ? paySubmit : m : n).focus();
+    }));
+    payForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (paySubmit.disabled) return;
+      const name = document.getElementById("p_name").value.trim(), email = document.getElementById("p_email").value.trim();
+      if (name.length < 2) { payErr.innerHTML = pm("eName"); document.getElementById("p_name").focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { payErr.innerHTML = pm("eEmail"); document.getElementById("p_email").focus(); return; }
+      paySubmit.disabled = true; payErr.innerHTML = pm("going");
+      let res = null;
+      try { res = await payCall("/checkout", { product: payProduct, name, email, lang: payLang }); } catch (err) {}
+      if (res && res.status === 200 && goStripe(res.data.url)) return; // leave the button disabled while the browser navigates
+      payErr.innerHTML = pm(res && res.status === 429 ? "rate" : "fail");
+      paySubmit.disabled = false;
+    });
+  }
+
+  // Invoice pay view. The link is /#pay=<token> (older emails: /?pay=<token>#pay); payToken was taken out of the
+  // address at the top of this script.
+  const payBox = document.getElementById("payBox"), paySec = document.getElementById("pay");
+  async function showInvoice(enabled) {
+    paySec.hidden = false;
+    if (!enabled) { payBox.innerHTML = `<p>${pm("unavailable")}</p>`; return; }
+    payBox.innerHTML = `<p>${pm("loading")}</p>`;
+    let res = null;
+    try { res = await payCall("/invoice", { token: payToken }); } catch (e) {} // POST: the token stays out of request logs
+    if (!res || (res.status !== 200 && res.status !== 404 && res.status !== 429)) { payBox.innerHTML = `<p>${pm("unavailable")}</p>`; return; }
+    if (res.status === 429) { payBox.innerHTML = `<p>${pm("rate")}</p>`; return; }
+    const inv = res.data && res.data.invoice;
+    if (res.status === 404 || !inv) { payBox.innerHTML = `<p>${pm("notFound")}</p>`; return; }
+    const amt = Number.isInteger(inv.amount_cents) ? dollars(inv.amount_cents) : "";
+    const who = inv.first_name ? esc(I.inv.for.replace("{name}", inv.first_name)) : esc(I.inv.yours);
+    const status = INV_STATES.includes(inv.status) ? `<p><b>${pm(inv.status)}</b></p>` : "";
+    payBox.innerHTML = `<h2>${who}</h2>
+      <dl><dt>${esc(I.inv.desc)}</dt><dd>${esc(inv.description)}</dd><dt>${esc(I.inv.amount)}</dt><dd>${esc(amt)}</dd></dl>
+      ${status}
+      ${inv.status === "open" ? `<p class="secure">${esc(I.inv.secure)}</p>
+        <span class="test-note pay-ui pay-test" hidden>${esc(I.inv.test)}</span>
+        <div class="err" id="invErr" role="alert"></div>
+        <button type="button" class="btn btn-primary" id="invPay">${esc(I.inv.pay)}</button>` : ""}`;
+    if (payConfig && payConfig.mode === "test") payBox.querySelectorAll(".pay-test").forEach(x => { x.hidden = false; });
+    const btn = document.getElementById("invPay");
+    if (btn) btn.onclick = async () => {
+      const err = document.getElementById("invErr");
+      btn.disabled = true; err.innerHTML = pm("going");
+      let r = null;
+      try { r = await payCall("/invoice-checkout", { token: payToken, lang: payLang }); } catch (e) {}
+      if (r && r.status === 200 && goStripe(r.data.url)) return;
+      if (r && r.status === 409 && INV_STATES.includes(r.data.error)) { showInvoice(true); return; } // paid, void or processing meanwhile
+      err.innerHTML = pm(r && r.status === 429 ? "rate" : r && r.status === 409 && r.data.error === "busy" ? "busy" : "fail");
+      btn.disabled = false;
+    };
+  }
+
+  let payConfig = null;
+  (async () => {
+    try {
+      const r = await payCall("/config");
+      if (r.status === 200 && r.data && r.data.enabled === true) payConfig = r.data;
+    } catch (e) {}
+    if (payConfig) {
+      document.querySelectorAll(".pay-flag").forEach(x => { x.hidden = false; });
+      showReturn();
+      if (canDialog) document.querySelectorAll(".pay-btn[data-product]").forEach(b => { b.hidden = false; });
+      if (payConfig.mode === "test" && canDialog) document.querySelectorAll(".pay-test").forEach(x => { x.hidden = false; });
+    }
+    if (payToken) {
+      await showInvoice(!!payConfig);
+      paySec.scrollIntoView({ block: "start" });
+    }
+  })();
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" });
+    rv.forEach(el => io.observe(el));
+  } else rv.forEach(el => el.classList.add("in"));
+}
+</script>
+</body>
+</html>

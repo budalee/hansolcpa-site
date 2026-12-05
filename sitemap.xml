@@ -1,7 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hansolcpa.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+  </url>
+  <url>
+    <loc>https://hansolcpa.com/ko/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+  </url>
+  <url>
+    <loc>https://hansolcpa.com/es/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+  </url>
+  <url>
+    <loc>https://hansolcpa.com/zh/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+  </url>
+  <url>
+    <loc>https://hansolcpa.com/tl/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+  </url>
+  <url>
+    <loc>https://hansolcpa.com/vi/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+  </url>
+  <url>
+    <loc>https://hansolcpa.com/ar/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+  </url>
+  <url>
+    <loc>https://hansolcpa.com/fr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+  </url>
+  <url>
+    <loc>https://hansolcpa.com/pt/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+  </url>
+  <url>
+    <loc>https://hansolcpa.com/hi/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hansolcpa.com/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
   </url>
 </urlset>

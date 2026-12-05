@@ -1,24 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" dir="ltr" data-lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hansol CPA | 한솔회계법인 — Tax Planning by a Former IRS Revenue Agent</title>
-<meta name="description" content="Hansol CPA LLC (한솔회계법인), Alpharetta, Georgia. Tax planning for high-net-worth individuals, inheritance and gift tax planning, investment tax consulting, IRS audit advisory, nonprofit and tax-exempt services, and business entity registration by a CPA and former IRS Revenue Agent. 한국어 상담 가능.">
+<script>
+(function () {
+  // The English page at / is the default. A visitor whose saved choice is another language, or (with no saved choice)
+  // whose system language is Korean, is sent to that language's page. Query and fragment (invoice links) are kept.
+  if (document.documentElement.getAttribute("data-lang") !== "en" || location.pathname !== "/") return;
+  var saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
+  var want = saved || (/^ko\b/i.test(navigator.language || "") ? "ko" : "en");
+  if (want !== "en" && /^(es|zh|tl|vi|ar|fr|ko|pt|hi)$/.test(want)) location.replace("/" + want + "/" + location.search + location.hash);
+})();
+</script>
+<title>Hansol CPA — Planification fiscale par un CPA et ancien IRS Revenue Agent</title>
+<meta name="description" content="Hansol CPA LLC, Alpharetta, Géorgie. Planification fiscale pour les particuliers fortunés, planification des impôts sur les successions et les donations, conseil fiscal en matière d'investissement, accompagnement lors des contrôles de l'IRS, services aux organismes à but non lucratif et exonérés d'impôt, et immatriculation d'entreprises, par un CPA et ancien IRS Revenue Agent (vérificateur fiscal de l'IRS).">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="canonical" href="https://hansolcpa.com/">
+<link rel="canonical" href="https://hansolcpa.com/fr/">
+<link rel="alternate" hreflang="en" href="https://hansolcpa.com/">
+<link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/">
+<link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/">
+<link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/">
+<link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/">
+<link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/">
+<link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/">
+<link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/">
+<link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/">
 <meta name="theme-color" content="#12301f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hansol CPA">
-<meta property="og:url" content="https://hansolcpa.com/">
-<meta property="og:title" content="Hansol CPA | 한솔회계법인 — Tax Planning by a Former IRS Revenue Agent">
-<meta property="og:description" content="Tax planning, inheritance and gift tax, investment tax and IRS audit advisory by a CPA and former IRS Revenue Agent in Alpharetta, Georgia. 한국어 상담 가능.">
+<meta property="og:url" content="https://hansolcpa.com/fr/">
+<meta property="og:title" content="Hansol CPA — Planification fiscale par un CPA et ancien IRS Revenue Agent">
+<meta property="og:description" content="Planification fiscale, impôts sur les successions et les donations, fiscalité des investissements et accompagnement lors des contrôles de l'IRS, par un CPA et ancien IRS Revenue Agent à Alpharetta, en Géorgie.">
 <meta property="og:image" content="https://hansolcpa.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hansol CPA, Alpharetta, Georgia">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image:alt" content="Hansol CPA, Alpharetta, Géorgie">
+<meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"Hansol CPA LLC","alternateName":"한솔회계법인","url":"https://hansolcpa.com/","logo":"https://hansolcpa.com/favicon.png","image":"https://hansolcpa.com/og.png","description":"Tax planning, inheritance and gift tax, investment tax, IRS audit advisory, nonprofit and entity setup services by a CPA and former IRS Revenue Agent. Consultation in English and Korean.","email":"contact@hansolcpa.com","telephone":"+1-770-383-5455","address":{"@type":"PostalAddress","streetAddress":"4550 N Point Pkwy, Suite 200","addressLocality":"Alpharetta","addressRegion":"GA","postalCode":"30022","addressCountry":"US"},"areaServed":"US","availableLanguage":["English","Korean"]}</script>
 <!-- Inquiry form and newsletter signup are FirmKit products (Hansol CPA is tenant #1). Payments below stay on Hansol's own pay function. -->
@@ -42,8 +62,6 @@
   a{color:inherit;text-decoration:none}
   button{font-family:inherit}
   .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  .en,.ko{display:none}
-  body.lang-en .en,body.lang-ko .ko{display:revert}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   em.it{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;color:var(--gold2)}
   .cpa{color:#8fdc6b}
@@ -58,16 +76,29 @@
   nav ul{display:flex;gap:22px;list-style:none;align-items:center}
   nav a{font-size:15px;font-weight:500;color:#3d463f}
   nav a:hover{color:var(--g2)}
-  .lang-btn{white-space:nowrap;border:1px solid var(--g2);color:var(--g2);background:none;border-radius:20px;padding:6px 14px;font-weight:600;font-size:13px;cursor:pointer;min-height:34px}
-  .lang-btn:hover{background:var(--g2);color:#fff}
+  a[href^="tel:"],a[href^="mailto:"]{unicode-bidi:isolate;direction:ltr}
+  .ai-note{margin-top:8px;font-size:12.5px;opacity:.85}
+  .lang-li{position:relative}
+  .langmenu summary{list-style:none;display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--g2);color:var(--g2);border-radius:20px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer;min-height:36px}
+  .langmenu summary::-webkit-details-marker{display:none}
+  .langmenu summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
+  .langmenu[open] summary,.langmenu summary:hover{background:var(--g2);color:#fff}
+  .lm-code{display:none}
+  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
+  [dir=rtl] nav ul.lm-list{right:auto;left:0}
+  .lm-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15.5px;color:#26302a}
+  .lm-list a:hover{background:#f1f5f1;color:var(--g2)}
+  .lm-list a[aria-current]{background:#eaf1ea;font-weight:700}
+  @media(max-width:640px){.lm-name{display:none}.lm-code{display:inline}.langmenu summary{padding:6px 10px;gap:5px}}
   nav a.nav-cta{background:var(--f8);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px}
   nav a.nav-cta:hover{background:var(--g3)}
-  @media(max-width:900px){nav li.hide-m{display:none}}
+  @media(max-width:1180px){nav li.hide-m{display:none}}
   .menu-li{display:none}.menu-btn{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
   .menu-btn svg{width:22px;height:22px;stroke:var(--f8);stroke-width:2;stroke-linecap:round;fill:none}
   .mmenu{border-top:1px solid var(--line);background:#fff;padding:6px 20px 12px}.mmenu a{display:block;padding:12px 4px;font-weight:600;color:var(--f8);border-bottom:1px solid var(--line)}.mmenu a:last-child{border-bottom:0}
-  @media(max-width:900px){.menu-li{display:block}}@media(min-width:901px){.mmenu{display:none}}
-  @media(max-width:420px){.brand b{font-size:14px;letter-spacing:.5px}.brand img{height:34px}.brand{gap:7px}nav ul{gap:6px}.lang-btn{padding:5px 9px;font-size:12px;min-height:32px}.menu-btn{width:34px;height:34px}nav a.nav-cta{padding:8px 11px;font-size:13px}}
+  @media(max-width:1180px){.menu-li{display:block}}@media(min-width:1181px){.mmenu{display:none}}
+  .mmenu a.mm-cta{background:var(--f8);color:#fff;border-radius:10px;text-align:center;margin:10px 0;border-bottom:0}
+  @media(max-width:420px){.brand b{font-size:14px;letter-spacing:.5px}.brand img{height:34px}.brand{gap:7px}nav ul{gap:6px}.menu-btn{width:34px;height:34px}nav a.nav-cta{padding:8px 11px;font-size:13px}}
   @media(max-width:374px){.brand div{display:none}}
   @media(max-width:420px){.brand span{display:none}.brand b{font-size:16px}}
 
@@ -312,35 +343,36 @@
   @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card:hover,.tile:hover{transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
-<body class="lang-en">
+<body class="lang-fr">
 
 <header>
   <div class="wrap nav">
     <a href="#top" class="brand">
-      <img src="/logo.png" alt="Hansol CPA logo" id="brandLogo" width="113" height="120">
+      <img src="/logo.png" alt="Logo de Hansol CPA" id="brandLogo" width="113" height="120">
       <div><b>HANSOL CPA</b><span>한솔회계법인</span></div>
     </a>
-    <nav>
+    <nav aria-label="Menu principal">
       <ul>
-        <li class="hide-m"><a href="#services"><span class="en">Services</span><span class="ko">업무 분야</span></a></li>
-        <li class="hide-m"><a href="#korea"><span class="en">U.S.–Korea</span><span class="ko">한미 세무</span></a></li>
-        <li class="hide-m"><a href="#pricing"><span class="en">Pricing</span><span class="ko">요금</span></a></li>
-        <li class="hide-m"><a href="#process"><span class="en">How It Works</span><span class="ko">진행 절차</span></a></li>
-        <li class="hide-m"><a href="#about"><span class="en">About</span><span class="ko">소개</span></a></li>
-        <li class="hide-m"><a href="/portal/"><span class="en">Client Login</span><span class="ko">고객 로그인</span></a></li>
-        <li><button class="lang-btn" id="langBtn" aria-label="Switch language">한국어</button></li>
+        <li class="hide-m"><a href="#about">À propos</a></li>
+        <li class="hide-m"><a href="#services">Services</a></li>
+        <li class="hide-m"><a href="#intl">À l'international</a></li>
+        <li class="hide-m"><a href="#pricing">Tarifs</a></li>
+        <li class="hide-m"><a href="#process">Déroulement</a></li>
+        <li class="hide-m"><a href="/portal/">Espace client</a></li>
+        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">Français</span><span class="lm-code" aria-hidden="true">FR</span></summary><ul class="lm-list"><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" aria-current="true">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
         <li class="menu-li"><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></li>
-        <li><a class="nav-cta" href="#inquiry"><span class="en">Inquiry</span><span class="ko">문의하기</span></a></li>
+        <li class="hide-m"><a class="nav-cta" href="#inquiry">Nous contacter</a></li>
       </ul>
     </nav>
   </div>
   <div class="mmenu" id="mmenu" hidden>
-    <a href="#services"><span class="en">Services</span><span class="ko">업무 분야</span></a>
-    <a href="#korea"><span class="en">U.S.–Korea</span><span class="ko">한미 세무</span></a>
-    <a href="#pricing"><span class="en">Pricing</span><span class="ko">요금</span></a>
-    <a href="#process"><span class="en">How It Works</span><span class="ko">진행 절차</span></a>
-    <a href="#about"><span class="en">About</span><span class="ko">소개</span></a>
-    <a href="/portal/"><span class="en">Client Login: upload documents</span><span class="ko">고객 로그인: 서류 올리기</span></a>
+    <a href="#about">À propos</a>
+    <a href="#services">Services</a>
+    <a href="#intl">À l'international</a>
+    <a href="#pricing">Tarifs</a>
+    <a href="#process">Déroulement</a>
+    <a class="mm-cta" href="#inquiry">Nous contacter</a>
+    <a href="/portal/">Espace client : envoi de documents</a>
   </div>
 </header>
 
@@ -348,8 +380,8 @@
   <section id="paid" class="pay-sec pay-ui" hidden>
     <div class="wrap">
       <div class="paybox" role="status">
-        <h2><span class="en">Thank you.</span><span class="ko">감사합니다.</span></h2>
-        <p><span class="en">We will email you as soon as your payment is confirmed.</span><span class="ko">결제가 확인되는 대로 이메일로 알려 드리겠습니다.</span></p>
+        <h2>Merci.</h2>
+        <p>Nous vous enverrons un e-mail dès que votre paiement sera confirmé.</p>
       </div>
     </div>
   </section>
@@ -360,35 +392,34 @@
     <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3d892" stop-opacity=".95"/><stop offset=".45" stop-color="#c9a24a" stop-opacity=".35"/><stop offset="1" stop-color="#c9a24a" stop-opacity="0"/></radialGradient><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b45"/><stop offset="1" stop-color="#1a4129"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a2e"/><stop offset="1" stop-color="#12301f"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14341f"/><stop offset="1" stop-color="#0c2116"/></linearGradient></defs><g fill="none" stroke="#e3c57a" stroke-opacity=".08"><path d="M0 120 C300 70 520 180 820 130 S1240 80 1440 140"/><path d="M0 175 C300 125 520 235 820 185 S1240 135 1440 195"/><path d="M0 230 C300 180 520 290 820 240 S1240 190 1440 250"/><path d="M0 285 C300 235 520 345 820 295 S1240 245 1440 305"/><path d="M0 340 C300 290 520 400 820 350 S1240 300 1440 360"/><path d="M0 395 C300 345 520 455 820 405 S1240 355 1440 415"/><path d="M0 450 C300 400 520 510 820 460 S1240 410 1440 470"/><path d="M0 505 C300 455 520 565 820 515 S1240 465 1440 525"/><path d="M0 560 C300 510 520 620 820 570 S1240 520 1440 580"/></g><circle cx="930" cy="250" r="280" fill="url(#sun)"/><circle cx="930" cy="250" r="56" fill="#f1d58e" opacity=".8"/><path d="M0 900 L0 600 L120 579 L240 604 L360 590 L480 608 L600 610 L720 565 L840 561 L960 627 L1080 581 L1200 579 L1320 640 L1440 598 L1440 900Z" fill="url(#r1)"/><path d="M500 560L513 602H487Z" fill="#2a5e3d"/><path d="M500 573L519 610H481Z" fill="#2a5e3d"/><path d="M500 585L525 617H475Z" fill="#2a5e3d"/><path d="M531 556L545 602H517Z" fill="#2a5e3d"/><path d="M531 569L552 610H510Z" fill="#2a5e3d"/><path d="M531 583L558 617H504Z" fill="#2a5e3d"/><path d="M564 566L575 605H552Z" fill="#2a5e3d"/><path d="M564 578L581 612H546Z" fill="#2a5e3d"/><path d="M564 589L586 618H541Z" fill="#2a5e3d"/><path d="M604 539L622 597H586Z" fill="#2a5e3d"/><path d="M604 556L630 608H578Z" fill="#2a5e3d"/><path d="M604 573L638 617H570Z" fill="#2a5e3d"/><path d="M657 524L674 578H641Z" fill="#2a5e3d"/><path d="M657 540L682 589H633Z" fill="#2a5e3d"/><path d="M657 556L690 597H625Z" fill="#2a5e3d"/><path d="M692 518L707 567H677Z" fill="#2a5e3d"/><path d="M692 532L714 576H670Z" fill="#2a5e3d"/><path d="M692 547L721 584H663Z" fill="#2a5e3d"/><path d="M729 519L741 559H716Z" fill="#2a5e3d"/><path d="M729 530L747 567H710Z" fill="#2a5e3d"/><path d="M729 542L753 573H705Z" fill="#2a5e3d"/><path d="M760 516L773 558H747Z" fill="#2a5e3d"/><path d="M760 528L778 566H741Z" fill="#2a5e3d"/><path d="M760 541L784 572H735Z" fill="#2a5e3d"/><path d="M817 495L835 551H800Z" fill="#2a5e3d"/><path d="M817 511L842 562H792Z" fill="#2a5e3d"/><path d="M817 528L850 570H784Z" fill="#2a5e3d"/><path d="M871 512L888 567H854Z" fill="#2a5e3d"/><path d="M871 528L896 578H846Z" fill="#2a5e3d"/><path d="M871 544L903 586H838Z" fill="#2a5e3d"/><path d="M905 546L918 590H891Z" fill="#2a5e3d"/><path d="M905 559L924 598H885Z" fill="#2a5e3d"/><path d="M905 572L930 605H879Z" fill="#2a5e3d"/><path d="M952 559L969 613H936Z" fill="#2a5e3d"/><path d="M952 575L977 623H928Z" fill="#2a5e3d"/><path d="M952 590L984 631H921Z" fill="#2a5e3d"/><path d="M1007 540L1025 598H990Z" fill="#2a5e3d"/><path d="M1007 557L1033 608H982Z" fill="#2a5e3d"/><path d="M1007 574L1041 617H974Z" fill="#2a5e3d"/><path d="M1038 537L1054 588H1022Z" fill="#2a5e3d"/><path d="M1038 552L1061 598H1015Z" fill="#2a5e3d"/><path d="M1038 567L1068 605H1008Z" fill="#2a5e3d"/><path d="M1087 524L1102 572H1072Z" fill="#2a5e3d"/><path d="M1087 538L1109 581H1065Z" fill="#2a5e3d"/><path d="M1087 552L1116 589H1058Z" fill="#2a5e3d"/><path d="M1120 524L1135 572H1106Z" fill="#2a5e3d"/><path d="M1120 538L1142 581H1099Z" fill="#2a5e3d"/><path d="M1120 552L1149 588H1092Z" fill="#2a5e3d"/><path d="M1151 509L1169 568H1133Z" fill="#2a5e3d"/><path d="M1151 526L1177 579H1125Z" fill="#2a5e3d"/><path d="M1151 544L1185 588H1116Z" fill="#2a5e3d"/><path d="M1206 524L1222 573H1191Z" fill="#2a5e3d"/><path d="M1206 538L1229 583H1184Z" fill="#2a5e3d"/><path d="M1206 553L1236 590H1177Z" fill="#2a5e3d"/><path d="M1244 531L1262 589H1226Z" fill="#2a5e3d"/><path d="M1244 548L1270 600H1218Z" fill="#2a5e3d"/><path d="M1244 565L1278 609H1209Z" fill="#2a5e3d"/><path d="M1290 555L1307 613H1272Z" fill="#2a5e3d"/><path d="M1290 572L1315 624H1264Z" fill="#2a5e3d"/><path d="M1290 589L1324 632H1256Z" fill="#2a5e3d"/><path d="M1345 574L1360 623H1330Z" fill="#2a5e3d"/><path d="M1345 588L1366 632H1323Z" fill="#2a5e3d"/><path d="M1345 603L1373 639H1316Z" fill="#2a5e3d"/><path d="M1385 557L1401 608H1370Z" fill="#2a5e3d"/><path d="M1385 572L1408 617H1363Z" fill="#2a5e3d"/><path d="M1385 587L1415 625H1356Z" fill="#2a5e3d"/><path d="M1427 556L1439 597H1414Z" fill="#2a5e3d"/><path d="M1427 568L1445 604H1409Z" fill="#2a5e3d"/><path d="M1427 580L1451 610H1403Z" fill="#2a5e3d"/><path d="M0 900 L0 690 L120 699 L240 707 L360 711 L480 721 L600 707 L720 720 L840 657 L960 688 L1080 721 L1200 700 L1320 718 L1440 663 L1440 900Z" fill="url(#r2)"/><path d="M500 626L523 702H477Z" fill="#173e27"/><path d="M500 648L534 716H466Z" fill="#173e27"/><path d="M500 670L544 727H456Z" fill="#173e27"/><path d="M568 631L588 697H548Z" fill="#173e27"/><path d="M568 651L597 709H539Z" fill="#173e27"/><path d="M568 670L607 719H530Z" fill="#173e27"/><path d="M614 650L629 700H598Z" fill="#173e27"/><path d="M614 664L636 709H591Z" fill="#173e27"/><path d="M614 679L643 716H584Z" fill="#173e27"/><path d="M675 636L695 701H655Z" fill="#173e27"/><path d="M675 655L704 713H646Z" fill="#173e27"/><path d="M675 674L713 723H637Z" fill="#173e27"/><path d="M741 634L760 696H722Z" fill="#173e27"/><path d="M741 652L769 708H713Z" fill="#173e27"/><path d="M741 670L777 717H705Z" fill="#173e27"/><path d="M807 604L825 663H789Z" fill="#173e27"/><path d="M807 621L833 674H781Z" fill="#173e27"/><path d="M807 638L841 682H773Z" fill="#173e27"/><path d="M874 576L897 649H852Z" fill="#173e27"/><path d="M874 598L907 663H842Z" fill="#173e27"/><path d="M874 619L917 674H831Z" fill="#173e27"/><path d="M926 597L947 665H905Z" fill="#173e27"/><path d="M926 617L956 677H896Z" fill="#173e27"/><path d="M926 637L965 687H887Z" fill="#173e27"/><path d="M988 629L1006 685H971Z" fill="#173e27"/><path d="M988 645L1014 695H963Z" fill="#173e27"/><path d="M988 662L1021 704H956Z" fill="#173e27"/><path d="M1046 619L1069 694H1022Z" fill="#173e27"/><path d="M1046 641L1080 708H1012Z" fill="#173e27"/><path d="M1046 663L1090 719H1001Z" fill="#173e27"/><path d="M1091 626L1115 702H1068Z" fill="#173e27"/><path d="M1091 648L1125 716H1057Z" fill="#173e27"/><path d="M1091 671L1136 727H1047Z" fill="#173e27"/><path d="M1154 614L1178 691H1130Z" fill="#173e27"/><path d="M1154 636L1188 705H1119Z" fill="#173e27"/><path d="M1154 659L1199 716H1109Z" fill="#173e27"/><path d="M1202 638L1219 691H1186Z" fill="#173e27"/><path d="M1202 654L1226 701H1179Z" fill="#173e27"/><path d="M1202 669L1233 709H1171Z" fill="#173e27"/><path d="M1270 618L1293 693H1246Z" fill="#173e27"/><path d="M1270 640L1304 708H1236Z" fill="#173e27"/><path d="M1270 662L1314 719H1225Z" fill="#173e27"/><path d="M1323 654L1339 707H1306Z" fill="#173e27"/><path d="M1323 670L1346 717H1299Z" fill="#173e27"/><path d="M1323 685L1354 725H1291Z" fill="#173e27"/><path d="M1365 612L1387 682H1344Z" fill="#173e27"/><path d="M1365 632L1397 695H1334Z" fill="#173e27"/><path d="M1365 653L1407 705H1324Z" fill="#173e27"/><path d="M1412 577L1437 657H1387Z" fill="#173e27"/><path d="M1412 600L1448 672H1376Z" fill="#173e27"/><path d="M1412 624L1459 684H1365Z" fill="#173e27"/><path d="M0 900 L0 790 L120 788 L240 784 L360 772 L480 808 L600 765 L720 790 L840 810 L960 769 L1080 793 L1200 796 L1320 767 L1440 784 L1440 900Z" fill="url(#r3)"/><path d="M380 671L407 757H353Z" fill="#0e2618"/><path d="M380 696L419 773H341Z" fill="#0e2618"/><path d="M380 722L431 786H329Z" fill="#0e2618"/><path d="M443 690L470 776H416Z" fill="#0e2618"/><path d="M443 715L482 792H404Z" fill="#0e2618"/><path d="M443 741L494 805H392Z" fill="#0e2618"/><path d="M495 683L525 779H466Z" fill="#0e2618"/><path d="M495 711L538 797H452Z" fill="#0e2618"/><path d="M495 739L552 811H439Z" fill="#0e2618"/><path d="M577 662L605 752H550Z" fill="#0e2618"/><path d="M577 688L618 768H537Z" fill="#0e2618"/><path d="M577 715L630 781H525Z" fill="#0e2618"/><path d="M627 667L653 751H601Z" fill="#0e2618"/><path d="M627 692L665 767H590Z" fill="#0e2618"/><path d="M627 716L677 779H578Z" fill="#0e2618"/><path d="M685 693L708 767H663Z" fill="#0e2618"/><path d="M685 715L718 780H653Z" fill="#0e2618"/><path d="M685 736L728 791H642Z" fill="#0e2618"/><path d="M774 669L806 773H742Z" fill="#0e2618"/><path d="M774 700L820 792H728Z" fill="#0e2618"/><path d="M774 730L835 807H713Z" fill="#0e2618"/><path d="M818 684L848 782H788Z" fill="#0e2618"/><path d="M818 713L862 800H774Z" fill="#0e2618"/><path d="M818 741L876 814H761Z" fill="#0e2618"/><path d="M890 696L914 775H866Z" fill="#0e2618"/><path d="M890 719L925 789H855Z" fill="#0e2618"/><path d="M890 742L936 801H844Z" fill="#0e2618"/><path d="M946 661L974 752H918Z" fill="#0e2618"/><path d="M946 688L986 769H905Z" fill="#0e2618"/><path d="M946 714L999 782H893Z" fill="#0e2618"/><path d="M1010 666L1038 757H982Z" fill="#0e2618"/><path d="M1010 693L1051 774H969Z" fill="#0e2618"/><path d="M1010 719L1063 787H957Z" fill="#0e2618"/><path d="M1085 710L1106 778H1063Z" fill="#0e2618"/><path d="M1085 730L1115 791H1054Z" fill="#0e2618"/><path d="M1085 750L1125 801H1044Z" fill="#0e2618"/><path d="M1164 666L1196 769H1132Z" fill="#0e2618"/><path d="M1164 696L1210 788H1118Z" fill="#0e2618"/><path d="M1164 726L1225 803H1104Z" fill="#0e2618"/><path d="M1254 674L1281 762H1227Z" fill="#0e2618"/><path d="M1254 700L1293 778H1214Z" fill="#0e2618"/><path d="M1254 725L1305 791H1202Z" fill="#0e2618"/><path d="M1298 696L1317 759H1278Z" fill="#0e2618"/><path d="M1298 715L1326 771H1270Z" fill="#0e2618"/><path d="M1298 733L1335 780H1261Z" fill="#0e2618"/><path d="M1346 644L1378 745H1315Z" fill="#0e2618"/><path d="M1346 674L1392 764H1301Z" fill="#0e2618"/><path d="M1346 703L1406 779H1287Z" fill="#0e2618"/><path d="M1403 683L1427 761H1379Z" fill="#0e2618"/><path d="M1403 706L1438 775H1368Z" fill="#0e2618"/><path d="M1403 729L1449 787H1357Z" fill="#0e2618"/></svg>
     <div class="wrap hero-grid">
       <div class="rv">
-        <div class="badge"><span class="en">CPA · Former IRS Revenue Agent</span><span class="ko">미국 공인회계사 · 전(前) IRS Revenue Agent(세무조사관)</span></div>
-        <h1><span class="en">Tax planning from a <span class="cpa">Certified Public Accountant (CPA)</span> and former IRS Revenue Agent who knows <em class="it">both sides</em>: clients and government.</span><span class="ko">고객과 정부, <span class="hl">양쪽을 모두 아는</span> <span class="cpa">공인회계사</span>이자 전 IRS Revenue Agent가 절세 플랜을 설계합니다</span></h1>
+        <div class="badge">CPA · Ancien IRS Revenue Agent</div>
+        <h1>Une planification fiscale par un <span class="cpa">expert-comptable agréé (CPA)</span> et ancien IRS Revenue Agent (vérificateur fiscal de l'IRS) qui connaît <em class="it">les deux côtés</em> : les clients et l'administration.</h1>
         <p class="lead">
-          <span class="en">Hansol CPA helps high-income and high-net-worth individuals plan ahead for income tax, inheritance and gift tax, and the tax side of investment decisions. We also advise clients facing an IRS audit and set up nonprofits and business entities, in English or Korean.</span>
-          <span class="ko">한솔회계법인은 고소득·고액자산가의 소득세, 상속·증여세, 투자 결정에 따르는 세금을 계획합니다. IRS 감사 대응 자문과 비영리단체·사업체 설립도 돕습니다. 한국어와 영어로 상담합니다.</span>
+          Hansol CPA aide les particuliers à hauts revenus et à patrimoine élevé à anticiper l'impôt sur le revenu, les impôts sur les successions et les donations, ainsi que l'aspect fiscal de leurs décisions d'investissement. Nous conseillons également les clients qui font l'objet d'un contrôle de l'IRS et créons des organismes à but non lucratif et des entreprises, en anglais ou en coréen.
         </p>
         <div class="btns">
-          <a href="#inquiry" class="btn btn-gold"><span class="en">Start a 2-minute inquiry</span><span class="ko">2분 문의 시작하기</span></a>
-          <a href="#consult" class="btn btn-line"><span class="en">Book a phone consultation</span><span class="ko">전화 상담 예약</span></a>
+          <a href="#inquiry" class="btn btn-gold">Faire une demande en 2 minutes</a>
+          <a href="#consult" class="btn btn-line">Réserver une consultation téléphonique</a>
         </div>
       </div>
-      <aside class="cred rv" aria-label="Credentials">
-        <div class="top"><img src="/logo.png" alt="" width="113" height="120"><div><b>HANSOL CPA LLC</b><small><span class="en">Alpharetta, Georgia</span><span class="ko">조지아주 알파레타</span></small></div></div>
-        <div class="row"><i>01</i><div><b><span class="en">Former IRS Revenue Agent</span><span class="ko">전 IRS Revenue Agent</span></b><span class="s"><span class="en">Experience conducting IRS examinations</span><span class="ko">IRS 세무조사 수행 경험</span></span></div></div>
-        <div class="row"><i>02</i><div><b><span class="en">Licensed CPA</span><span class="ko">공인회계사</span></b><span class="s"><span class="en">Alpharetta, Georgia</span><span class="ko">조지아주 알파레타</span></span></div></div>
-        <div class="row"><i>03</i><div><b><span class="en">One CPA, start to finish</span><span class="ko">회계사 1인이 끝까지 담당</span></b><span class="s"><span class="en">Your calls are with the CPA</span><span class="ko">상담은 회계사가 직접</span></span></div></div>
-        <div class="row"><i>04</i><div><b><span class="en">English · 한국어</span><span class="ko">한국어 · English</span></b><span class="s"><span class="en">Consultation in either language</span><span class="ko">두 언어로 상담</span></span></div></div>
+      <aside class="cred rv" aria-label="Qualifications">
+        <div class="top"><img src="/logo.png" alt="" width="113" height="120"><div><b>HANSOL CPA LLC</b><small>Alpharetta, Géorgie</small></div></div>
+        <div class="row"><i>01</i><div><b>Ancien IRS Revenue Agent</b><span class="s">Expérience de la conduite de contrôles de l'IRS</span></div></div>
+        <div class="row"><i>02</i><div><b>CPA titulaire d'une licence</b><span class="s">Alpharetta, Géorgie</span></div></div>
+        <div class="row"><i>03</i><div><b>Un seul CPA, du début à la fin</b><span class="s">Vous parlez directement avec le CPA</span></div></div>
+        <div class="row"><i>04</i><div><b>Anglais · 한국어 + 8 langues</b><span class="s">Rendez-vous en anglais ou en coréen · site web en 10 langues</span></div></div>
       </aside>
     </div>
   </section>
 
   <div class="tiles">
     <div class="wrap">
-      <a class="tile rv" href="#inquiry" data-svc="planning" style="--tc:var(--g2)"><span class="n">01</span><b><span class="en">Tax planning</span><span class="ko">절세 플랜</span></b><span class="s"><span class="en">High income and high net worth</span><span class="ko">고소득·고액자산가</span></span></a>
-      <a class="tile rv" href="#inquiry" data-svc="estate" style="--tc:var(--clay)"><span class="n">02</span><b><span class="en">Inheritance &amp; gift tax</span><span class="ko">상속·증여세</span></b><span class="s"><span class="en">Passing wealth to the next generation</span><span class="ko">다음 세대로의 자산 이전</span></span></a>
-      <a class="tile rv" href="#inquiry" data-svc="investment" style="--tc:var(--teal)"><span class="n">03</span><b><span class="en">Investment tax</span><span class="ko">투자 세무</span></b><span class="s"><span class="en">The tax cost before you sign</span><span class="ko">계약 전 세금 계산</span></span></a>
-      <a class="tile rv" href="#inquiry" data-svc="audit" style="--tc:var(--navy)"><span class="n">04</span><b><span class="en">IRS audit advisory</span><span class="ko">IRS 감사 대응</span></b><span class="s"><span class="en">Notices and examinations</span><span class="ko">통지서와 세무조사</span></span></a>
-      <a class="tile rv" href="#inquiry" data-svc="nonprofit" style="--tc:#6d4c7d"><span class="n">05</span><b><span class="en">Nonprofits &amp; tax-exempt status</span><span class="ko">비영리단체·면세 지위</span></b><span class="s"><span class="en">Application, annual filing, IRS audits</span><span class="ko">신청, 연간 신고, IRS 감사</span></span></a>
-      <a class="tile rv" href="#inquiry" data-svc="entity" style="--tc:#8a6d1f"><span class="n">06</span><b><span class="en">Entity setup &amp; registered agent</span><span class="ko">법인 설립·등록대리인</span></b><span class="s"><span class="en">Georgia registration, EIN, agent service</span><span class="ko">조지아주 등록, EIN, 등록대리인</span></span></a>
+      <a class="tile rv" href="#inquiry" data-svc="planning" style="--tc:var(--g2)"><span class="n">01</span><b>Planification fiscale</b><span class="s">Hauts revenus et patrimoines élevés</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="estate" style="--tc:var(--clay)"><span class="n">02</span><b>Successions et donations</b><span class="s">Transmettre son patrimoine à la génération suivante</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="investment" style="--tc:var(--teal)"><span class="n">03</span><b>Fiscalité des investissements</b><span class="s">Le coût fiscal avant de signer</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="audit" style="--tc:var(--navy)"><span class="n">04</span><b>Accompagnement en cas de contrôle de l'IRS</b><span class="s">Avis et contrôles</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="nonprofit" style="--tc:#6d4c7d"><span class="n">05</span><b>Organismes à but non lucratif et exonération</b><span class="s">Demande, déclaration annuelle, contrôles de l'IRS</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="entity" style="--tc:#8a6d1f"><span class="n">06</span><b>Création d'entreprise et agent enregistré</b><span class="s">Immatriculation en Géorgie, EIN, service d'agent</span></a>
     </div>
   </div>
 
@@ -396,78 +427,78 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="bar"></div>
-        <h2><span class="en">What we do</span><span class="ko">업무 분야</span></h2>
-        <p><span class="en">Six areas of focus, plus the tax returns that go with them.</span><span class="ko">여섯 가지 전문 분야와 그에 따른 세금보고를 담당합니다.</span></p>
+        <h2>Nos services</h2>
+        <p>Six domaines d'expertise, ainsi que les déclarations d'impôt qui s'y rattachent.</p>
       </div>
       <div class="grid">
         <div class="card c1 rv">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
-          <h3><span class="en">Tax Planning for High-Net-Worth Individuals</span><span class="ko">고액자산가 절세 플랜</span></h3>
-          <p><span class="en">A written plan made before year-end, while choices are still open.</span><span class="ko">선택지가 남아 있는 연말 이전에 서면 플랜을 만듭니다.</span></p>
+          <h3>Planification fiscale pour les particuliers fortunés</h3>
+          <p>Un plan écrit, établi avant la fin de l'année, tant que les choix restent ouverts.</p>
           <ul>
-            <li><span class="en">Business, rental and stock compensation income</span><span class="ko">사업·임대·주식 보상 소득</span></li>
-            <li><span class="en">Timing of large sales and retirement</span><span class="ko">대규모 매각과 은퇴 시점</span></li>
-            <li><span class="en">Estimated tax schedule</span><span class="ko">예정납부 일정</span></li>
+            <li>Revenus d'entreprise, revenus locatifs et rémunération en actions</li>
+            <li>Calendrier des ventes importantes et du départ à la retraite</li>
+            <li>Calendrier des acomptes provisionnels</li>
           </ul>
-          <a class="more" href="#inquiry" data-svc="planning"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+          <a class="more" href="#inquiry" data-svc="planning">Faire une demande →</a>
         </div>
         <div class="card c2 rv">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M4 21h16M7 12h10"/></svg></div>
-          <h3><span class="en">Inheritance &amp; Gift Tax Planning</span><span class="ko">상속·증여세 플랜</span></h3>
-          <p><span class="en">The tax side of passing wealth to the next generation.</span><span class="ko">다음 세대로 자산을 이전할 때의 세금을 계획합니다.</span></p>
+          <h3>Planification des impôts sur les successions et les donations</h3>
+          <p>L'aspect fiscal de la transmission du patrimoine à la génération suivante.</p>
           <ul>
-            <li><span class="en">Gift and estate tax projections</span><span class="ko">증여세·유산세 예상액 산정</span></li>
-            <li><span class="en">Gift tax returns (Form 709)</span><span class="ko">증여세 신고 (Form 709)</span></li>
-            <li><span class="en">Inheritances and gifts from abroad</span><span class="ko">해외에서 받는 상속·증여</span></li>
+            <li>Projections des impôts sur les donations et les successions</li>
+            <li>Déclarations d'impôt sur les donations (Form 709)</li>
+            <li>Héritages et donations provenant de l'étranger</li>
           </ul>
-          <a class="more" href="#inquiry" data-svc="estate"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+          <a class="more" href="#inquiry" data-svc="estate">Faire une demande →</a>
         </div>
         <div class="card c3 rv">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
-          <h3><span class="en">Investment Tax Consulting</span><span class="ko">투자 세무 컨설팅</span></h3>
-          <p><span class="en">What a purchase, sale or exchange will cost in tax, before you sign.</span><span class="ko">매입·매각·교환 계약 전에 세금이 얼마인지 계산합니다.</span></p>
+          <h3>Conseil fiscal en matière d'investissement</h3>
+          <p>Ce qu'un achat, une vente ou un échange vous coûtera en impôts, avant de signer.</p>
           <ul>
-            <li><span class="en">Real estate, 1031 exchanges, depreciation</span><span class="ko">부동산, 1031 교환, 감가상각</span></li>
-            <li><span class="en">Private funds and K-1 income</span><span class="ko">사모펀드와 K-1 소득</span></li>
-            <li><span class="en">Capital gains on concentrated positions</span><span class="ko">집중 보유 종목의 양도소득</span></li>
+            <li>Immobilier, échanges 1031, amortissement</li>
+            <li>Fonds privés et revenus K-1</li>
+            <li>Plus-values sur des positions concentrées</li>
           </ul>
-          <a class="more" href="#inquiry" data-svc="investment"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+          <a class="more" href="#inquiry" data-svc="investment">Faire une demande →</a>
         </div>
         <div class="card c4 rv">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8.3-8 9-4.600-.7-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3><span class="en">IRS Audit Consulting &amp; Advisory</span><span class="ko">IRS 감사 대응 자문</span></h3>
-          <p><span class="en">Advice from someone who has conducted IRS examinations.</span><span class="ko">IRS 세무조사를 직접 수행했던 회계사가 자문합니다.</span></p>
+          <h3>Conseil et accompagnement en cas de contrôle de l'IRS</h3>
+          <p>Les conseils d'une personne qui a elle-même mené des contrôles de l'IRS.</p>
           <ul>
-            <li><span class="en">Review of IRS and state notices</span><span class="ko">IRS·주 정부 통지서 검토</span></li>
-            <li><span class="en">Audit preparation and response strategy</span><span class="ko">감사 준비와 대응 전략</span></li>
-            <li><span class="en">Review of returns for audit exposure</span><span class="ko">세금보고서의 감사 위험 검토</span></li>
+            <li>Examen des avis de l'IRS et de l'État</li>
+            <li>Préparation au contrôle et stratégie de réponse</li>
+            <li>Examen des déclarations pour évaluer le risque de contrôle</li>
           </ul>
-          <a class="more" href="#inquiry" data-svc="audit"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+          <a class="more" href="#inquiry" data-svc="audit">Faire une demande →</a>
         </div>
         <div class="card c5 rv">
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
-          <h3><span class="en">Nonprofit &amp; Tax-Exempt Services</span><span class="ko">비영리단체·면세 서비스</span></h3>
-          <p><span class="en">From the exemption application to the annual return, and help when the IRS asks questions.</span><span class="ko">면세 신청부터 매년 신고, IRS 문의 대응까지 돕습니다.</span></p>
+          <h3>Services aux organismes à but non lucratif et exonérés d'impôt</h3>
+          <p>De la demande d'exonération à la déclaration annuelle, et une aide lorsque l'IRS pose des questions.</p>
           <ul>
-            <li><span class="en">Tax-exempt status application (Form 1023, 1023-EZ) and consulting</span><span class="ko">면세 지위 신청 (Form 1023, 1023-EZ)과 자문</span></li>
-            <li><span class="en">Annual nonprofit returns (Form 990 series)</span><span class="ko">비영리단체 연간 신고 (Form 990 계열)</span></li>
-            <li><span class="en">Nonprofit IRS audit consulting</span><span class="ko">비영리단체 IRS 감사 대응 자문</span></li>
+            <li>Demande d'exonération fiscale (Form 1023, 1023-EZ) et conseil</li>
+            <li>Déclarations annuelles des organismes à but non lucratif (série Form 990)</li>
+            <li>Accompagnement des organismes à but non lucratif lors des contrôles de l'IRS</li>
           </ul>
-          <a class="more" href="#inquiry" data-svc="nonprofit"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+          <a class="more" href="#inquiry" data-svc="nonprofit">Faire une demande →</a>
         </div>
         <div class="card c6 rv">
           <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
-          <h3><span class="en">Business Entity Setup</span><span class="ko">사업체 설립 등록</span></h3>
-          <p><span class="en">Choose the entity that fits your taxes, register it in Georgia and get your EIN.</span><span class="ko">세금에 맞는 법인 형태를 정하고, 조지아주에 등록하고, EIN을 받습니다.</span></p>
+          <h3>Création d'entreprise</h3>
+          <p>Choisissez la forme juridique adaptée à votre situation fiscale, immatriculez-la en Géorgie et obtenez votre EIN.</p>
           <ul>
-            <li><span class="en">Entity choice consulting (LLC, S corporation, C corporation)</span><span class="ko">법인 형태 자문 (LLC, S corporation, C corporation)</span></li>
-            <li><span class="en">Georgia entity registration and EIN application</span><span class="ko">조지아주 법인 등록과 EIN 신청</span></li>
-            <li><span class="en">Georgia registered agent service</span><span class="ko">조지아주 등록대리인(registered agent) 서비스</span></li>
+            <li>Conseil sur le choix de la forme juridique (LLC, S corporation, C corporation)</li>
+            <li>Immatriculation d'entreprise en Géorgie et demande d'EIN</li>
+            <li>Service d'agent enregistré en Géorgie</li>
           </ul>
-          <a class="more" href="#inquiry" data-svc="entity"><span class="en">Start inquiry →</span><span class="ko">문의 시작 →</span></a>
+          <a class="more" href="#inquiry" data-svc="entity">Faire une demande →</a>
         </div>
       </div>
-      <p class="fine"><span class="en">We also prepare individual, business, trust and gift tax returns. Tax return preparation is included in every annual plan below. We do not draft operating agreements, bylaws or other legal documents; for those we work alongside your attorney.</span><span class="ko">개인·사업체·신탁·증여세 세금보고도 합니다. 아래 연간 플랜에는 모두 세금보고가 포함됩니다. 운영계약서, 정관 등 법률 문서는 작성하지 않으며, 이 부분은 고객의 변호사와 협력합니다.</span></p>
+      <p class="fine">Nous préparons également les déclarations d'impôt des particuliers, des entreprises et des trusts, ainsi que les déclarations d'impôt sur les donations. La préparation de la déclaration d'impôt est incluse dans chacune des formules annuelles ci-dessous. Nous ne rédigeons pas de contrats de société (operating agreements), de statuts (bylaws) ni d'autres documents juridiques ; pour ceux-ci, nous travaillons en collaboration avec votre avocat.</p>
     </div>
   </section>
 
@@ -476,28 +507,28 @@
       <svg class="pine" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 0L160 80H128L180 150H140L196 230H4L60 150H20L72 80H40Z" fill="#fff"/></svg>
       <div>
         <div class="bar" style="margin:0 0 18px"></div>
-        <h2 class="h2"><span class="en">Why IRS experience matters</span><span class="ko">IRS 경력이 중요한 이유</span></h2>
-        <p><span class="en">The founder of Hansol CPA worked as an IRS Revenue Agent, the IRS employee who examines tax returns. That role gave first-hand experience of how examinations are conducted and which records examiners ask for.</span><span class="ko">한솔회계법인 대표는 IRS에서 Revenue Agent로 일했습니다. Revenue Agent는 세금보고서를 조사하는 IRS 직원입니다. 이 업무를 통해 세무조사가 어떻게 진행되고 조사관이 어떤 증빙을 요구하는지 직접 경험했습니다.</span></p>
-        <p><span class="en">We use that experience in two ways: plans are built on positions we can document, and clients who receive an IRS letter get advice from a CPA who has worked on IRS examinations.</span><span class="ko">이 경험을 두 가지로 활용합니다. 첫째, 증빙으로 입증할 수 있는 처리만으로 플랜을 만듭니다. 둘째, IRS 통지서를 받은 고객에게 IRS 세무조사 업무를 수행한 경험이 있는 회계사가 자문합니다.</span></p>
-        <p class="note"><span class="en">Former IRS employment does not mean any special access to or influence with the IRS.</span><span class="ko">IRS 근무 경력이 IRS에 대한 특별한 접근권이나 영향력을 뜻하지는 않습니다.</span></p>
+        <h2 class="h2">Pourquoi l'expérience de l'IRS compte</h2>
+        <p>Le fondateur de Hansol CPA a travaillé comme IRS Revenue Agent, c'est-à-dire l'agent de l'IRS chargé de vérifier les déclarations d'impôt. Ce poste lui a donné une expérience directe de la façon dont les contrôles sont menés et des pièces que demandent les vérificateurs.</p>
+        <p>Nous mettons cette expérience à profit de deux façons : nos plans reposent sur des positions que nous pouvons justifier, et les clients qui reçoivent une lettre de l'IRS sont conseillés par un CPA qui a travaillé sur des contrôles de l'IRS.</p>
+        <p class="note">Avoir travaillé à l'IRS ne confère aucun accès privilégié ni aucune influence auprès de l'IRS.</p>
       </div>
       <ul class="points">
-        <li data-n="01"><b><span class="en">A boutique practice</span><span class="ko">부티크 회계법인</span></b><span><span class="en">The CPA you speak with is the CPA who does the work.</span><span class="ko">고객을 상담하는 담당 회계사가 실제 업무를 수행합니다.</span></span></li>
-        <li data-n="02"><b><span class="en">Automated paperwork</span><span class="ko">서류 절차 자동화</span></b><span><span class="en">Intake and document requests run online, so call time is spent on your tax questions.</span><span class="ko">접수와 서류 요청을 온라인으로 자동 처리하여 통화 시간은 고객과의 세무 상담에 집중합니다.</span></span></li>
-        <li data-n="03"><b><span class="en">Flat fees in writing</span><span class="ko">서면으로 확정하는 정액 수임료</span></b><span><span class="en">You approve the fee before work begins.</span><span class="ko">업무를 시작하기 전에 수임료를 서면으로 안내하고, 동의를 받은 뒤 진행합니다.</span></span></li>
+        <li data-n="01"><b>Un cabinet à taille humaine</b><span>Le CPA avec qui vous parlez est celui qui fait le travail.</span></li>
+        <li data-n="02"><b>Formalités automatisées</b><span>La prise de contact et les demandes de documents se font en ligne : le temps d'appel est ainsi consacré à vos questions fiscales.</span></li>
+        <li data-n="03"><b>Honoraires forfaitaires, par écrit</b><span>Vous approuvez les honoraires avant le début des travaux.</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="korea" class="kr">
+  <section id="intl" class="kr">
     <div class="wrap">
       <div class="sec-head">
         <div class="bar"></div>
-        <h2><span class="en">For families between the U.S. and Korea</span><span class="ko">한국과 미국에 걸친 가족을 위한 세무</span></h2>
-        <p><span class="en">The U.S. tax questions that come up most when money, property or family is in both countries.</span><span class="ko">돈, 부동산, 가족이 두 나라에 걸쳐 있을 때 자주 생기는 미국 세금 문제입니다.</span></p>
+        <h2>Pour les familles ayant des liens avec un autre pays</h2>
+        <p>Les questions fiscales américaines les plus fréquentes lorsque de l'argent, des biens ou des membres de la famille se trouvent hors des États-Unis.</p>
       </div>
-      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">KR</span><div><b><span class="en">Accounts in Korea</span><span class="ko">한국 내 계좌</span></b><span class="s"><span class="en">Reporting Korean bank and brokerage accounts (FBAR, Form 8938).</span><span class="ko">한국 은행·증권 계좌의 미국 신고 (FBAR, Form 8938).</span></span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">KR</span><div><b><span class="en">Gifts from family in Korea</span><span class="ko">한국 가족에게 받은 증여</span></b><span class="s"><span class="en">When a gift from a parent in Korea must be reported (Form 3520).</span><span class="ko">한국 부모님께 받은 증여를 미국에 신고해야 하는 경우 (Form 3520).</span></span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">KR</span><div><b><span class="en">Inheritance from Korea</span><span class="ko">한국에서 받는 상속</span></b><span class="s"><span class="en">U.S. reporting and tax basis for property inherited from Korea.</span><span class="ko">한국에서 상속받은 재산의 미국 신고와 취득가액.</span></span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">KR</span><div><b><span class="en">Selling property in Korea</span><span class="ko">한국 부동산 매각</span></b><span class="s"><span class="en">U.S. tax on the sale of a home or land in Korea.</span><span class="ko">한국 주택·토지를 팔 때의 미국 세금.</span></span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b><span class="en">Income taxed in both countries</span><span class="ko">양국에서 과세되는 소득</span></b><span class="s"><span class="en">Claiming a foreign tax credit for Korean tax paid on the same income.</span><span class="ko">같은 소득에 낸 한국 세금의 외국납부세액공제.</span></span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b><span class="en">Moving between the countries</span><span class="ko">양국 간 이주</span></b><span class="s"><span class="en">Tax residency and filing in the year you move.</span><span class="ko">이주한 해의 세법상 거주자 판정과 세금보고.</span></span></div></a></div>
-      <p class="fine"><span class="en">We advise on U.S. tax. For Korean tax and law, we work alongside your advisor in Korea.</span><span class="ko">한솔회계법인은 미국 세무를 자문합니다. 한국 세무·법률은 고객의 한국 자문가와 협력합니다.</span></p>
+      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>Comptes à l'étranger</b><span class="s">Déclaration des comptes bancaires et des comptes-titres détenus à l'étranger (FBAR, Form 8938).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Donations de proches à l'étranger</b><span class="s">Quand une donation reçue d'un parent ou d'un proche vivant à l'étranger doit être déclarée (Form 3520).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Héritage provenant de l'étranger</b><span class="s">Obligations déclaratives aux États-Unis et prix de revient fiscal des biens hérités d'un autre pays.</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>Vente d'un bien à l'étranger</b><span class="s">Impôt américain sur la vente d'une maison ou d'un terrain situé dans un autre pays.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Revenus imposés dans deux pays</b><span class="s">Demander un crédit pour impôt étranger au titre de l'impôt payé à l'étranger sur les mêmes revenus.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Arrivée aux États-Unis ou départ</b><span class="s">Résidence fiscale et déclarations pour l'année de votre déménagement.</span></div></a></div>
+      <p class="fine">Nous conseillons sur la fiscalité américaine. Pour la fiscalité et le droit de l'autre pays, nous travaillons en collaboration avec votre conseiller sur place.</p>
     </div>
   </section>
 
@@ -505,72 +536,72 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="bar"></div>
-        <h2><span class="en">Annual plans, flat fees</span><span class="ko">연간 플랜, 정액 수임료</span></h2>
-        <p><span class="en">Start with a review, then choose a yearly plan. Each plan includes your tax return.</span><span class="ko">리뷰로 시작한 뒤 연간 플랜을 선택합니다. 모든 플랜에 세금보고가 포함됩니다.</span></p>
+        <h2>Formules annuelles, honoraires forfaitaires</h2>
+        <p>Commencez par un examen, puis choisissez une formule annuelle. Chaque formule comprend votre déclaration d'impôt.</p>
       </div>
-      <p class="pay-off pay-ui" id="payCancelled" role="status" hidden><span class="en">Payment was not completed. You have not been charged.</span><span class="ko">결제가 완료되지 않았습니다. 요금은 청구되지 않았습니다.</span></p>
+      <p class="pay-off pay-ui" id="payCancelled" role="status" hidden>Le paiement n'a pas abouti. Aucun montant ne vous a été débité.</p>
       <div class="entry">
         <div class="ei">
-          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b><span class="en">Tax Return Review</span><span class="ko">세금보고서 리뷰</span></b><small><span class="en">Last year's return checked for missed savings and audit exposure. Credited in full toward a plan signed within 60 days.</span><span class="ko">작년 세금보고서에서 놓친 절세 항목과 감사 위험을 점검합니다. 60일 이내 플랜 계약 시 전액 차감.</span></small></div><span class="p">$__P_REVIEW__</span></a>
-          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="REVIEW" hidden><span class="en">Pay online</span><span class="ko">온라인 결제</span></button>
-          <span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span>
+          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>Examen de déclaration d'impôt</b><small>Votre déclaration de l'an dernier est vérifiée pour repérer les économies manquées et le risque de contrôle. Montant intégralement déduit d'une formule signée dans les 60 jours.</small></div><span class="p">$149</span></a>
+          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="REVIEW" hidden>Payer en ligne</button>
+          <span class="test-note pay-ui pay-test" hidden>Mode test — aucun débit réel</span>
         </div>
         <div class="ei">
-          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b><span class="en">IRS Notice Review</span><span class="ko">IRS 통지서 리뷰</span></b><small><span class="en">What the letter means, what to send and by when. Credited in full toward audit advisory signed within 60 days.</span><span class="ko">통지서의 의미, 보낼 서류, 기한을 정리합니다. 60일 이내 감사 자문 계약 시 전액 차감.</span></small></div><span class="p">$__P_NOTICE__</span></a>
-          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="NOTICE" hidden><span class="en">Pay online</span><span class="ko">온라인 결제</span></button>
-          <span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span>
+          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b>Examen d'un avis de l'IRS</b><small>Ce que signifie la lettre, ce qu'il faut envoyer et dans quel délai. Montant intégralement déduit d'un accompagnement en cas de contrôle signé dans les 60 jours.</small></div><span class="p">$149</span></a>
+          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="NOTICE" hidden>Payer en ligne</button>
+          <span class="test-note pay-ui pay-test" hidden>Mode test — aucun débit réel</span>
         </div>
       </div>
       <div class="tiers">
         <div class="tier rv">
           <h3>Core</h3>
-          <p class="who"><span class="en">Salary and investment income, one household.</span><span class="ko">급여와 투자 소득이 있는 한 가구.</span></p>
-          <div class="price"><small><span class="en">from </span></small>$__P_CORE__<small><span class="ko">부터</span></small></div>
-          <p class="per"><span class="en">per year</span><span class="ko">연간</span></p><p class="scope"><span class="en">Includes one federal and one state individual return.</span><span class="ko">연방 1건, 주 1건의 개인 세금보고 포함.</span></p>
+          <p class="who">Salaires et revenus de placement, un seul foyer.</p>
+          <div class="price"><small>à partir de </small>$950</div>
+          <p class="per">par an</p><p class="scope">Comprend une déclaration individuelle fédérale et une déclaration individuelle d'État.</p>
           <ul>
-            <li><span class="en">Federal and state individual tax return</span><span class="ko">연방·주 개인 세금보고</span></li>
-            <li><span class="en">Year-end planning memo</span><span class="ko">연말 절세 메모</span></li>
-            <li><span class="en">Withholding and estimated tax check</span><span class="ko">원천징수·예정납부 점검</span></li>
-            <li><span class="en">One planning call</span><span class="ko">플랜 상담 통화 1회</span></li>
+            <li>Déclaration d'impôt individuelle fédérale et d'État</li>
+            <li>Note de planification de fin d'année</li>
+            <li>Vérification de la retenue à la source et des acomptes provisionnels</li>
+            <li>Un appel de planification</li>
           </ul>
-          <a href="#inquiry" class="btn btn-ghost" data-plan="core" data-svc="filing"><span class="en">Choose Core</span><span class="ko">Core 선택</span></a>
+          <a href="#inquiry" class="btn btn-ghost" data-plan="core" data-svc="filing">Choisir Core</a>
         </div>
         <div class="tier rec rv">
-          <div class="tag"><span class="en">Recommended</span><span class="ko">추천</span></div>
+          <div class="tag">Recommandé</div>
           <h3>Wealth</h3>
-          <p class="who"><span class="en">Business owners, landlords, stock compensation, K-1 investors.</span><span class="ko">사업주, 임대인, 주식 보상 수령자, K-1 투자자.</span></p>
-          <div class="price"><small><span class="en">from </span></small>$__P_WEALTH__<small><span class="ko">부터</span></small></div>
-          <p class="per"><span class="en">per year</span><span class="ko">연간</span></p><p class="scope"><span class="en">Includes one federal and one state individual return. Business, partnership and trust returns are quoted separately.</span><span class="ko">연방 1건, 주 1건의 개인 세금보고 포함. 사업체·파트너십·신탁 세금보고는 별도 견적.</span></p>
+          <p class="who">Chefs d'entreprise, bailleurs, rémunération en actions, investisseurs recevant des K-1.</p>
+          <div class="price"><small>à partir de </small>$2,800</div>
+          <p class="per">par an</p><p class="scope">Comprend une déclaration individuelle fédérale et une déclaration individuelle d'État. Les déclarations d'entreprise, de société de personnes et de trust font l'objet d'un devis séparé.</p>
           <ul>
-            <li><span class="en">Everything in Core</span><span class="ko">Core의 모든 항목</span></li>
-            <li><span class="en">Written annual tax plan</span><span class="ko">연간 서면 절세 플랜</span></li>
-            <li><span class="en">Investment tax review before major transactions</span><span class="ko">주요 거래 전 투자 세무 검토</span></li>
-            <li><span class="en">Mid-year check-in call</span><span class="ko">연중 점검 통화 1회</span></li>
-            <li><span class="en">IRS notice review included</span><span class="ko">IRS 통지서 리뷰 포함</span></li>
+            <li>Tout ce que comprend Core</li>
+            <li>Plan fiscal annuel écrit</li>
+            <li>Examen fiscal des investissements avant les opérations importantes</li>
+            <li>Appel de suivi en milieu d'année</li>
+            <li>Examen des avis de l'IRS inclus</li>
           </ul>
-          <a href="#inquiry" class="btn btn-primary" data-plan="wealth" data-svc="planning"><span class="en">Choose Wealth</span><span class="ko">Wealth 선택</span></a>
+          <a href="#inquiry" class="btn btn-primary" data-plan="wealth" data-svc="planning">Choisir Wealth</a>
         </div>
         <div class="tier rv">
           <h3>Private Client</h3>
-          <p class="who"><span class="en">Multiple entities, estate and gift planning, cross-border assets.</span><span class="ko">복수 법인, 상속·증여 계획, 해외 자산 보유.</span></p>
-          <div class="price"><small><span class="en">from </span></small>$__P_PRIVATE__<small><span class="ko">부터</span></small></div>
-          <p class="per"><span class="en">per year</span><span class="ko">연간</span></p><p class="scope"><span class="en">Individual returns included. Business, trust and gift tax returns are quoted in the engagement letter.</span><span class="ko">개인 세금보고 포함. 사업체·신탁·증여세 신고는 계약서에서 견적.</span></p>
+          <p class="who">Plusieurs entités, planification des successions et des donations, actifs dans plusieurs pays.</p>
+          <div class="price"><small>à partir de </small>$6,500</div>
+          <p class="per">par an</p><p class="scope">Déclarations individuelles incluses. Les déclarations d'entreprise, de trust et d'impôt sur les donations sont chiffrées dans la lettre de mission.</p>
           <ul>
-            <li><span class="en">Everything in Wealth</span><span class="ko">Wealth의 모든 항목</span></li>
-            <li><span class="en">Inheritance and gift tax plan, updated yearly</span><span class="ko">상속·증여세 플랜, 매년 갱신</span></li>
-            <li><span class="en">Quarterly calls</span><span class="ko">분기별 통화</span></li>
-            <li><span class="en">Coordination with your attorney and financial advisor</span><span class="ko">담당 변호사·재무 자문가와 협의</span></li>
-            <li><span class="en">Priority replies, usually within one business day</span><span class="ko">우선 회신 (보통 1영업일 이내)</span></li>
+            <li>Tout ce que comprend Wealth</li>
+            <li>Plan relatif aux impôts sur les successions et les donations, mis à jour chaque année</li>
+            <li>Appels trimestriels</li>
+            <li>Coordination avec votre avocat et votre conseiller financier</li>
+            <li>Réponses prioritaires, généralement sous un jour ouvrable</li>
           </ul>
-          <a href="#inquiry" class="btn btn-ghost" data-plan="private" data-svc="estate"><span class="en">Choose Private Client</span><span class="ko">Private Client 선택</span></a>
+          <a href="#inquiry" class="btn btn-ghost" data-plan="private" data-svc="estate">Choisir Private Client</a>
         </div>
       </div>
       <div class="loyal">
-        <div><b><span class="en">Returning-client rate</span><span class="ko">기존 고객 요금 유지</span></b><span><span class="en">Renew by January 31 and your fee stays at last year's rate if you have the same returns, entities and properties as last year.</span><span class="ko">1월 31일까지 갱신하고 세금보고서, 법인, 부동산이 작년과 같으면 작년 수임료를 그대로 적용합니다.</span></span></div>
-        <div><b><span class="en">Annual renewal</span><span class="ko">연간 갱신</span></b><span><span class="en">Renew each year with a new engagement letter. We contact you before your plan year ends.</span><span class="ko">매년 새 계약서로 갱신합니다. 플랜 기간이 끝나기 전에 연락드립니다.</span></span></div>
-        <div><b><span class="en">Your file carries over</span><span class="ko">자료 이월</span></b><span><span class="en">Each year starts from last year's file, so you only send what changed.</span><span class="ko">매년 전년도 자료에서 시작하므로 달라진 서류만 보내면 됩니다.</span></span></div>
+        <div><b>Tarif clients fidèles</b><span>Renouvelez au plus tard le 31 janvier et vos honoraires restent au tarif de l'an dernier si vous avez les mêmes déclarations, entités et biens que l'an dernier.</span></div>
+        <div><b>Renouvellement annuel</b><span>Renouvelez chaque année avec une nouvelle lettre de mission. Nous vous contactons avant la fin de l'année couverte par votre formule.</span></div>
+        <div><b>Votre dossier est conservé</b><span>Chaque année repart du dossier de l'année précédente : vous n'envoyez que ce qui a changé.</span></div>
       </div>
-      <p class="fine"><span class="en">Prices are starting fees. The final fee depends on the number of state returns, business and rental schedules, K-1s, foreign reporting forms and prior-year issues, and is agreed in writing before work begins. Published fees are honored for at least 30 days after any change. IRS audit advisory, business, trust and gift tax returns, foreign account reporting, nonprofit services, entity registration and registered agent service are quoted after the consultation.</span><span class="ko">표시 금액은 시작 가격입니다. 최종 수임료는 주 세금보고서 수, 사업·임대 명세서, K-1, 해외 보고 서식, 이전 연도 문제에 따라 달라지며 업무 시작 전에 서면으로 확정합니다. 게시 요금을 변경해도 최소 30일간 기존 요금을 적용합니다. IRS 감사 자문, 사업체·신탁·증여세 신고, 해외 계좌 보고, 비영리단체 서비스, 법인 설립 등록, 등록대리인 서비스는 상담 후 견적을 드립니다.</span></p>
+      <p class="fine">Les prix indiqués sont des honoraires de départ. Les honoraires définitifs dépendent du nombre de déclarations d'État, d'annexes d'entreprise et de revenus locatifs, de K-1s, de formulaires de déclaration d'avoirs étrangers et de questions relatives aux années antérieures ; ils sont convenus par écrit avant le début des travaux. Les tarifs publiés restent appliqués pendant au moins 30 jours après toute modification. L'accompagnement en cas de contrôle de l'IRS, les déclarations d'entreprise, de trust et d'impôt sur les donations, la déclaration des comptes étrangers, les services aux organismes à but non lucratif, l'immatriculation d'entreprises et le service d'agent enregistré font l'objet d'un devis après la consultation.</p>
     </div>
   </section>
 
@@ -578,14 +609,14 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="bar"></div>
-        <h2><span class="en">How it works</span><span class="ko">진행 절차</span></h2>
-        <p><span class="en">The paperwork is automated, so your time with the CPA goes to real advice, by phone.</span><span class="ko">접수와 서류 안내는 자동으로 처리하고, 회계사와의 시간은 전화 상담에 집중합니다.</span></p>
+        <h2>Déroulement</h2>
+        <p>Les formalités sont automatisées : votre temps avec le CPA est consacré à de véritables conseils, par téléphone.</p>
       </div>
       <div class="steps">
-        <div class="step rv"><b><span class="en">Answer a short questionnaire</span><span class="ko">짧은 질문지 작성</span></b><span><span class="en">Two minutes, no documents needed yet.</span><span class="ko">2분이면 됩니다. 서류는 아직 필요 없습니다.</span></span><br><em><span class="en">Automatic</span><span class="ko">자동</span></em></div>
-        <div class="step rv"><b><span class="en">Get your document list</span><span class="ko">준비 서류 목록 수신</span></b><span><span class="en">Based on your answers, you see exactly what to prepare.</span><span class="ko">답변에 맞춰 준비할 서류를 바로 안내합니다.</span></span><br><em><span class="en">Automatic</span><span class="ko">자동</span></em></div>
-        <div class="step rv"><b><span class="en">Phone consultation</span><span class="ko">전화 상담</span></b><span><span class="en">Confirm a call time, then speak with the CPA.</span><span class="ko">통화 시간을 확정한 뒤 회계사와 통화합니다.</span></span><br><em><span class="en">With the CPA</span><span class="ko">회계사 직접</span></em></div>
-        <div class="step rv"><b><span class="en">Engagement and billing</span><span class="ko">계약과 결제</span></b><span><span class="en">You receive an engagement letter and invoice by email.<span class="pay-ui pay-flag" hidden> Invoices can be paid online by card.</span></span><span class="ko">계약서와 청구서를 이메일로 받습니다.<span class="pay-ui pay-flag" hidden> 청구서는 카드로 온라인 결제하실 수 있습니다.</span></span></span></div>
+        <div class="step rv"><b>Répondez à un court questionnaire</b><span>Deux minutes, aucun document nécessaire pour l'instant.</span><br><em>Automatique</em></div>
+        <div class="step rv"><b>Recevez votre liste de documents</b><span>Selon vos réponses, vous voyez exactement ce qu'il faut préparer.</span><br><em>Automatique</em></div>
+        <div class="step rv"><b>Consultation téléphonique</b><span>Confirmez un horaire d'appel, puis échangez avec le CPA.</span><br><em>Avec le CPA</em></div>
+        <div class="step rv"><b>Lettre de mission et facturation</b><span>Vous recevez une lettre de mission et une facture par e-mail.<span class="pay-ui pay-flag" hidden> Les factures peuvent être réglées en ligne par carte.</span></span></div>
       </div>
     </div>
   </section>
@@ -594,21 +625,21 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="bar"></div>
-        <h2><span class="en">Inquiry</span><span class="ko">문의하기</span></h2>
-        <p><span class="en">Tell us what you need. You get a list of documents to prepare as soon as you finish.</span><span class="ko">필요한 내용을 알려 주십시오. 작성을 마치면 준비할 서류 목록을 바로 안내합니다.</span></p>
+        <h2>Demande de renseignements</h2>
+        <p>Dites-nous ce dont vous avez besoin. Vous recevez la liste des documents à préparer dès que vous avez terminé.</p>
       </div>
       <div class="inq">
         <aside class="aside rv">
-          <h3><span class="en">What happens next</span><span class="ko">제출 후 진행</span></h3>
+          <h3>Et ensuite ?</h3>
           <ol>
-            <li><span><span class="en">You see your document list as soon as you submit.</span><span class="ko">제출하면 준비 서류 목록이 바로 표시됩니다.</span></span></li>
-            <li><span><span class="en">We email you to confirm a call time and send a payment link.</span><span class="ko">통화 시간 확정과 결제 링크를 이메일로 보내 드립니다.</span></span></li>
-            <li><span><span class="en">Letters with a response deadline within 30 days are reviewed first.</span><span class="ko">회신 기한이 30일 이내인 통지서는 우선 검토합니다.</span></span></li>
-            <li><span><span class="en">The consultation fee is credited in full if you sign within 60 days.</span><span class="ko">60일 이내에 계약하시면 상담료 전액을 차감합니다.</span></span></li>
+            <li><span>Vous voyez votre liste de documents dès l'envoi de votre demande.</span></li>
+            <li><span>Nous vous écrivons par e-mail pour confirmer un horaire d'appel et vous envoyer un lien de paiement.</span></li>
+            <li><span>Les lettres dont le délai de réponse expire dans les 30 jours sont examinées en priorité.</span></li>
+            <li><span>Les frais de consultation sont intégralement déduits si vous signez dans les 60 jours.</span></li>
           </ol>
-          <p class="ph"><span class="en">Prefer email?</span><span class="ko">이메일을 원하시면</span> <a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></p>
+          <p class="ph">Vous préférez l'e-mail ? <a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></p>
         </aside>
-        <firmkit-intake class="wiz" id="wiz" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-intake>
+        <firmkit-intake lang="fr" class="wiz" id="wiz" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-intake>
       </div>
     </div>
   </section>
@@ -616,34 +647,34 @@
   <section id="consult" class="consult">
     <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V96L90 70L170 104L260 52L350 92L450 40L560 88L660 58L760 100L860 46L960 84L1060 60L1160 98L1260 54L1350 86L1440 66V160Z" fill="#0c2116"/></svg>
     <div class="wrap">
-      <h2 class="h2" style="text-align:center"><span class="en">Phone consultation with the CPA</span><span class="ko">회계사 전화 상담</span></h2>
-      <p class="sub"><span class="en">Submit an inquiry and we will confirm a call time and send a payment link. The consultation fee is credited in full toward your engagement fee if you sign within 60 days.</span><span class="ko">문의를 제출하시면 통화 시간을 확정하고 결제 링크를 보내 드립니다. 60일 이내에 계약하시면 상담료 전액을 수임료에서 차감합니다.</span></p>
+      <h2 class="h2" style="text-align:center">Consultation téléphonique avec le CPA</h2>
+      <p class="sub">Envoyez une demande : nous confirmerons un horaire d'appel et vous enverrons un lien de paiement. Les frais de consultation sont intégralement déduits de vos honoraires si vous signez dans les 60 jours.</p>
       <div class="calls">
-        <div class="call"><b><span class="en">Quick call · 20 minutes</span><span class="ko">간단 상담 · 20분</span></b><div class="p">$__P_CALL20__</div><p class="d"><span class="en">One question or a first look at an IRS letter.</span><span class="ko">질문 한 가지 또는 IRS 통지서 1차 검토.</span></p><a class="btn btn-light" href="#inquiry" data-pay="call20" data-plan="call-20"><span class="en">Request 20 minutes</span><span class="ko">20분 상담 요청</span></a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL20" hidden><span class="en">Pay online</span><span class="ko">온라인 결제</span></button><span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span></div>
-        <div class="call"><b><span class="en">Full consultation · 45 minutes</span><span class="ko">종합 상담 · 45분</span></b><div class="p">$__P_CALL45__</div><p class="d"><span class="en">Planning, inheritance and gift, or audit strategy.</span><span class="ko">절세 플랜, 상속·증여, 감사 대응 전략.</span></p><a class="btn btn-light" href="#inquiry" data-pay="call45" data-plan="call-45"><span class="en">Request 45 minutes</span><span class="ko">45분 상담 요청</span></a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL45" hidden><span class="en">Pay online</span><span class="ko">온라인 결제</span></button><span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span></div>
+        <div class="call"><b>Appel rapide · 20 minutes</b><div class="p">$90</div><p class="d">Une question, ou un premier regard sur une lettre de l'IRS.</p><a class="btn btn-light" href="#inquiry" data-pay="call20" data-plan="call-20">Demander 20 minutes</a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL20" hidden>Payer en ligne</button><span class="test-note pay-ui pay-test" hidden>Mode test — aucun débit réel</span></div>
+        <div class="call"><b>Consultation complète · 45 minutes</b><div class="p">$180</div><p class="d">Planification, successions et donations, ou stratégie face à un contrôle.</p><a class="btn btn-light" href="#inquiry" data-pay="call45" data-plan="call-45">Demander 45 minutes</a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL45" hidden>Payer en ligne</button><span class="test-note pay-ui pay-test" hidden>Mode test — aucun débit réel</span></div>
       </div>
     </div>
   </section>
 
   <section class="alt">
     <div class="wrap">
-      <div class="sec-head"><div class="bar"></div><h2><span class="en">Questions &amp; Answers (Q&amp;A)</span><span class="ko">질문과 답변 (Q&amp;A)</span></h2></div>
+      <div class="sec-head"><div class="bar"></div><h2>Questions et réponses</h2></div>
       <div class="faq">
-        <details><summary><span class="en">Do I need to send documents before the call?</span><span class="ko">통화 전에 서류를 보내야 합니까?</span></summary><p><span class="en">No. Have them at hand for the call. After you engage us, we tell you how to share documents securely. Please do not email tax documents or your Social Security number.</span><span class="ko">아닙니다. 통화할 때 옆에 두시면 됩니다. 계약 후 서류를 안전하게 전달하는 방법을 안내해 드립니다. 세무 서류나 사회보장번호(SSN)는 이메일로 보내지 마십시오.</span></p></details>
-        <details><summary><span class="en">I received an IRS letter. What should I do first?</span><span class="ko">IRS 통지서를 받았습니다. 무엇부터 해야 합니까?</span></summary><p><span class="en">Check the response deadline on the letter and do not ignore it. Start an inquiry and choose "IRS audit or notice". Letters with a deadline within 30 days are flagged for first review.</span><span class="ko">통지서의 회신 기한을 확인하고, 통지서를 방치하지 마십시오. 문의하기에서 "IRS 감사·통지서 대응"을 선택해 주십시오. 기한이 30일 이내인 건은 우선 검토 대상으로 표시됩니다.</span></p></details>
-        <details><summary><span class="en">Do you give investment advice?</span><span class="ko">투자 자문도 합니까?</span></summary><p><span class="en">No. We advise on the tax results of investment decisions. We do not recommend securities or manage money, and we work alongside your financial advisor.</span><span class="ko">아닙니다. 투자 결정에 따르는 세금 결과를 자문합니다. 종목을 추천하거나 자산을 운용하지 않으며, 고객의 재무 자문가와 함께 일합니다.</span></p></details>
-        <details><summary><span class="en">Do you serve clients outside Georgia?</span><span class="ko">조지아주 밖의 고객도 받습니까?</span></summary><p><span class="en">Yes. Consultations are by phone and documents are exchanged online.</span><span class="ko">예. 상담은 전화로 하고 서류는 온라인으로 주고받습니다.</span></p></details>
+        <details><summary>Dois-je envoyer des documents avant l'appel ?</summary><p>Non. Gardez-les à portée de main pendant l'appel. Une fois la mission confiée, nous vous indiquons comment partager vos documents en toute sécurité. Veuillez ne pas envoyer de documents fiscaux ni votre numéro de sécurité sociale par e-mail.</p></details>
+        <details><summary>J'ai reçu une lettre de l'IRS. Que dois-je faire en premier ?</summary><p>Vérifiez le délai de réponse indiqué sur la lettre et ne l'ignorez pas. Faites une demande et choisissez « Contrôle ou avis de l'IRS ». Les lettres dont le délai expire dans les 30 jours sont signalées pour être examinées en priorité.</p></details>
+        <details><summary>Donnez-vous des conseils en investissement ?</summary><p>Non. Nous conseillons sur les conséquences fiscales des décisions d'investissement. Nous ne recommandons pas de titres et ne gérons pas d'argent, et nous travaillons en collaboration avec votre conseiller financier.</p></details>
+        <details><summary>Servez-vous des clients en dehors de la Géorgie ?</summary><p>Oui. Les consultations se font par téléphone et les documents sont échangés en ligne.</p></details>
       </div>
     </div>
   </section>
 
   <section id="contact" aria-labelledby="contactH">
     <div class="wrap">
-      <h2 class="sr" id="contactH"><span class="en">Contact</span><span class="ko">연락처</span></h2>
+      <h2 class="sr" id="contactH">Contact</h2>
       <div class="contact">
-        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div><h3><span class="en">Email</span><span class="ko">이메일</span></h3><a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></div>
-        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></div><h3><span class="en">Phone</span><span class="ko">전화</span></h3><a href="tel:+17703835455">(770) 383-5455</a><div style="font-size:.86em;opacity:.78;margin-top:2px"><span class="en">(texts welcome and preferred)</span><span class="ko">(문자 환영, 문자를 선호합니다)</span></div></div>
-        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3><span class="en">Office</span><span class="ko">사무실</span></h3><a href="https://www.google.com/maps/search/?api=1&query=4550+N+Point+Pkwy+Suite+200+Alpharetta+GA+30022" target="_blank" rel="noopener">4550 N Point Pkwy, Suite 200<br>Alpharetta, GA 30022</a></div>
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div><h3>E-mail</h3><a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></div>
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></div><h3>Téléphone</h3><a href="tel:+17703835455">(770) 383-5455</a><div style="font-size:.86em;opacity:.78;margin-top:2px">(les SMS sont bienvenus et préférés)</div></div>
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Bureau</h3><a href="https://www.google.com/maps/search/?api=1&query=4550+N+Point+Pkwy+Suite+200+Alpharetta+GA+30022" target="_blank" rel="noopener">4550 N Point Pkwy, Suite 200<br>Alpharetta, GA 30022</a></div>
       </div>
     </div>
   </section>
@@ -652,12 +683,12 @@
 <div class="news" id="newsletter">
   <div class="wrap">
     <div>
-      <h2><span class="en">Tax planning newsletter</span><span class="ko">절세 뉴스레터</span></h2>
-      <p><span class="en">Planning ideas and IRS updates for high-income households, a few times a year. No spam.</span><span class="ko">고소득 가구를 위한 절세 아이디어와 IRS 소식을 연 몇 차례 보내 드립니다.</span></p>
+      <h2>Lettre d'information sur la planification fiscale</h2>
+      <p>Des idées de planification et des nouvelles de l'IRS pour les foyers à hauts revenus, quelques fois par an. Pas de spam.</p>
     </div>
     <div>
-      <firmkit-newsletter id="news" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-newsletter>
-      <div class="tiny"><span class="en">Unsubscribe with one click from any email.</span><span class="ko">모든 이메일에서 클릭 한 번으로 수신 거부할 수 있습니다.</span></div>
+      <firmkit-newsletter lang="fr" id="news" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-newsletter>
+      <div class="tiny">Désabonnement en un clic depuis n'importe quel e-mail.</div>
     </div>
   </div>
 </div>
@@ -666,25 +697,27 @@
   <div class="wrap">
     <div>
       <div class="fb"><img src="/logo.png" alt="" width="113" height="120">Hansol CPA LLC · 한솔회계법인</div>
-      <small><span class="en">The information on this website is general and is not tax, legal, accounting or investment advice for your situation. Contacting us or paying for a consultation does not create a client relationship; it begins when an engagement letter is signed. Hansol CPA does not provide legal services or investment advisory services.</span><span class="ko">이 웹사이트의 정보는 일반적인 내용이며, 귀하의 상황에 대한 세무·법률·회계·투자 자문이 아닙니다. 문의나 상담료 결제만으로는 고객 관계가 성립하지 않으며, 계약서에 서명한 때부터 성립합니다. 한솔회계법인은 법률 서비스나 투자자문 서비스를 제공하지 않습니다.</span></small>
+      <small>Les informations de ce site sont d'ordre général et ne constituent pas un conseil fiscal, juridique, comptable ou en investissement adapté à votre situation. Le fait de nous contacter ou de payer une consultation ne crée pas de relation client ; celle-ci commence à la signature d'une lettre de mission. Hansol CPA ne fournit pas de services juridiques ni de services de conseil en investissement.</small>
     </div>
     <div>© <span id="yr">2026</span> Hansol CPA LLC</div>
+    <p class="ai-note">Cette page a été traduite avec l'aide de l'IA. En cas de doute, la version anglaise fait foi, et nous serons heureux de vous donner des explications en anglais ou en coréen. <a href="/" hreflang="en" lang="en" data-lang="en">English</a></p>
   </div>
 </footer>
 
-<dialog class="paydlg pay-ui" id="payDlg" aria-label="Pay online" hidden>
+<dialog class="paydlg pay-ui" id="payDlg" aria-label="Payer en ligne" hidden>
   <form id="payForm" novalidate>
-    <h3 id="payDlgTitle"><span class="en">Pay online</span><span class="ko">온라인 결제</span></h3>
+    <h3 id="payDlgTitle">Payer en ligne</h3>
     <div class="item"><b id="payItem"></b><span class="amt" id="payAmt"></span></div>
-    <div class="field"><label for="p_name"><span class="en">Full name</span><span class="ko">성함</span></label><input id="p_name" autocomplete="name" maxlength="120"></div>
-    <div class="field"><label for="p_email"><span class="en">Email</span><span class="ko">이메일</span></label><input id="p_email" type="email" autocomplete="email" maxlength="200"></div>
-    <p class="secure"><span class="en">You will be taken to Stripe's secure payment page. Card details are entered there, not on this site.</span><span class="ko">Stripe의 보안 결제 페이지로 이동합니다. 카드 정보는 이 사이트가 아니라 그 페이지에서 입력합니다.</span></p>
-    <span class="test-note pay-ui pay-test" hidden><span class="en">Test mode — no real charge</span><span class="ko">테스트 모드 · 실제로 결제되지 않습니다</span></span>
+    <div class="field"><label for="p_name">Nom complet</label><input id="p_name" autocomplete="name" maxlength="120"></div>
+    <div class="field"><label for="p_email">E-mail</label><input id="p_email" type="email" autocomplete="email" maxlength="200"></div>
+    <p class="secure">Vous serez redirigé vers la page de paiement sécurisée de Stripe. Les données de carte sont saisies sur cette page, et non sur ce site.</p>
+    <span class="test-note pay-ui pay-test" hidden>Mode test — aucun débit réel</span>
     <div class="err" id="payErr" role="alert"></div>
-    <div class="wnav"><button type="button" class="btn btn-ghost" id="payClose"><span class="en">Cancel</span><span class="ko">취소</span></button><button type="submit" class="btn btn-primary" id="paySubmit"><span class="en">Continue to payment</span><span class="ko">결제 페이지로 이동</span></button></div>
+    <div class="wnav"><button type="button" class="btn btn-ghost" id="payClose">Annuler</button><button type="submit" class="btn btn-primary" id="paySubmit">Continuer vers le paiement</button></div>
   </form>
 </dialog>
 
+<script type="application/json" id="i18n">{"plan": "Formule {name}", "payFor": "Payer en ligne : {item}", "items": {"REVIEW": "Examen de déclaration d'impôt", "NOTICE": "Examen d'un avis de l'IRS", "CALL20": "Appel rapide · 20 minutes", "CALL45": "Consultation complète · 45 minutes"}, "inv": {"for": "Facture pour {name}", "yours": "Votre facture", "desc": "Description", "amount": "Montant", "secure": "Vous serez redirigé vers la page de paiement sécurisée de Stripe. Les données de carte sont saisies sur cette page, et non sur ce site.", "test": "Mode test — aucun débit réel", "pay": "Payer la facture"}, "pm": {"eName": "Veuillez saisir votre nom.", "eEmail": "Veuillez saisir une adresse e-mail valide.", "rate": "Trop de tentatives. Veuillez réessayer dans une heure ou écrire à contact@hansolcpa.com.", "fail": "Nous n'avons pas pu ouvrir la page de paiement. Veuillez réessayer ou écrire à contact@hansolcpa.com.", "going": "Ouverture de Stripe…", "loading": "Chargement de votre facture…", "unavailable": "Le paiement en ligne n'est pas disponible pour le moment. Veuillez écrire à contact@hansolcpa.com et nous vous aiderons à payer.", "notFound": "Nous n'avons pas trouvé cette facture. Veuillez vérifier le lien dans votre e-mail ou écrire à contact@hansolcpa.com.", "paid": "Cette facture a été réglée. Merci.", "void": "Cette facture a été annulée. Pour toute question, veuillez écrire à contact@hansolcpa.com.", "processing": "Votre paiement bancaire est en cours de traitement. Vous n'avez pas besoin de payer à nouveau.", "busy": "Une page de paiement ouverte précédemment pour cette facture est toujours active. Veuillez terminer le paiement sur cette page, ou réessayer dans environ 30 minutes."}}</script>
 <script>
 {
   // Invoice link token. It arrives as /#pay=<token> (a fragment is never sent to a web server) or, in older emails,
@@ -718,7 +751,9 @@
     pay: { call20: "", call45: "" }
   };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const body = document.body, langBtn = document.getElementById("langBtn"), wiz = document.getElementById("wiz");
+  const I = JSON.parse(document.getElementById("i18n").textContent);
+  const lang = document.documentElement.getAttribute("data-lang") || "en";
+  const wiz = document.getElementById("wiz");
   const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
   const setMenu = open => { mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
   menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
@@ -726,46 +761,22 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
   const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
   wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
-  let lang = "en";
 
-  // Labels hold both languages and CSS hides one, but screen readers build a field's name from the whole label,
-  // so "Full name성함" was read out. Give such fields (and the payment dialog) a name in the current language only.
-  const syncNames = () => {
-    document.querySelectorAll("label[for]").forEach(lb => {
-      const s = lb.querySelector("." + lang), el = document.getElementById(lb.htmlFor);
-      if (s && el) el.setAttribute("aria-label", s.textContent);
-    });
-    const dlg = document.getElementById("payDlg"), h = document.querySelector("#payDlgTitle ." + lang);
-    if (dlg && h) dlg.setAttribute("aria-label", h.textContent);
-    const ko = lang === "ko";
-    langBtn.setAttribute("aria-label", ko ? "Switch to English" : "한국어로 보기 (Switch to Korean)");
-    menuBtn.setAttribute("aria-label", ko ? "메뉴" : "Menu");
-    const cred = document.querySelector(".cred"); if (cred) cred.setAttribute("aria-label", ko ? "자격" : "Credentials");
-    const logo = document.getElementById("brandLogo"); if (logo) logo.alt = ko ? "한솔회계법인 로고" : "Hansol CPA logo";
-    // Each "Pay online" button says what it pays for.
-    document.querySelectorAll(".pay-btn[data-product]").forEach(b => {
-      const it = PAY_ITEMS[b.dataset.product];
-      if (it) b.setAttribute("aria-label", (ko ? "온라인 결제: " : "Pay online: ") + it[lang] + ", $" + it.price);
-    });
-  };
-
-  const setLang = l => {
-    lang = l; body.className = "lang-" + l; document.documentElement.lang = l;
-    langBtn.textContent = l === "en" ? "한국어" : "English";
-    syncNames();
-    try { localStorage.setItem("hansol-lang", l); } catch (e) {}
-    // FirmKit widgets switch language with the page (they are ready once their scripts load).
-    for (const w of document.querySelectorAll("firmkit-intake, firmkit-newsletter")) if (w.setLang) w.setLang(l);
-  };
+  // Language menu: remember an explicit choice (the English page at / uses it), close on outside click or Escape.
+  const langMenu = document.getElementById("langMenu");
+  langMenu.addEventListener("toggle", () => { if (langMenu.open) setMenu(false); });
+  menuBtn.addEventListener("click", () => { langMenu.open = false; });
+  langMenu.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
+  document.addEventListener("click", e => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
 
   // The name of the plan or paid item a button chose, shown above the form as "Selected: ...".
   const planLabel = a => {
     if (!a.dataset.plan) return null;
     const tier = a.closest(".tier");
-    if (tier) { const n = tier.querySelector("h3").textContent.trim(); return { en: n + " plan", ko: n + " 플랜" }; }
+    if (tier) return I.plan.replace("{name}", tier.querySelector("h3").textContent.trim());
     const b = (a.closest(".call") || a).querySelector("b");
-    const en = b && b.querySelector(".en"), ko = b && b.querySelector(".ko");
-    return en && ko ? { en: en.textContent.trim(), ko: ko.textContent.trim() } : null;
+    return b ? b.textContent.trim() : null;
   };
   // Service cards, plan buttons and booking buttons preselect the inquiry form.
   document.querySelectorAll("[data-svc],[data-plan],[data-pay]").forEach(a => a.addEventListener("click", e => {
@@ -785,27 +796,19 @@
   // unreachable or returns anything else, the page stays exactly as it is without payments.
   // The browser never decides an amount: the server prices fixed items and stores invoice amounts.
   const PAY_ITEMS = {
-    REVIEW: { en: "Tax Return Review", ko: "세금보고서 리뷰", price: "__P_REVIEW__" },
-    NOTICE: { en: "IRS Notice Review", ko: "IRS 통지서 리뷰", price: "__P_NOTICE__" },
-    CALL20: { en: "Quick call · 20 minutes", ko: "간단 상담 · 20분", price: "__P_CALL20__" },
-    CALL45: { en: "Full consultation · 45 minutes", ko: "종합 상담 · 45분", price: "__P_CALL45__" }
+    REVIEW: { name: I.items.REVIEW, price: "149" },
+    NOTICE: { name: I.items.NOTICE, price: "149" },
+    CALL20: { name: I.items.CALL20, price: "90" },
+    CALL45: { name: I.items.CALL45, price: "180" }
   };
-  const both = (en, ko) => `<span class="en">${esc(en)}</span><span class="ko">${esc(ko)}</span>`;
-  const PM = {
-    eName: ["Please enter your name.", "성함을 입력해 주십시오."],
-    eEmail: ["Please enter a valid email address.", "올바른 이메일 주소를 입력해 주십시오."],
-    rate: ["Too many attempts. Please try again in an hour or email contact@hansolcpa.com.", "시도 횟수가 많습니다. 1시간 뒤 다시 시도하시거나 contact@hansolcpa.com 으로 이메일을 보내 주십시오."],
-    fail: ["We could not open the payment page. Please try again, or email contact@hansolcpa.com.", "결제 페이지를 열지 못했습니다. 다시 시도하시거나 contact@hansolcpa.com 으로 이메일을 보내 주십시오."],
-    going: ["Opening Stripe…", "Stripe로 이동 중…"],
-    loading: ["Loading your invoice…", "청구서를 불러오는 중입니다…"],
-    unavailable: ["Online payment is not available right now. Please email contact@hansolcpa.com and we will help you pay.", "지금은 온라인 결제를 이용할 수 없습니다. contact@hansolcpa.com 으로 이메일을 보내 주시면 결제를 도와 드리겠습니다."],
-    notFound: ["We could not find this invoice. Please check the link in your email, or email contact@hansolcpa.com.", "청구서를 찾을 수 없습니다. 이메일로 받으신 링크를 확인하시거나 contact@hansolcpa.com 으로 문의해 주십시오."],
-    paid: ["This invoice has been paid. Thank you.", "이미 결제가 완료된 청구서입니다. 감사합니다."],
-    void: ["This invoice has been cancelled. If you have a question, please email contact@hansolcpa.com.", "취소된 청구서입니다. 궁금하신 점은 contact@hansolcpa.com 으로 문의해 주십시오."],
-    processing: ["Your bank payment is being processed. You do not need to pay again.", "은행 결제가 처리 중입니다. 다시 결제하지 않으셔도 됩니다."],
-    busy: ["An earlier payment page for this invoice is still open. Please finish it there, or try again in about 30 minutes.", "이 청구서의 이전 결제 화면이 아직 열려 있습니다. 그 화면에서 결제를 마치시거나 30분쯤 뒤에 다시 시도해 주십시오."]
-  };
-  const pm = k => both(PM[k][0], PM[k][1]);
+  const pm = k => esc(I.pm[k]);
+  // Each "Pay online" button says what it pays for.
+  document.querySelectorAll(".pay-btn[data-product]").forEach(b => {
+    const it = PAY_ITEMS[b.dataset.product];
+    if (it) b.setAttribute("aria-label", I.payFor.replace("{item}", it.name) + ", $" + it.price);
+  });
+  // The old payment service writes its emails in English or Korean.
+  const payLang = lang === "ko" ? "ko" : "en";
   const dollars = c => "$" + Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + String(c % 100).padStart(2, "0");
   const payCall = async (path, payload) => {
     const ctl = "AbortController" in window ? new AbortController() : null;
@@ -856,7 +859,7 @@
     document.querySelectorAll(".pay-btn[data-product]").forEach(b => b.addEventListener("click", () => {
       const it = PAY_ITEMS[b.dataset.product]; if (!it) return;
       payProduct = b.dataset.product; payOpener = b;
-      document.getElementById("payItem").innerHTML = both(it.en, it.ko);
+      document.getElementById("payItem").textContent = it.name;
       document.getElementById("payAmt").textContent = "$" + it.price;
       const n = document.getElementById("p_name"), m = document.getElementById("p_email");
       if (!n.value && st.name) n.value = st.name;
@@ -873,7 +876,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { payErr.innerHTML = pm("eEmail"); document.getElementById("p_email").focus(); return; }
       paySubmit.disabled = true; payErr.innerHTML = pm("going");
       let res = null;
-      try { res = await payCall("/checkout", { product: payProduct, name, email, lang }); } catch (err) {}
+      try { res = await payCall("/checkout", { product: payProduct, name, email, lang: payLang }); } catch (err) {}
       if (res && res.status === 200 && goStripe(res.data.url)) return; // leave the button disabled while the browser navigates
       payErr.innerHTML = pm(res && res.status === 429 ? "rate" : "fail");
       paySubmit.disabled = false;
@@ -894,22 +897,22 @@
     const inv = res.data && res.data.invoice;
     if (res.status === 404 || !inv) { payBox.innerHTML = `<p>${pm("notFound")}</p>`; return; }
     const amt = Number.isInteger(inv.amount_cents) ? dollars(inv.amount_cents) : "";
-    const who = inv.first_name ? both(`Invoice for ${inv.first_name}`, `${inv.first_name} 님 청구서`) : both("Your invoice", "청구서");
+    const who = inv.first_name ? esc(I.inv.for.replace("{name}", inv.first_name)) : esc(I.inv.yours);
     const status = INV_STATES.includes(inv.status) ? `<p><b>${pm(inv.status)}</b></p>` : "";
     payBox.innerHTML = `<h2>${who}</h2>
-      <dl><dt>${both("Description", "내용")}</dt><dd>${esc(inv.description)}</dd><dt>${both("Amount", "금액")}</dt><dd>${esc(amt)}</dd></dl>
+      <dl><dt>${esc(I.inv.desc)}</dt><dd>${esc(inv.description)}</dd><dt>${esc(I.inv.amount)}</dt><dd>${esc(amt)}</dd></dl>
       ${status}
-      ${inv.status === "open" ? `<p class="secure">${both("You will be taken to Stripe's secure payment page. Card details are entered there, not on this site.", "Stripe의 보안 결제 페이지로 이동합니다. 카드 정보는 이 사이트가 아니라 그 페이지에서 입력합니다.")}</p>
-        <span class="test-note pay-ui pay-test" hidden>${both("Test mode — no real charge", "테스트 모드 · 실제로 결제되지 않습니다")}</span>
+      ${inv.status === "open" ? `<p class="secure">${esc(I.inv.secure)}</p>
+        <span class="test-note pay-ui pay-test" hidden>${esc(I.inv.test)}</span>
         <div class="err" id="invErr" role="alert"></div>
-        <button type="button" class="btn btn-primary" id="invPay">${both("Pay invoice", "청구서 결제하기")}</button>` : ""}`;
+        <button type="button" class="btn btn-primary" id="invPay">${esc(I.inv.pay)}</button>` : ""}`;
     if (payConfig && payConfig.mode === "test") payBox.querySelectorAll(".pay-test").forEach(x => { x.hidden = false; });
     const btn = document.getElementById("invPay");
     if (btn) btn.onclick = async () => {
       const err = document.getElementById("invErr");
       btn.disabled = true; err.innerHTML = pm("going");
       let r = null;
-      try { r = await payCall("/invoice-checkout", { token: payToken, lang }); } catch (e) {}
+      try { r = await payCall("/invoice-checkout", { token: payToken, lang: payLang }); } catch (e) {}
       if (r && r.status === 200 && goStripe(r.data.url)) return;
       if (r && r.status === 409 && INV_STATES.includes(r.data.error)) { showInvoice(true); return; } // paid, void or processing meanwhile
       err.innerHTML = pm(r && r.status === 429 ? "rate" : r && r.status === 409 && r.data.error === "busy" ? "busy" : "fail");
@@ -935,9 +938,6 @@
     }
   })();
 
-  langBtn.addEventListener("click", () => setLang(lang === "en" ? "ko" : "en"));
-  let saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
-  setLang(saved || ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en"));
   document.getElementById("yr").textContent = new Date().getFullYear();
   const rv = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

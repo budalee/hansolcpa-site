@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" dir="ltr" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  // The English page at / is the default. A visitor whose saved choice is another language, or (with no saved choice)
+  // whose system language is Korean, is sent to that language's page. Query and fragment (invoice links) are kept.
+  if (document.documentElement.getAttribute("data-lang") !== "en" || location.pathname !== "/") return;
+  var saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
+  var want = saved || (/^ko\b/i.test(navigator.language || "") ? "ko" : "en");
+  if (want !== "en" && /^(es|zh|tl|vi|ar|fr|ko|pt|hi)$/.test(want)) location.replace("/" + want + "/" + location.search + location.hash);
+})();
+</script>
+<title>Hansol CPA：由注册会计师（CPA）兼前 IRS Revenue Agent（税务稽查员）提供税务规划</title>
+<meta name="description" content="Hansol CPA LLC，位于佐治亚州阿尔法利塔（Alpharetta）。由注册会计师（CPA）兼前 IRS Revenue Agent（税务稽查员）为高净值人士提供税务规划、遗产与赠与税规划、投资税务咨询、IRS 稽查顾问、非营利组织与免税服务以及企业实体注册。">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://hansolcpa.com/zh/">
+<link rel="alternate" hreflang="en" href="https://hansolcpa.com/">
+<link rel="alternate" hreflang="ko" href="https://hansolcpa.com/ko/">
+<link rel="alternate" hreflang="es" href="https://hansolcpa.com/es/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hansolcpa.com/zh/">
+<link rel="alternate" hreflang="tl" href="https://hansolcpa.com/tl/">
+<link rel="alternate" hreflang="vi" href="https://hansolcpa.com/vi/">
+<link rel="alternate" hreflang="ar" href="https://hansolcpa.com/ar/">
+<link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/">
+<link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/">
+<link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/">
+<meta name="theme-color" content="#12301f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hansol CPA">
+<meta property="og:url" content="https://hansolcpa.com/zh/">
+<meta property="og:title" content="Hansol CPA：由注册会计师（CPA）兼前 IRS Revenue Agent（税务稽查员）提供税务规划">
+<meta property="og:description" content="位于佐治亚州阿尔法利塔的注册会计师（CPA）兼前 IRS Revenue Agent（税务稽查员），提供税务规划、遗产与赠与税、投资税务及 IRS 稽查顾问服务。">
+<meta property="og:image" content="https://hansolcpa.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hansol CPA，佐治亚州阿尔法利塔">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AccountingService","name":"Hansol CPA LLC","alternateName":"한솔회계법인","url":"https://hansolcpa.com/","logo":"https://hansolcpa.com/favicon.png","image":"https://hansolcpa.com/og.png","description":"Tax planning, inheritance and gift tax, investment tax, IRS audit advisory, nonprofit and entity setup services by a CPA and former IRS Revenue Agent. Consultation in English and Korean.","email":"contact@hansolcpa.com","telephone":"+1-770-383-5455","address":{"@type":"PostalAddress","streetAddress":"4550 N Point Pkwy, Suite 200","addressLocality":"Alpharetta","addressRegion":"GA","postalCode":"30022","addressCountry":"US"},"areaServed":"US","availableLanguage":["English","Korean"]}</script>
+<!-- Inquiry form and newsletter signup are FirmKit products (Hansol CPA is tenant #1). Payments below stay on Hansol's own pay function. -->
+<script src="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/w/firmkit-intake.js?v=4" defer></script>
+<script src="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/w/firmkit-newsletter.js?v=4" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: calm, premium boutique practice; confident, not loud.
+     IDEA: the firm's name 한솔 means "great pine" and the logo is a peak, so the page reads like a forest at dawn.
+     PICTURE: layered pine ridge with a low gold sun in the hero; topographic lines as background texture.
+     COLOUR/TYPE: forest green dominant, sage support, warm gold accent on cream; Montserrat + Noto Sans KR, Playfair italic for emphasis.
+     LAYOUT: dark hero with credential card, overlapping 01–04 tiles, alternating cream, white and forest bands. */
+  :root{--f9:#0c2116;--f8:#12301f;--f7:#1a4129;--g3:#225a33;--g2:#33773a;--g1:#6ab04c;--sage:#dfe9dc;--mint:#eef5ea;--cream:#f8f5ee;--sand:#efe7d6;
+        --gold:#c9a24a;--gold2:#e3c57a;--ink:#1f2a22;--gray:#5f6b62;--line:#e2e7df;--teal:#2b7a78;--navy:#2d4a6b;--clay:#9a5632}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);line-height:1.65;background:#fff;overflow-x:clip}
+  body.lang-ko{word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  em.it{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;color:var(--gold2)}
+  .cpa{color:#8fdc6b}
+  .hl{background:linear-gradient(transparent 62%,rgba(201,162,74,.45) 0);padding:0 2px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px;flex:none}
+  .brand img{height:40px;width:auto}
+  .brand b{display:block;font-family:Montserrat,sans-serif;font-weight:800;color:#5c5c5c;font-size:19px;letter-spacing:.5px;line-height:1.1}
+  .brand span{font-size:12.5px;color:#6d6d6d;font-weight:700;letter-spacing:2px}
+  nav ul{display:flex;gap:22px;list-style:none;align-items:center}
+  nav a{font-size:15px;font-weight:500;color:#3d463f}
+  nav a:hover{color:var(--g2)}
+  a[href^="tel:"],a[href^="mailto:"]{unicode-bidi:isolate;direction:ltr}
+  .ai-note{margin-top:8px;font-size:12.5px;opacity:.85}
+  .lang-li{position:relative}
+  .langmenu summary{list-style:none;display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--g2);color:var(--g2);border-radius:20px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer;min-height:36px}
+  .langmenu summary::-webkit-details-marker{display:none}
+  .langmenu summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
+  .langmenu[open] summary,.langmenu summary:hover{background:var(--g2);color:#fff}
+  .lm-code{display:none}
+  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
+  [dir=rtl] nav ul.lm-list{right:auto;left:0}
+  .lm-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15.5px;color:#26302a}
+  .lm-list a:hover{background:#f1f5f1;color:var(--g2)}
+  .lm-list a[aria-current]{background:#eaf1ea;font-weight:700}
+  @media(max-width:640px){.lm-name{display:none}.lm-code{display:inline}.langmenu summary{padding:6px 10px;gap:5px}}
+  nav a.nav-cta{background:var(--f8);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px}
+  nav a.nav-cta:hover{background:var(--g3)}
+  @media(max-width:1180px){nav li.hide-m{display:none}}
+  .menu-li{display:none}.menu-btn{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+  .menu-btn svg{width:22px;height:22px;stroke:var(--f8);stroke-width:2;stroke-linecap:round;fill:none}
+  .mmenu{border-top:1px solid var(--line);background:#fff;padding:6px 20px 12px}.mmenu a{display:block;padding:12px 4px;font-weight:600;color:var(--f8);border-bottom:1px solid var(--line)}.mmenu a:last-child{border-bottom:0}
+  @media(max-width:1180px){.menu-li{display:block}}@media(min-width:1181px){.mmenu{display:none}}
+  .mmenu a.mm-cta{background:var(--f8);color:#fff;border-radius:10px;text-align:center;margin:10px 0;border-bottom:0}
+  @media(max-width:420px){.brand b{font-size:14px;letter-spacing:.5px}.brand img{height:34px}.brand{gap:7px}nav ul{gap:6px}.menu-btn{width:34px;height:34px}nav a.nav-cta{padding:8px 11px;font-size:13px}}
+  @media(max-width:374px){.brand div{display:none}}
+  @media(max-width:420px){.brand span{display:none}.brand b{font-size:16px}}
+
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:2px solid transparent;cursor:pointer;text-align:center;min-height:48px}
+  .btn-primary{background:var(--g3);color:#fff}.btn-primary:hover{background:var(--f8)}
+  .btn-gold{background:var(--gold);color:var(--f9)}.btn-gold:hover{background:var(--gold2)}
+  .btn-ghost{border-color:var(--g3);color:var(--g3);background:transparent}.btn-ghost:hover{background:var(--g3);color:#fff}
+  .btn-line{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}.btn-line:hover{background:rgba(255,255,255,.12)}
+  .btn-light{background:#fff;color:var(--f8)}.btn-light:hover{background:var(--cream)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,#24573a 0%,var(--f8) 45%,var(--f9) 100%);color:#fff;padding:0}
+  .hero .scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-top:88px;padding-bottom:150px}
+  .badge{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold2);margin-bottom:22px}
+  .badge::before{content:"";width:28px;height:2px;background:var(--gold)}
+  body.lang-ko .badge{text-transform:none;letter-spacing:.5px;font-size:13.5px}
+  h1{font-family:Montserrat,'Noto Sans KR',sans-serif;font-size:clamp(30px,4.3vw,47px);line-height:1.12;font-weight:800;margin-bottom:22px;text-wrap:balance}
+  body.lang-ko h1{font-family:'Noto Sans KR',sans-serif;font-weight:700;line-height:1.3}
+  .lead{font-size:18px;color:#d3e2d6;max-width:600px;margin-bottom:32px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .cred{background:rgba(12,33,22,.62);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:26px 24px;backdrop-filter:blur(6px);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+  .cred .top{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .cred .top img{height:38px;width:auto;background:#fff;border-radius:10px;padding:5px}
+  .cred .top b{font-family:Montserrat,sans-serif;font-size:15px;letter-spacing:.5px}
+  .cred .top small{display:block;color:#b9cdbd;font-size:12.5px}
+  .cred div.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+  .cred div.row:last-child{border-bottom:0;padding-bottom:0}
+  .cred i{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(201,162,74,.18);display:grid;place-items:center;color:var(--gold2);font-style:normal;font-weight:800;font-size:13px}
+  .cred b{display:block;font-size:15px}
+  .cred span.s{font-size:13.5px;color:#b9cdbd}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding-top:56px;padding-bottom:130px;gap:32px}}
+
+  .tiles{position:relative;z-index:2;margin-top:-92px}
+  .tiles .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 18px 40px rgba(12,33,22,.14);border-top:4px solid var(--tc,var(--g2));transition:.2s;display:block}
+  .tile:hover{transform:translateY(-4px)}
+  .tile .n{font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:var(--tc,var(--g2));letter-spacing:1px}
+  .tile b{display:block;font-size:16.5px;margin:6px 0 4px;line-height:1.35}
+  .tile span.s{font-size:13.5px;color:var(--gray)}
+  @media(max-width:900px){.tiles .wrap{grid-template-columns:1fr 1fr}}@media(max-width:480px){.tiles .wrap{grid-template-columns:1fr}}
+
+  section{padding:96px 0;position:relative}
+  .sec-head{text-align:center;margin-bottom:52px}
+  .sec-head h2,.h2{font-size:clamp(26px,3.4vw,36px);color:var(--f8);font-weight:700;margin-bottom:12px;line-height:1.25;text-wrap:balance}
+  .sec-head p{color:var(--gray);max-width:660px;margin:0 auto;font-size:16.5px}
+  .bar{width:56px;height:3px;background:var(--gold);margin:0 auto 20px;border-radius:2px}
+  .alt{background:var(--cream)}
+  .topo{background-color:var(--cream);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cg fill='none' stroke='%23c9b78a' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M0 60 C120 20 220 110 340 70 S520 20 600 60'/%3E%3Cpath d='M0 110 C130 70 230 160 350 120 S530 70 600 110'/%3E%3Cpath d='M0 160 C140 120 240 210 360 170 S540 120 600 160'/%3E%3Cpath d='M0 210 C150 170 250 260 370 220 S550 170 600 210'/%3E%3Cpath d='M0 260 C160 220 260 310 380 270 S560 220 600 260'/%3E%3C/g%3E%3C/svg%3E");background-size:600px 300px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .card{--tc:var(--g2);border:1px solid var(--line);border-radius:18px;padding:30px 26px;background:#fff;transition:.25s;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--tc)}
+  .card:hover{box-shadow:0 22px 44px rgba(12,33,22,.10);transform:translateY(-4px)}
+  #services .grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){#services .grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){#services .grid{grid-template-columns:1fr}}
+  .c1{--tc:var(--g2)}.c2{--tc:var(--clay)}.c3{--tc:var(--teal)}.c4{--tc:var(--navy)}.c5{--tc:#6d4c7d}.c6{--tc:#8a6d1f}
+  .icon{width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--tc,var(--g2)) 13%,#fff);display:grid;place-items:center;margin-bottom:18px;flex:none}
+  .icon svg{width:26px;height:26px;stroke:var(--tc,var(--g2));fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:19.5px;margin-bottom:8px;line-height:1.35;color:var(--f8)}
+  .card p{color:#56625a;font-size:15px}
+  .card ul{list-style:none;margin:14px 0 0;color:#4a554d;font-size:14.5px;display:grid;gap:6px}
+  .card li{padding-left:18px;position:relative}
+  .card li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--tc)}
+  .card .more{margin-top:auto;padding-top:18px;color:var(--tc);font-weight:700;font-size:14.5px}
+  .fine{text-align:center;color:var(--gray);font-size:13.5px;margin-top:24px;max-width:780px;margin-left:auto;margin-right:auto}
+
+  .about{background:var(--f8);color:#e4ede6;overflow:hidden}
+  .about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+  .about .h2{color:#fff}
+  .about p{color:#cbdacf;margin-bottom:14px}
+  .about .bar{margin:0 0 20px}
+  .about .note{font-size:13.5px;color:#9fb3a5}
+  .points{list-style:none;display:grid;gap:14px}
+  .points li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:20px 22px;border-radius:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+  .points li::before{content:attr(data-n);grid-row:span 2;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:30px;color:var(--gold2);line-height:1}
+  .points b{display:block;color:#fff}
+  .points span{font-size:14.5px;color:#bccbc0}
+  .about .pine{position:absolute;right:-80px;bottom:-110px;width:420px;opacity:.08;pointer-events:none}
+  @media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:30px}}
+
+  .kr{background:linear-gradient(180deg,#fff 0%,var(--mint) 100%)}
+  .kr .grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+  .issue{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px;transition:.2s}
+  .issue:hover{border-color:var(--g1);box-shadow:0 14px 30px rgba(12,33,22,.08)}
+  .issue .flag{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--g2),var(--teal))}
+  .issue b{display:block;color:var(--f8);margin-bottom:2px}
+  .issue span.s{font-size:14px;color:var(--gray)}
+
+  .entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:34px}
+  .entry a{display:flex;justify-content:space-between;align-items:center;gap:14px;border-radius:16px;padding:18px 22px;background:#fff;border:1px solid var(--sand);box-shadow:0 8px 22px rgba(12,33,22,.05)}
+  .entry a:hover{border-color:var(--gold)}
+  .entry b{color:var(--f8)}.entry small{display:block;color:var(--gray);font-size:13px}
+  .entry .p{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;color:var(--clay);white-space:nowrap}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .tier{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;position:relative}
+  .tier.rec{background:linear-gradient(160deg,var(--f7),var(--f9));color:#fff;border:0;box-shadow:0 28px 56px rgba(12,33,22,.28);transform:translateY(-10px)}
+  .tier .tag{position:absolute;top:-13px;left:26px;background:var(--gold);color:var(--f9);font-size:12.5px;font-weight:800;padding:4px 14px;border-radius:12px}
+  .tier h3{font-size:21px;color:var(--f8)}.tier.rec h3{color:#fff}
+  .tier .who{color:var(--gray);font-size:14px;min-height:44px;margin-top:4px}.tier.rec .who{color:#bccbc0}
+  .tier .price{font-family:Montserrat,sans-serif;font-weight:800;font-size:36px;margin:16px 0 2px;white-space:nowrap}
+  .tier .price small{font-size:14px;color:var(--gray);font-weight:600;font-family:'Noto Sans KR',sans-serif}
+  .tier.rec .price small,.tier.rec .per,.tier.rec .scope{color:#bccbc0}
+  .tier .per{font-size:13px;color:var(--gray);margin-bottom:6px}
+  .tier .scope{font-size:13px;color:var(--gray);margin-bottom:18px;line-height:1.5;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .tier.rec .scope{border-color:rgba(255,255,255,.16)}
+  .tier ul{list-style:none;margin-bottom:24px;display:grid;gap:10px;font-size:14.5px;color:#3f4a42}
+  .tier.rec ul{color:#e4ede6}
+  .tier li{padding-left:26px;position:relative}
+  .tier li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--g2);border-bottom:2px solid var(--g2);transform:rotate(-45deg)}
+  .tier.rec li::before{border-color:var(--gold2)}
+  .tier .btn{margin-top:auto}
+  .tier.rec .btn-primary{background:var(--gold);color:var(--f9)}.tier.rec .btn-primary:hover{background:var(--gold2)}
+  .loyal{margin-top:34px;background:#fff;border:1px solid var(--sand);border-radius:18px;padding:26px 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .loyal b{display:block;color:var(--f8);margin-bottom:4px}.loyal span{font-size:14.5px;color:#4d5850}
+  .loyal>div{padding-left:16px;border-left:3px solid var(--gold)}
+  @media(max-width:880px){.tiers,.loyal{grid-template-columns:1fr}.tier .who{min-height:0}.tier.rec{transform:none}}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s;position:relative}
+  .steps::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 16px)}
+  .step{text-align:center;counter-increment:s;position:relative}
+  .step::before{content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:var(--f8);color:var(--gold2);font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;box-shadow:0 0 0 6px var(--cream)}
+  .step b{display:block;margin-bottom:6px;color:var(--f8)}.step span{font-size:14.5px;color:#56625a}
+  .step em{display:inline-block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--g3);background:var(--sage);padding:3px 11px;border-radius:10px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:34px}.steps::before{display:none}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+  .inq{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+  .aside{background:linear-gradient(165deg,var(--f7),var(--f9));color:#e4ede6;border-radius:20px;padding:32px 28px;position:sticky;top:96px;overflow:hidden}
+  .aside h3{color:#fff;font-size:20px;margin-bottom:16px}
+  .aside ol{list-style:none;display:grid;gap:16px;counter-reset:a}
+  .aside li{counter-increment:a;display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:14.5px;color:#cbdacf}
+  .aside li::before{content:counter(a);width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--f9);display:grid;place-items:center;font-weight:800;font-size:13px}
+  .aside .ph{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#b9cdbd}
+  .aside .ph a{color:#fff;font-weight:700}
+  @media(max-width:900px){.inq{grid-template-columns:1fr}.aside{position:static}}
+  .wiz{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 30px;box-shadow:0 22px 48px rgba(12,33,22,.09)}
+  firmkit-intake::part(card){border:0;padding:0;background:transparent}
+  firmkit-intake::part(options){grid-template-columns:1fr 1fr;gap:10px}
+  firmkit-intake::part(option){border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px;align-items:center;font-size:15px}
+  firmkit-intake::part(input){border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font:16px 'Noto Sans KR',sans-serif}
+  @media(max-width:560px){firmkit-intake::part(options){grid-template-columns:1fr}}
+  .news firmkit-newsletter::part(input){border:0;border-radius:999px;padding:14px 18px;font:16px 'Noto Sans KR',sans-serif}
+  .news firmkit-newsletter::part(button){background:var(--f8);padding:14px 22px}
+  .news firmkit-newsletter::part(message){color:var(--f8);font-weight:600;margin-top:6px}
+  .news firmkit-newsletter::part(error){color:#6e140c}
+  .prog{display:flex;gap:6px;margin-bottom:24px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:linear-gradient(90deg,var(--g2),var(--gold))}
+  .wiz h3{font-size:20px;color:var(--f8);margin-bottom:6px}
+  .wiz .hint{color:var(--gray);font-size:14px;margin-bottom:18px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;font-size:15px;min-height:50px;background:#fff}
+  .opt:hover{border-color:var(--g1)}
+  .opt input{accent-color:var(--g3);width:18px;height:18px;flex:none}
+  .opt:has(input:checked){border-color:var(--g2);background:var(--mint);font-weight:500}
+  .q{margin-bottom:6px;font-weight:700}
+  .q small{font-weight:400;color:var(--gray);margin-left:6px}
+  @media(max-width:560px){.opts{grid-template-columns:1fr}.wiz{padding:24px 18px}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+  .field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;font:16px 'Noto Sans KR',sans-serif;color:var(--ink);background:#fff}
+  .field input:focus,.field textarea:focus{border-color:var(--g2);outline:none}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#555;margin:6px 0 18px}
+  .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--g3);flex:none}
+  .wnav{display:flex;justify-content:space-between;gap:12px}
+  .err{color:#a12b2b;font-size:14px;margin-bottom:12px;min-height:1px}
+  .result .ok{background:var(--mint);border-left:4px solid var(--g2);padding:14px 16px;border-radius:8px;margin-bottom:18px}
+  .result .warn{background:#fbf3e2;border-left:4px solid var(--gold);padding:14px 16px;border-radius:8px;margin-bottom:18px}
+  .result .warn.fail{background:#fdecea;border-left-color:#b3261e;color:#5c1410}
+  .result .warn.fail b{display:block;font-size:1.08em;margin-bottom:4px}
+  .result ol{margin:10px 0 18px 22px}.result li{margin-bottom:7px}
+  .secure{font-size:13.5px;color:#555;background:var(--cream);padding:12px 14px;border-radius:8px;margin-bottom:20px}
+
+  .consult{background:radial-gradient(100% 120% at 15% 0%,#24573a 0%,var(--f8) 50%,var(--f9) 100%);color:#fff;overflow:hidden}
+  .consult .h2{color:#fff}
+  .consult p.sub{color:#cbdacf;max-width:640px;margin:0 auto 36px;text-align:center}
+  .consult .ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:160px;opacity:.5;pointer-events:none}
+  .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:780px;margin:0 auto;position:relative}
+  .call{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:28px;text-align:center;backdrop-filter:blur(4px)}
+  .call b{font-size:18px;display:block}.call .p{font-family:Montserrat,sans-serif;font-weight:800;font-size:38px;margin:6px 0 4px;color:var(--gold2)}
+  .call .d{font-size:14px;color:#cbdacf;margin-bottom:18px}
+  @media(max-width:600px){.calls{grid-template-columns:1fr}}
+
+  .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+  .faq details[open]{border-color:var(--g1);box-shadow:0 10px 24px rgba(12,33,22,.06)}
+  .faq summary{font-weight:700;cursor:pointer;font-size:16.5px;color:var(--f8)}
+  .faq p{margin-top:10px;color:#4d5850}
+
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .contact .item{--tc:var(--g2);text-align:center;padding:28px 18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+  .contact .item:nth-child(2){--tc:var(--teal)}.contact .item:nth-child(3){--tc:var(--clay)}
+  .contact .icon{margin:0 auto 12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .contact h3{font-size:13.5px;font-weight:700;color:var(--gray);margin-bottom:5px}
+  .contact a{font-size:16.5px;font-weight:700;color:var(--f8)}
+
+  .news{background:linear-gradient(120deg,var(--gold) 0%,#d8b664 100%);color:var(--f9);padding:56px 0}
+  .news .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .news h2{font-size:25px;margin-bottom:6px}.news p{color:#3b3420;font-size:15px}
+  .news form{display:flex;gap:10px}
+  .news input[type=email]{flex:1;border:0;border-radius:999px;padding:14px 18px;font:16px 'Noto Sans KR',sans-serif}
+  .news .btn-light{background:var(--f8);color:#fff}.news .btn-light:hover{background:var(--f9)}
+  .news .msg{font-size:14px;margin-top:10px;min-height:20px;color:var(--f8);font-weight:600}
+  .news .tiny{font-size:12.5px;color:#2e2818;margin-top:6px}
+  @media(max-width:820px){.news .wrap{grid-template-columns:1fr;gap:20px}}@media(max-width:480px){.news form{flex-direction:column}}
+
+  footer{background:var(--f9);color:#b9c4bb;padding:40px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+  footer .fb{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700}
+  footer .fb img{height:28px;width:auto;background:#fff;border-radius:7px;padding:3px}
+  footer small{display:block;margin-top:12px;color:#8a978d;font-size:12px;max-width:760px}
+
+  /* online payment: every element below stays hidden unless the pay function reports Stripe is configured */
+  .pay-ui[hidden]{display:none!important}
+  .entry .ei{display:flex;flex-direction:column;gap:8px}
+  .entry .ei>a{flex:1}
+  .pay-btn{padding:9px 18px;min-height:40px;font-size:14px}
+  .entry .pay-btn{align-self:flex-start}
+  .call .pay-btn{display:block;margin:10px auto 0}
+  .test-note{display:block;font-size:12.5px;font-weight:600;color:var(--clay)}
+  .call .test-note{color:var(--gold2);margin-top:6px}
+  .pay-sec{padding:44px 0;background:var(--cream);border-bottom:1px solid var(--line)}
+  .paybox{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-left:5px solid var(--g2);border-radius:16px;padding:26px 26px;box-shadow:0 18px 40px rgba(12,33,22,.08)}
+  .paybox h2{font-size:21px;color:var(--f8);margin-bottom:8px;line-height:1.35}
+  .paybox p{color:#4d5850;margin-bottom:10px}
+  .paybox dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:14px 0 18px;font-size:15px}
+  .paybox dt{color:var(--gray)}.paybox dd{font-weight:700;color:var(--f8)}
+  .paybox .btn{margin-top:4px}
+  .pay-off{font-size:14px;color:var(--gray);text-align:center;margin:-28px auto 30px;max-width:660px}
+  dialog.paydlg{border:0;border-radius:20px;padding:28px 26px;width:calc(100% - 32px);max-width:440px;margin:auto;color:var(--ink);box-shadow:0 30px 60px rgba(12,33,22,.3)}
+  dialog.paydlg::backdrop{background:rgba(12,33,22,.55)}
+  .paydlg h3{font-size:20px;color:var(--f8);margin-bottom:6px}
+  .paydlg .item{display:flex;justify-content:space-between;gap:12px;align-items:baseline;background:var(--mint);border-radius:10px;padding:12px 14px;margin:10px 0 18px}
+  .paydlg .item b{color:var(--f8)}
+  .paydlg .item .amt{font-family:Montserrat,sans-serif;font-weight:800;color:var(--clay);white-space:nowrap}
+  .paydlg .secure{margin-bottom:10px}
+  .paydlg .test-note{margin-bottom:12px}
+
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card:hover,.tile:hover{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="lang-zh">
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="/logo.png" alt="Hansol CPA 标志" id="brandLogo" width="113" height="120">
+      <div><b>HANSOL CPA</b><span>한솔회계법인</span></div>
+    </a>
+    <nav aria-label="主菜单">
+      <ul>
+        <li class="hide-m"><a href="#about">关于我们</a></li>
+        <li class="hide-m"><a href="#services">服务</a></li>
+        <li class="hide-m"><a href="#intl">跨境税务</a></li>
+        <li class="hide-m"><a href="#pricing">收费</a></li>
+        <li class="hide-m"><a href="#process">服务流程</a></li>
+        <li class="hide-m"><a href="/portal/">客户登录</a></li>
+        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">中文（简体）</span><span class="lm-code" aria-hidden="true">中</span></summary><ul class="lm-list"><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
+        <li class="menu-li"><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></li>
+        <li class="hide-m"><a class="nav-cta" href="#inquiry">咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="mmenu" id="mmenu" hidden>
+    <a href="#about">关于我们</a>
+    <a href="#services">服务</a>
+    <a href="#intl">跨境税务</a>
+    <a href="#pricing">收费</a>
+    <a href="#process">服务流程</a>
+    <a class="mm-cta" href="#inquiry">咨询</a>
+    <a href="/portal/">客户登录：上传文件</a>
+  </div>
+</header>
+
+<main id="top">
+  <section id="paid" class="pay-sec pay-ui" hidden>
+    <div class="wrap">
+      <div class="paybox" role="status">
+        <h2>谢谢您。</h2>
+        <p>确认收到您的付款后，我们会立即给您发送电子邮件。</p>
+      </div>
+    </div>
+  </section>
+  <section id="pay" class="pay-sec pay-ui" hidden>
+    <div class="wrap"><div class="paybox" id="payBox" aria-live="polite"></div></div>
+  </section>
+  <section class="hero">
+    <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3d892" stop-opacity=".95"/><stop offset=".45" stop-color="#c9a24a" stop-opacity=".35"/><stop offset="1" stop-color="#c9a24a" stop-opacity="0"/></radialGradient><linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b45"/><stop offset="1" stop-color="#1a4129"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a2e"/><stop offset="1" stop-color="#12301f"/></linearGradient><linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14341f"/><stop offset="1" stop-color="#0c2116"/></linearGradient></defs><g fill="none" stroke="#e3c57a" stroke-opacity=".08"><path d="M0 120 C300 70 520 180 820 130 S1240 80 1440 140"/><path d="M0 175 C300 125 520 235 820 185 S1240 135 1440 195"/><path d="M0 230 C300 180 520 290 820 240 S1240 190 1440 250"/><path d="M0 285 C300 235 520 345 820 295 S1240 245 1440 305"/><path d="M0 340 C300 290 520 400 820 350 S1240 300 1440 360"/><path d="M0 395 C300 345 520 455 820 405 S1240 355 1440 415"/><path d="M0 450 C300 400 520 510 820 460 S1240 410 1440 470"/><path d="M0 505 C300 455 520 565 820 515 S1240 465 1440 525"/><path d="M0 560 C300 510 520 620 820 570 S1240 520 1440 580"/></g><circle cx="930" cy="250" r="280" fill="url(#sun)"/><circle cx="930" cy="250" r="56" fill="#f1d58e" opacity=".8"/><path d="M0 900 L0 600 L120 579 L240 604 L360 590 L480 608 L600 610 L720 565 L840 561 L960 627 L1080 581 L1200 579 L1320 640 L1440 598 L1440 900Z" fill="url(#r1)"/><path d="M500 560L513 602H487Z" fill="#2a5e3d"/><path d="M500 573L519 610H481Z" fill="#2a5e3d"/><path d="M500 585L525 617H475Z" fill="#2a5e3d"/><path d="M531 556L545 602H517Z" fill="#2a5e3d"/><path d="M531 569L552 610H510Z" fill="#2a5e3d"/><path d="M531 583L558 617H504Z" fill="#2a5e3d"/><path d="M564 566L575 605H552Z" fill="#2a5e3d"/><path d="M564 578L581 612H546Z" fill="#2a5e3d"/><path d="M564 589L586 618H541Z" fill="#2a5e3d"/><path d="M604 539L622 597H586Z" fill="#2a5e3d"/><path d="M604 556L630 608H578Z" fill="#2a5e3d"/><path d="M604 573L638 617H570Z" fill="#2a5e3d"/><path d="M657 524L674 578H641Z" fill="#2a5e3d"/><path d="M657 540L682 589H633Z" fill="#2a5e3d"/><path d="M657 556L690 597H625Z" fill="#2a5e3d"/><path d="M692 518L707 567H677Z" fill="#2a5e3d"/><path d="M692 532L714 576H670Z" fill="#2a5e3d"/><path d="M692 547L721 584H663Z" fill="#2a5e3d"/><path d="M729 519L741 559H716Z" fill="#2a5e3d"/><path d="M729 530L747 567H710Z" fill="#2a5e3d"/><path d="M729 542L753 573H705Z" fill="#2a5e3d"/><path d="M760 516L773 558H747Z" fill="#2a5e3d"/><path d="M760 528L778 566H741Z" fill="#2a5e3d"/><path d="M760 541L784 572H735Z" fill="#2a5e3d"/><path d="M817 495L835 551H800Z" fill="#2a5e3d"/><path d="M817 511L842 562H792Z" fill="#2a5e3d"/><path d="M817 528L850 570H784Z" fill="#2a5e3d"/><path d="M871 512L888 567H854Z" fill="#2a5e3d"/><path d="M871 528L896 578H846Z" fill="#2a5e3d"/><path d="M871 544L903 586H838Z" fill="#2a5e3d"/><path d="M905 546L918 590H891Z" fill="#2a5e3d"/><path d="M905 559L924 598H885Z" fill="#2a5e3d"/><path d="M905 572L930 605H879Z" fill="#2a5e3d"/><path d="M952 559L969 613H936Z" fill="#2a5e3d"/><path d="M952 575L977 623H928Z" fill="#2a5e3d"/><path d="M952 590L984 631H921Z" fill="#2a5e3d"/><path d="M1007 540L1025 598H990Z" fill="#2a5e3d"/><path d="M1007 557L1033 608H982Z" fill="#2a5e3d"/><path d="M1007 574L1041 617H974Z" fill="#2a5e3d"/><path d="M1038 537L1054 588H1022Z" fill="#2a5e3d"/><path d="M1038 552L1061 598H1015Z" fill="#2a5e3d"/><path d="M1038 567L1068 605H1008Z" fill="#2a5e3d"/><path d="M1087 524L1102 572H1072Z" fill="#2a5e3d"/><path d="M1087 538L1109 581H1065Z" fill="#2a5e3d"/><path d="M1087 552L1116 589H1058Z" fill="#2a5e3d"/><path d="M1120 524L1135 572H1106Z" fill="#2a5e3d"/><path d="M1120 538L1142 581H1099Z" fill="#2a5e3d"/><path d="M1120 552L1149 588H1092Z" fill="#2a5e3d"/><path d="M1151 509L1169 568H1133Z" fill="#2a5e3d"/><path d="M1151 526L1177 579H1125Z" fill="#2a5e3d"/><path d="M1151 544L1185 588H1116Z" fill="#2a5e3d"/><path d="M1206 524L1222 573H1191Z" fill="#2a5e3d"/><path d="M1206 538L1229 583H1184Z" fill="#2a5e3d"/><path d="M1206 553L1236 590H1177Z" fill="#2a5e3d"/><path d="M1244 531L1262 589H1226Z" fill="#2a5e3d"/><path d="M1244 548L1270 600H1218Z" fill="#2a5e3d"/><path d="M1244 565L1278 609H1209Z" fill="#2a5e3d"/><path d="M1290 555L1307 613H1272Z" fill="#2a5e3d"/><path d="M1290 572L1315 624H1264Z" fill="#2a5e3d"/><path d="M1290 589L1324 632H1256Z" fill="#2a5e3d"/><path d="M1345 574L1360 623H1330Z" fill="#2a5e3d"/><path d="M1345 588L1366 632H1323Z" fill="#2a5e3d"/><path d="M1345 603L1373 639H1316Z" fill="#2a5e3d"/><path d="M1385 557L1401 608H1370Z" fill="#2a5e3d"/><path d="M1385 572L1408 617H1363Z" fill="#2a5e3d"/><path d="M1385 587L1415 625H1356Z" fill="#2a5e3d"/><path d="M1427 556L1439 597H1414Z" fill="#2a5e3d"/><path d="M1427 568L1445 604H1409Z" fill="#2a5e3d"/><path d="M1427 580L1451 610H1403Z" fill="#2a5e3d"/><path d="M0 900 L0 690 L120 699 L240 707 L360 711 L480 721 L600 707 L720 720 L840 657 L960 688 L1080 721 L1200 700 L1320 718 L1440 663 L1440 900Z" fill="url(#r2)"/><path d="M500 626L523 702H477Z" fill="#173e27"/><path d="M500 648L534 716H466Z" fill="#173e27"/><path d="M500 670L544 727H456Z" fill="#173e27"/><path d="M568 631L588 697H548Z" fill="#173e27"/><path d="M568 651L597 709H539Z" fill="#173e27"/><path d="M568 670L607 719H530Z" fill="#173e27"/><path d="M614 650L629 700H598Z" fill="#173e27"/><path d="M614 664L636 709H591Z" fill="#173e27"/><path d="M614 679L643 716H584Z" fill="#173e27"/><path d="M675 636L695 701H655Z" fill="#173e27"/><path d="M675 655L704 713H646Z" fill="#173e27"/><path d="M675 674L713 723H637Z" fill="#173e27"/><path d="M741 634L760 696H722Z" fill="#173e27"/><path d="M741 652L769 708H713Z" fill="#173e27"/><path d="M741 670L777 717H705Z" fill="#173e27"/><path d="M807 604L825 663H789Z" fill="#173e27"/><path d="M807 621L833 674H781Z" fill="#173e27"/><path d="M807 638L841 682H773Z" fill="#173e27"/><path d="M874 576L897 649H852Z" fill="#173e27"/><path d="M874 598L907 663H842Z" fill="#173e27"/><path d="M874 619L917 674H831Z" fill="#173e27"/><path d="M926 597L947 665H905Z" fill="#173e27"/><path d="M926 617L956 677H896Z" fill="#173e27"/><path d="M926 637L965 687H887Z" fill="#173e27"/><path d="M988 629L1006 685H971Z" fill="#173e27"/><path d="M988 645L1014 695H963Z" fill="#173e27"/><path d="M988 662L1021 704H956Z" fill="#173e27"/><path d="M1046 619L1069 694H1022Z" fill="#173e27"/><path d="M1046 641L1080 708H1012Z" fill="#173e27"/><path d="M1046 663L1090 719H1001Z" fill="#173e27"/><path d="M1091 626L1115 702H1068Z" fill="#173e27"/><path d="M1091 648L1125 716H1057Z" fill="#173e27"/><path d="M1091 671L1136 727H1047Z" fill="#173e27"/><path d="M1154 614L1178 691H1130Z" fill="#173e27"/><path d="M1154 636L1188 705H1119Z" fill="#173e27"/><path d="M1154 659L1199 716H1109Z" fill="#173e27"/><path d="M1202 638L1219 691H1186Z" fill="#173e27"/><path d="M1202 654L1226 701H1179Z" fill="#173e27"/><path d="M1202 669L1233 709H1171Z" fill="#173e27"/><path d="M1270 618L1293 693H1246Z" fill="#173e27"/><path d="M1270 640L1304 708H1236Z" fill="#173e27"/><path d="M1270 662L1314 719H1225Z" fill="#173e27"/><path d="M1323 654L1339 707H1306Z" fill="#173e27"/><path d="M1323 670L1346 717H1299Z" fill="#173e27"/><path d="M1323 685L1354 725H1291Z" fill="#173e27"/><path d="M1365 612L1387 682H1344Z" fill="#173e27"/><path d="M1365 632L1397 695H1334Z" fill="#173e27"/><path d="M1365 653L1407 705H1324Z" fill="#173e27"/><path d="M1412 577L1437 657H1387Z" fill="#173e27"/><path d="M1412 600L1448 672H1376Z" fill="#173e27"/><path d="M1412 624L1459 684H1365Z" fill="#173e27"/><path d="M0 900 L0 790 L120 788 L240 784 L360 772 L480 808 L600 765 L720 790 L840 810 L960 769 L1080 793 L1200 796 L1320 767 L1440 784 L1440 900Z" fill="url(#r3)"/><path d="M380 671L407 757H353Z" fill="#0e2618"/><path d="M380 696L419 773H341Z" fill="#0e2618"/><path d="M380 722L431 786H329Z" fill="#0e2618"/><path d="M443 690L470 776H416Z" fill="#0e2618"/><path d="M443 715L482 792H404Z" fill="#0e2618"/><path d="M443 741L494 805H392Z" fill="#0e2618"/><path d="M495 683L525 779H466Z" fill="#0e2618"/><path d="M495 711L538 797H452Z" fill="#0e2618"/><path d="M495 739L552 811H439Z" fill="#0e2618"/><path d="M577 662L605 752H550Z" fill="#0e2618"/><path d="M577 688L618 768H537Z" fill="#0e2618"/><path d="M577 715L630 781H525Z" fill="#0e2618"/><path d="M627 667L653 751H601Z" fill="#0e2618"/><path d="M627 692L665 767H590Z" fill="#0e2618"/><path d="M627 716L677 779H578Z" fill="#0e2618"/><path d="M685 693L708 767H663Z" fill="#0e2618"/><path d="M685 715L718 780H653Z" fill="#0e2618"/><path d="M685 736L728 791H642Z" fill="#0e2618"/><path d="M774 669L806 773H742Z" fill="#0e2618"/><path d="M774 700L820 792H728Z" fill="#0e2618"/><path d="M774 730L835 807H713Z" fill="#0e2618"/><path d="M818 684L848 782H788Z" fill="#0e2618"/><path d="M818 713L862 800H774Z" fill="#0e2618"/><path d="M818 741L876 814H761Z" fill="#0e2618"/><path d="M890 696L914 775H866Z" fill="#0e2618"/><path d="M890 719L925 789H855Z" fill="#0e2618"/><path d="M890 742L936 801H844Z" fill="#0e2618"/><path d="M946 661L974 752H918Z" fill="#0e2618"/><path d="M946 688L986 769H905Z" fill="#0e2618"/><path d="M946 714L999 782H893Z" fill="#0e2618"/><path d="M1010 666L1038 757H982Z" fill="#0e2618"/><path d="M1010 693L1051 774H969Z" fill="#0e2618"/><path d="M1010 719L1063 787H957Z" fill="#0e2618"/><path d="M1085 710L1106 778H1063Z" fill="#0e2618"/><path d="M1085 730L1115 791H1054Z" fill="#0e2618"/><path d="M1085 750L1125 801H1044Z" fill="#0e2618"/><path d="M1164 666L1196 769H1132Z" fill="#0e2618"/><path d="M1164 696L1210 788H1118Z" fill="#0e2618"/><path d="M1164 726L1225 803H1104Z" fill="#0e2618"/><path d="M1254 674L1281 762H1227Z" fill="#0e2618"/><path d="M1254 700L1293 778H1214Z" fill="#0e2618"/><path d="M1254 725L1305 791H1202Z" fill="#0e2618"/><path d="M1298 696L1317 759H1278Z" fill="#0e2618"/><path d="M1298 715L1326 771H1270Z" fill="#0e2618"/><path d="M1298 733L1335 780H1261Z" fill="#0e2618"/><path d="M1346 644L1378 745H1315Z" fill="#0e2618"/><path d="M1346 674L1392 764H1301Z" fill="#0e2618"/><path d="M1346 703L1406 779H1287Z" fill="#0e2618"/><path d="M1403 683L1427 761H1379Z" fill="#0e2618"/><path d="M1403 706L1438 775H1368Z" fill="#0e2618"/><path d="M1403 729L1449 787H1357Z" fill="#0e2618"/></svg>
+    <div class="wrap hero-grid">
+      <div class="rv">
+        <div class="badge">CPA · 前 IRS Revenue Agent（税务稽查员）</div>
+        <h1>由<span class="cpa">注册会计师（CPA）</span>兼前 IRS Revenue Agent（税务稽查员）为您做税务规划，深知客户与政府<em class="it">双方</em>的立场。</h1>
+        <p class="lead">
+          Hansol CPA 帮助高收入及高净值人士提前规划所得税、遗产与赠与税，以及投资决策中的税务问题。我们还为面临 IRS 稽查的客户提供建议，并协助设立非营利组织和企业实体，可使用英语或韩语沟通。
+        </p>
+        <div class="btns">
+          <a href="#inquiry" class="btn btn-gold">开始 2 分钟咨询</a>
+          <a href="#consult" class="btn btn-line">预约电话咨询</a>
+        </div>
+      </div>
+      <aside class="cred rv" aria-label="资质">
+        <div class="top"><img src="/logo.png" alt="" width="113" height="120"><div><b>HANSOL CPA LLC</b><small>佐治亚州阿尔法利塔</small></div></div>
+        <div class="row"><i>01</i><div><b>前 IRS Revenue Agent（税务稽查员）</b><span class="s">具有执行 IRS 税务稽查的经验</span></div></div>
+        <div class="row"><i>02</i><div><b>持牌 CPA</b><span class="s">佐治亚州阿尔法利塔</span></div></div>
+        <div class="row"><i>03</i><div><b>由同一位 CPA 全程负责</b><span class="s">与您通话的就是 CPA 本人</span></div></div>
+        <div class="row"><i>04</i><div><b>English · 한국어 + 另外 8 种语言</b><span class="s">可用英语或韩语面谈 · 网站提供 10 种语言</span></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="tiles">
+    <div class="wrap">
+      <a class="tile rv" href="#inquiry" data-svc="planning" style="--tc:var(--g2)"><span class="n">01</span><b>税务规划</b><span class="s">高收入与高净值人士</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="estate" style="--tc:var(--clay)"><span class="n">02</span><b>遗产与赠与税</b><span class="s">将财富传承给下一代</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="investment" style="--tc:var(--teal)"><span class="n">03</span><b>投资税务</b><span class="s">签约前先了解税务成本</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="audit" style="--tc:var(--navy)"><span class="n">04</span><b>IRS 稽查顾问</b><span class="s">通知函与税务稽查</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="nonprofit" style="--tc:#6d4c7d"><span class="n">05</span><b>非营利组织与免税资格</b><span class="s">申请、年度申报、IRS 稽查</span></a>
+      <a class="tile rv" href="#inquiry" data-svc="entity" style="--tc:#8a6d1f"><span class="n">06</span><b>实体设立与注册代理人</b><span class="s">佐治亚州注册、EIN、代理人服务</span></a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>我们的服务</h2>
+        <p>六大重点领域，以及相关的报税服务。</p>
+      </div>
+      <div class="grid">
+        <div class="card c1 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>高净值人士税务规划</h3>
+          <p>在年底前、仍有选择余地时，为您制定书面规划。</p>
+          <ul>
+            <li>经营、租赁及股票薪酬收入</li>
+            <li>大额出售与退休的时机安排</li>
+            <li>预估税缴纳时间表</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="planning">开始咨询 →</a>
+        </div>
+        <div class="card c2 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M4 21h16M7 12h10"/></svg></div>
+          <h3>遗产与赠与税规划</h3>
+          <p>财富传承给下一代时的税务问题。</p>
+          <ul>
+            <li>赠与税与遗产税测算</li>
+            <li>赠与税申报（Form 709）</li>
+            <li>来自海外的遗产与赠与</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="estate">开始咨询 →</a>
+        </div>
+        <div class="card c3 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+          <h3>投资税务咨询</h3>
+          <p>在签约前，了解一项购买、出售或置换需要缴纳多少税。</p>
+          <ul>
+            <li>房地产、1031 置换、折旧</li>
+            <li>私募基金与 K-1 收入</li>
+            <li>集中持仓的资本利得</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="investment">开始咨询 →</a>
+        </div>
+        <div class="card c4 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8.3-8 9-4.600-.7-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>IRS 稽查咨询与顾问</h3>
+          <p>由曾亲自执行 IRS 税务稽查的专业人士为您提供建议。</p>
+          <ul>
+            <li>审阅 IRS 及州政府的通知函</li>
+            <li>稽查准备与应对策略</li>
+            <li>审查报税表的稽查风险</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="audit">开始咨询 →</a>
+        </div>
+        <div class="card c5 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div>
+          <h3>非营利组织与免税服务</h3>
+          <p>从免税资格申请到年度申报，以及 IRS 提出问题时的协助。</p>
+          <ul>
+            <li>免税资格申请（Form 1023、1023-EZ）及咨询</li>
+            <li>非营利组织年度申报（Form 990 系列）</li>
+            <li>非营利组织 IRS 稽查咨询</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="nonprofit">开始咨询 →</a>
+        </div>
+        <div class="card c6 rv">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+          <h3>企业实体设立</h3>
+          <p>选择最适合您税务情况的实体类型，在佐治亚州完成注册并取得 EIN。</p>
+          <ul>
+            <li>实体类型选择咨询（LLC、S 型公司、C 型公司）</li>
+            <li>佐治亚州实体注册与 EIN 申请</li>
+            <li>佐治亚州注册代理人服务</li>
+          </ul>
+          <a class="more" href="#inquiry" data-svc="entity">开始咨询 →</a>
+        </div>
+      </div>
+      <p class="fine">我们也办理个人、企业、信托及赠与税的报税。以下每个年度方案均包含报税服务。我们不起草经营协议、公司章程或其他法律文件；这类文件我们会与您的律师合作完成。</p>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <svg class="pine" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 0L160 80H128L180 150H140L196 230H4L60 150H20L72 80H40Z" fill="#fff"/></svg>
+      <div>
+        <div class="bar" style="margin:0 0 18px"></div>
+        <h2 class="h2">为什么 IRS 经验很重要</h2>
+        <p>Hansol CPA 的创办人曾任 IRS Revenue Agent，即负责审查报税表的 IRS 税务稽查员。这一经历使其亲身了解税务稽查如何进行，以及稽查人员会要求提供哪些记录。</p>
+        <p>我们从两方面运用这一经验：规划建立在有据可查的立场之上；收到 IRS 信函的客户，可以得到曾参与 IRS 税务稽查工作的 CPA 的建议。</p>
+        <p class="note">曾在 IRS 任职并不意味着对 IRS 拥有任何特殊渠道或影响力。</p>
+      </div>
+      <ul class="points">
+        <li data-n="01"><b>精品事务所</b><span>与您沟通的 CPA，就是为您办理业务的 CPA。</span></li>
+        <li data-n="02"><b>文书工作自动化</b><span>客户资料登记和文件索取均在线完成，通话时间可以专注于您的税务问题。</span></li>
+        <li data-n="03"><b>书面固定收费</b><span>工作开始前由您确认费用。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="intl" class="kr">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>为与其他国家有联系的家庭服务</h2>
+        <p>当资金、财产或家人在美国境外时，最常遇到的美国税务问题。</p>
+      </div>
+      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>海外账户</b><span class="s">申报海外银行账户和证券账户（FBAR、Form 8938）。</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>海外家人的赠与</b><span class="s">收到海外父母或亲属的赠与时，何种情况需要申报（Form 3520）。</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>来自海外的遗产</b><span class="s">从其他国家继承的财产在美国的申报要求与计税基础。</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>出售海外房产</b><span class="s">出售位于其他国家的住房或土地时的美国税务。</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>同一收入在两国纳税</b><span class="s">就同一笔收入在海外已缴纳的税款申请外国税收抵免。</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>移居美国或离开美国</b><span class="s">搬迁当年的税务居民身份认定与报税。</span></div></a></div>
+      <p class="fine">我们提供美国税务方面的建议。涉及其他国家的税务和法律时，我们与您在当地的顾问合作。</p>
+    </div>
+  </section>
+
+  <section id="pricing" class="topo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>年度方案，固定收费</h2>
+        <p>先进行一次审阅，再选择年度方案。每个方案都包含您的报税服务。</p>
+      </div>
+      <p class="pay-off pay-ui" id="payCancelled" role="status" hidden>付款未完成，您未被扣款。</p>
+      <div class="entry">
+        <div class="ei">
+          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>报税表审阅</b><small>检查您去年的报税表，找出遗漏的节税机会和稽查风险。如在 60 天内签订方案，此费用可全额抵扣。</small></div><span class="p">$149</span></a>
+          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="REVIEW" hidden>在线付款</button>
+          <span class="test-note pay-ui pay-test" hidden>测试模式：不会实际扣款</span>
+        </div>
+        <div class="ei">
+          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b>IRS 通知函审阅</b><small>说明信函的含义、需要提交什么以及截止日期。如在 60 天内签订稽查顾问服务，此费用可全额抵扣。</small></div><span class="p">$149</span></a>
+          <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="NOTICE" hidden>在线付款</button>
+          <span class="test-note pay-ui pay-test" hidden>测试模式：不会实际扣款</span>
+        </div>
+      </div>
+      <div class="tiers">
+        <div class="tier rv">
+          <h3>Core</h3>
+          <p class="who">工资与投资收入，单一家庭。</p>
+          <div class="price"><small>起价 </small>$950</div>
+          <p class="per">每年</p><p class="scope">包含一份联邦个人报税表和一份州个人报税表。</p>
+          <ul>
+            <li>联邦及州个人报税</li>
+            <li>年终规划备忘录</li>
+            <li>预扣税与预估税检查</li>
+            <li>一次规划通话</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-ghost" data-plan="core" data-svc="filing">选择 Core</a>
+        </div>
+        <div class="tier rec rv">
+          <div class="tag">推荐</div>
+          <h3>Wealth</h3>
+          <p class="who">企业主、房东、股票薪酬、K-1 投资人。</p>
+          <div class="price"><small>起价 </small>$2,800</div>
+          <p class="per">每年</p><p class="scope">包含一份联邦个人报税表和一份州个人报税表。企业、合伙企业及信托报税另行报价。</p>
+          <ul>
+            <li>包含 Core 的全部内容</li>
+            <li>书面年度税务规划</li>
+            <li>重大交易前的投资税务审阅</li>
+            <li>年中跟进通话</li>
+            <li>包含 IRS 通知函审阅</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-primary" data-plan="wealth" data-svc="planning">选择 Wealth</a>
+        </div>
+        <div class="tier rv">
+          <h3>Private Client</h3>
+          <p class="who">多个实体、遗产与赠与规划、跨境资产。</p>
+          <div class="price"><small>起价 </small>$6,500</div>
+          <p class="per">每年</p><p class="scope">包含个人报税。企业、信托及赠与税报税在委托书中报价。</p>
+          <ul>
+            <li>包含 Wealth 的全部内容</li>
+            <li>遗产与赠与税规划，每年更新</li>
+            <li>每季度通话</li>
+            <li>与您的律师和理财顾问协调配合</li>
+            <li>优先回复，通常在一个工作日内</li>
+          </ul>
+          <a href="#inquiry" class="btn btn-ghost" data-plan="private" data-svc="estate">选择 Private Client</a>
+        </div>
+      </div>
+      <div class="loyal">
+        <div><b>老客户费率</b><span>如您的报税表、实体和房产与去年相同，在 1 月 31 日前续约即可沿用去年的费率。</span></div>
+        <div><b>年度续约</b><span>每年签订新的委托书续约。在您的方案年度结束前，我们会与您联系。</span></div>
+        <div><b>您的档案延续使用</b><span>每年都从去年的档案开始，您只需提供有变化的部分。</span></div>
+      </div>
+      <p class="fine">所列价格为起价。最终费用取决于州报税表的数量、经营与租赁附表、K-1s、海外申报表格以及以前年度的问题，并在工作开始前以书面形式约定。已公布的费用在任何调整后至少 30 天内仍然有效。IRS 稽查顾问、企业、信托及赠与税报税、海外账户申报、非营利组织服务、实体注册及注册代理人服务，均在咨询后报价。</p>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>服务流程</h2>
+        <p>文书工作已经自动化，您与 CPA 的时间可以用于真正的专业建议，通过电话进行。</p>
+      </div>
+      <div class="steps">
+        <div class="step rv"><b>填写简短问卷</b><span>只需两分钟，暂时不需要任何文件。</span><br><em>自动</em></div>
+        <div class="step rv"><b>获取您的文件清单</b><span>根据您的回答，您会清楚看到需要准备哪些文件。</span><br><em>自动</em></div>
+        <div class="step rv"><b>电话咨询</b><span>确认通话时间，然后与 CPA 通话。</span><br><em>与 CPA 本人</em></div>
+        <div class="step rv"><b>委托与收费</b><span>您会通过电子邮件收到委托书和账单。<span class="pay-ui pay-flag" hidden>账单可以用银行卡在线支付。</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inquiry">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="bar"></div>
+        <h2>咨询</h2>
+        <p>请告诉我们您的需求。完成后，您会立即收到需要准备的文件清单。</p>
+      </div>
+      <div class="inq">
+        <aside class="aside rv">
+          <h3>接下来的步骤</h3>
+          <ol>
+            <li><span>提交后，您会立即看到文件清单。</span></li>
+            <li><span>我们会发送电子邮件与您确认通话时间，并发送付款链接。</span></li>
+            <li><span>回复期限在 30 天内的信函将优先审阅。</span></li>
+            <li><span>如在 60 天内签约，咨询费可全额抵扣。</span></li>
+          </ol>
+          <p class="ph">更喜欢用电子邮件？ <a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></p>
+        </aside>
+        <firmkit-intake lang="zh" class="wiz" id="wiz" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-intake>
+      </div>
+    </div>
+  </section>
+
+  <section id="consult" class="consult">
+    <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V96L90 70L170 104L260 52L350 92L450 40L560 88L660 58L760 100L860 46L960 84L1060 60L1160 98L1260 54L1350 86L1440 66V160Z" fill="#0c2116"/></svg>
+    <div class="wrap">
+      <h2 class="h2" style="text-align:center">与 CPA 电话咨询</h2>
+      <p class="sub">提交咨询后，我们会与您确认通话时间并发送付款链接。如在 60 天内签约，咨询费可全额抵扣委托费用。</p>
+      <div class="calls">
+        <div class="call"><b>简短通话 · 20 分钟</b><div class="p">$90</div><p class="d">一个问题，或初步查看 IRS 信函。</p><a class="btn btn-light" href="#inquiry" data-pay="call20" data-plan="call-20">预约 20 分钟</a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL20" hidden>在线付款</button><span class="test-note pay-ui pay-test" hidden>测试模式：不会实际扣款</span></div>
+        <div class="call"><b>完整咨询 · 45 分钟</b><div class="p">$180</div><p class="d">税务规划、遗产与赠与，或稽查应对策略。</p><a class="btn btn-light" href="#inquiry" data-pay="call45" data-plan="call-45">预约 45 分钟</a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL45" hidden>在线付款</button><span class="test-note pay-ui pay-test" hidden>测试模式：不会实际扣款</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head"><div class="bar"></div><h2>常见问题（Q&amp;A）</h2></div>
+      <div class="faq">
+        <details><summary>通话前需要先发送文件吗？</summary><p>不需要。通话时请把文件放在手边即可。您委托我们之后，我们会告诉您如何安全地提交文件。请不要通过电子邮件发送税务文件或您的社会安全号码。</p></details>
+        <details><summary>我收到了 IRS 的信函，首先该怎么做？</summary><p>请查看信函上的回复期限，切勿置之不理。请开始咨询并选择“IRS 稽查或通知函”。回复期限在 30 天内的信函会被标记为优先审阅。</p></details>
+        <details><summary>你们提供投资建议吗？</summary><p>不提供。我们只就投资决策的税务结果提供建议。我们不推荐证券，也不管理资金，并与您的理财顾问合作。</p></details>
+        <details><summary>你们为佐治亚州以外的客户服务吗？</summary><p>是的。咨询通过电话进行，文件在线传送。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactH">
+    <div class="wrap">
+      <h2 class="sr" id="contactH">联系方式</h2>
+      <div class="contact">
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div><h3>电子邮件</h3><a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></div>
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></div><h3>电话</h3><a href="tel:+17703835455">(770) 383-5455</a><div style="font-size:.86em;opacity:.78;margin-top:2px">（欢迎并优先使用短信）</div></div>
+        <div class="item"><div class="icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>办公室</h3><a href="https://www.google.com/maps/search/?api=1&query=4550+N+Point+Pkwy+Suite+200+Alpharetta+GA+30022" target="_blank" rel="noopener">4550 N Point Pkwy, Suite 200<br>Alpharetta, GA 30022</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="news" id="newsletter">
+  <div class="wrap">
+    <div>
+      <h2>税务规划简讯</h2>
+      <p>为高收入家庭提供规划思路和 IRS 最新动态，每年发送几次。绝无垃圾邮件。</p>
+    </div>
+    <div>
+      <firmkit-newsletter lang="zh" id="news" data-key="pk_E0RlfOno3olvDyUtyQ" data-api="https://vklsyzgrxikpdewazmjg.supabase.co/functions/v1/firmkit/v1"></firmkit-newsletter>
+      <div class="tiny">在任何一封邮件中一键即可退订。</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="fb"><img src="/logo.png" alt="" width="113" height="120">Hansol CPA LLC · 한솔회계법인</div>
+      <small>本网站上的信息属于一般性信息，并非针对您个人情况的税务、法律、会计或投资建议。与我们联系或支付咨询费并不构成客户关系；客户关系自签署委托书时开始。Hansol CPA 不提供法律服务或投资顾问服务。</small>
+    </div>
+    <div>© <span id="yr">2026</span> Hansol CPA LLC</div>
+    <p class="ai-note">本页面借助 AI 翻译。如有任何不清楚之处，以英文页面为准，我们也很乐意用英语或韩语为您解释。 <a href="/" hreflang="en" lang="en" data-lang="en">English</a></p>
+  </div>
+</footer>
+
+<dialog class="paydlg pay-ui" id="payDlg" aria-label="在线付款" hidden>
+  <form id="payForm" novalidate>
+    <h3 id="payDlgTitle">在线付款</h3>
+    <div class="item"><b id="payItem"></b><span class="amt" id="payAmt"></span></div>
+    <div class="field"><label for="p_name">全名</label><input id="p_name" autocomplete="name" maxlength="120"></div>
+    <div class="field"><label for="p_email">电子邮件</label><input id="p_email" type="email" autocomplete="email" maxlength="200"></div>
+    <p class="secure">您将被转到 Stripe 的安全付款页面。银行卡信息在该页面输入，而不是在本网站上。</p>
+    <span class="test-note pay-ui pay-test" hidden>测试模式：不会实际扣款</span>
+    <div class="err" id="payErr" role="alert"></div>
+    <div class="wnav"><button type="button" class="btn btn-ghost" id="payClose">取消</button><button type="submit" class="btn btn-primary" id="paySubmit">继续付款</button></div>
+  </form>
+</dialog>
+
+<script type="application/json" id="i18n">{"plan": "{name} 方案", "payFor": "在线付款：{item}", "items": {"REVIEW": "报税表审阅", "NOTICE": "IRS 通知函审阅", "CALL20": "简短通话 · 20 分钟", "CALL45": "完整咨询 · 45 分钟"}, "inv": {"for": "{name} 的账单", "yours": "您的账单", "desc": "说明", "amount": "金额", "secure": "您将被转到 Stripe 的安全付款页面。银行卡信息在该页面输入，而不是在本网站上。", "test": "测试模式：不会实际扣款", "pay": "支付账单"}, "pm": {"eName": "请输入您的姓名。", "eEmail": "请输入有效的电子邮件地址。", "rate": "尝试次数过多。请在一小时后重试，或发送电子邮件至 contact@hansolcpa.com。", "fail": "无法打开付款页面。请重试，或发送电子邮件至 contact@hansolcpa.com。", "going": "正在打开 Stripe…", "loading": "正在加载您的账单…", "unavailable": "目前无法在线付款。请发送电子邮件至 contact@hansolcpa.com，我们会协助您付款。", "notFound": "找不到此账单。请检查您邮件中的链接，或发送电子邮件至 contact@hansolcpa.com。", "paid": "此账单已付清。谢谢您。", "void": "此账单已取消。如有疑问，请发送电子邮件至 contact@hansolcpa.com。", "processing": "您的银行付款正在处理中，无需再次付款。", "busy": "此账单之前打开的付款页面仍在进行中。请在该页面完成付款，或约 30 分钟后重试。"}}</script>
+<script>
+{
+  // Invoice link token. It arrives as /#pay=<token> (a fragment is never sent to a web server) or, in older emails,
+  // /?pay=<token>. It is taken out of the address FIRST, before anything else on the page runs (the widget scripts
+  // are deferred and run after this script), so it does not stay in the address bar, is not copied with the URL
+  // and is not passed on. It is kept for this browser tab only, so a reload still shows the invoice.
+  const payToken = (() => {
+    const RE = /^[A-Za-z0-9_-]{20,100}$/, KEY = "hansol-invoice-token";
+    let found = "", store = null;
+    try { store = window.sessionStorage; } catch (e) {}
+    try {
+      const u = new URL(location.href), m = /^#pay=([A-Za-z0-9_-]{20,100})$/.exec(u.hash), q = u.searchParams.get("pay") || "";
+      if (m) { found = m[1]; u.hash = ""; }
+      if (u.searchParams.has("pay")) { if (!found && RE.test(q)) found = q; u.searchParams.delete("pay"); if (u.hash === "#pay") u.hash = ""; }
+      if (u.href !== location.href) history.replaceState(null, "", u.href);
+    } catch (e) {}
+    try {
+      if (new URLSearchParams(location.search).get("paid") === "1") { if (store) store.removeItem(KEY); return ""; } // paid: nothing more to show
+      if (found && store) store.setItem(KEY, found);
+      if (!found && store) { const kept = store.getItem(KEY) || ""; if (RE.test(kept)) found = kept; }
+    } catch (e) {}
+    return RE.test(found) ? found : "";
+  })();
+  // Another invoice link opened in the same tab only changes the fragment, so the page is not loaded again and the
+  // code above does not run: reload, so the new token is taken out of the address and the new invoice is shown.
+  window.addEventListener("hashchange", () => { if (/^#pay=[A-Za-z0-9_-]{20,100}$/.test(location.hash)) location.reload(); });
+  const CONFIG = {
+    // Online payments (Stripe Checkout). The pay UI stays hidden unless GET /config says it is enabled.
+    payApi: "https://qxzqwxlzbsxzlmwbuhet.supabase.co/functions/v1/pay",
+    // Stripe payment links. While empty, the booking buttons open the inquiry form instead.
+    pay: { call20: "", call45: "" }
+  };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const I = JSON.parse(document.getElementById("i18n").textContent);
+  const lang = document.documentElement.getAttribute("data-lang") || "en";
+  const wiz = document.getElementById("wiz");
+  const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
+  const setMenu = open => { mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
+  menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
+  mmenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
+  const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
+  wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
+
+  // Language menu: remember an explicit choice (the English page at / uses it), close on outside click or Escape.
+  const langMenu = document.getElementById("langMenu");
+  langMenu.addEventListener("toggle", () => { if (langMenu.open) setMenu(false); });
+  menuBtn.addEventListener("click", () => { langMenu.open = false; });
+  langMenu.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
+  document.addEventListener("click", e => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
+
+  // The name of the plan or paid item a button chose, shown above the form as "Selected: ...".
+  const planLabel = a => {
+    if (!a.dataset.plan) return null;
+    const tier = a.closest(".tier");
+    if (tier) return I.plan.replace("{name}", tier.querySelector("h3").textContent.trim());
+    const b = (a.closest(".call") || a).querySelector("b");
+    return b ? b.textContent.trim() : null;
+  };
+  // Service cards, plan buttons and booking buttons preselect the inquiry form.
+  document.querySelectorAll("[data-svc],[data-plan],[data-pay]").forEach(a => a.addEventListener("click", e => {
+    const link = CONFIG.pay[a.dataset.pay || ""];
+    if (link) { e.preventDefault(); location.href = link; return; }
+    if (wiz.select) wiz.select(a.dataset.svc || "", a.dataset.plan || "", planLabel(a));
+    else { if (a.dataset.svc) wiz.setAttribute("service", a.dataset.svc); if (a.dataset.plan) wiz.setAttribute("plan", a.dataset.plan); }
+    // On phones the form sits below the "What happens next" panel; go straight to the form.
+    if (a.getAttribute("href") === "#inquiry" && matchMedia("(max-width:860px)").matches) {
+      e.preventDefault(); wiz.scrollIntoView({ block: "start" });
+      try { history.replaceState(null, "", "#inquiry"); } catch (x) {}
+    }
+  }));
+
+  // ---- Online payment (Stripe Checkout) ----
+  // Feature flag: nothing below shows unless GET /config returns enabled:true. If the pay function is
+  // unreachable or returns anything else, the page stays exactly as it is without payments.
+  // The browser never decides an amount: the server prices fixed items and stores invoice amounts.
+  const PAY_ITEMS = {
+    REVIEW: { name: I.items.REVIEW, price: "149" },
+    NOTICE: { name: I.items.NOTICE, price: "149" },
+    CALL20: { name: I.items.CALL20, price: "90" },
+    CALL45: { name: I.items.CALL45, price: "180" }
+  };
+  const pm = k => esc(I.pm[k]);
+  // Each "Pay online" button says what it pays for.
+  document.querySelectorAll(".pay-btn[data-product]").forEach(b => {
+    const it = PAY_ITEMS[b.dataset.product];
+    if (it) b.setAttribute("aria-label", I.payFor.replace("{item}", it.name) + ", $" + it.price);
+  });
+  // The old payment service writes its emails in English or Korean.
+  const payLang = lang === "ko" ? "ko" : "en";
+  const dollars = c => "$" + Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + String(c % 100).padStart(2, "0");
+  const payCall = async (path, payload) => {
+    const ctl = "AbortController" in window ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), 10000) : 0;
+    try {
+      const init = payload ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) } : {};
+      if (ctl) init.signal = ctl.signal;
+      const r = await fetch(CONFIG.payApi + path, init);
+      const j = await r.json().catch(() => ({}));
+      return { status: r.status, data: j || {} };
+    } finally { clearTimeout(timer); }
+  };
+  const goStripe = url => { if (typeof url === "string" && url.indexOf("https://checkout.stripe.com/") === 0) { location.href = url; return true; } return false; };
+  const params = new URLSearchParams(location.search);
+  const INV_STATES = ["paid", "void", "processing"];
+
+  // Return from Stripe. The URL alone proves nothing, so this only tells the visitor what to expect;
+  // the payment itself is recorded by the Stripe webhook on the server. Shown only when payments are enabled.
+  const paidFlag = params.get("paid");
+  if (paidFlag === "1" || paidFlag === "0") {
+    try { history.replaceState(null, "", location.pathname + (location.hash.indexOf("#pay=") === 0 ? "" : location.hash)); } catch (e) {}
+  }
+  const showReturn = () => {
+    if (paidFlag !== "1" && paidFlag !== "0") return;
+    const el = document.getElementById(paidFlag === "1" ? "paid" : "payCancelled");
+    el.hidden = false;
+    el.scrollIntoView({ block: "center" });
+  };
+
+  // Fixed-price items: a small dialog for name and email, then Stripe Checkout.
+  const dlg = document.getElementById("payDlg"), payForm = document.getElementById("payForm");
+  const payErr = document.getElementById("payErr"), paySubmit = document.getElementById("paySubmit");
+  const canDialog = !!dlg && typeof dlg.showModal === "function";
+  let payProduct = "", payOpener = null;
+  const closeDlg = () => { if (dlg.open) dlg.close(); };
+  if (canDialog) {
+    dlg.addEventListener("close", () => { dlg.hidden = true; if (payOpener) payOpener.focus(); });
+    dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); }); // click on the backdrop
+    dlg.addEventListener("keydown", e => { // keep Tab inside the dialog; Esc is handled by the browser
+      if (e.key !== "Tab") return;
+      const f = [...dlg.querySelectorAll("input,button")].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    document.getElementById("payClose").onclick = closeDlg;
+    document.querySelectorAll(".pay-btn[data-product]").forEach(b => b.addEventListener("click", () => {
+      const it = PAY_ITEMS[b.dataset.product]; if (!it) return;
+      payProduct = b.dataset.product; payOpener = b;
+      document.getElementById("payItem").textContent = it.name;
+      document.getElementById("payAmt").textContent = "$" + it.price;
+      const n = document.getElementById("p_name"), m = document.getElementById("p_email");
+      if (!n.value && st.name) n.value = st.name;
+      if (!m.value && st.email) m.value = st.email;
+      payErr.innerHTML = ""; paySubmit.disabled = false;
+      dlg.hidden = false; dlg.showModal();
+      (n.value ? m.value ? paySubmit : m : n).focus();
+    }));
+    payForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (paySubmit.disabled) return;
+      const name = document.getElementById("p_name").value.trim(), email = document.getElementById("p_email").value.trim();
+      if (name.length < 2) { payErr.innerHTML = pm("eName"); document.getElementById("p_name").focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { payErr.innerHTML = pm("eEmail"); document.getElementById("p_email").focus(); return; }
+      paySubmit.disabled = true; payErr.innerHTML = pm("going");
+      let res = null;
+      try { res = await payCall("/checkout", { product: payProduct, name, email, lang: payLang }); } catch (err) {}
+      if (res && res.status === 200 && goStripe(res.data.url)) return; // leave the button disabled while the browser navigates
+      payErr.innerHTML = pm(res && res.status === 429 ? "rate" : "fail");
+      paySubmit.disabled = false;
+    });
+  }
+
+  // Invoice pay view. The link is /#pay=<token> (older emails: /?pay=<token>#pay); payToken was taken out of the
+  // address at the top of this script.
+  const payBox = document.getElementById("payBox"), paySec = document.getElementById("pay");
+  async function showInvoice(enabled) {
+    paySec.hidden = false;
+    if (!enabled) { payBox.innerHTML = `<p>${pm("unavailable")}</p>`; return; }
+    payBox.innerHTML = `<p>${pm("loading")}</p>`;
+    let res = null;
+    try { res = await payCall("/invoice", { token: payToken }); } catch (e) {} // POST: the token stays out of request logs
+    if (!res || (res.status !== 200 && res.status !== 404 && res.status !== 429)) { payBox.innerHTML = `<p>${pm("unavailable")}</p>`; return; }
+    if (res.status === 429) { payBox.innerHTML = `<p>${pm("rate")}</p>`; return; }
+    const inv = res.data && res.data.invoice;
+    if (res.status === 404 || !inv) { payBox.innerHTML = `<p>${pm("notFound")}</p>`; return; }
+    const amt = Number.isInteger(inv.amount_cents) ? dollars(inv.amount_cents) : "";
+    const who = inv.first_name ? esc(I.inv.for.replace("{name}", inv.first_name)) : esc(I.inv.yours);
+    const status = INV_STATES.includes(inv.status) ? `<p><b>${pm(inv.status)}</b></p>` : "";
+    payBox.innerHTML = `<h2>${who}</h2>
+      <dl><dt>${esc(I.inv.desc)}</dt><dd>${esc(inv.description)}</dd><dt>${esc(I.inv.amount)}</dt><dd>${esc(amt)}</dd></dl>
+      ${status}
+      ${inv.status === "open" ? `<p class="secure">${esc(I.inv.secure)}</p>
+        <span class="test-note pay-ui pay-test" hidden>${esc(I.inv.test)}</span>
+        <div class="err" id="invErr" role="alert"></div>
+        <button type="button" class="btn btn-primary" id="invPay">${esc(I.inv.pay)}</button>` : ""}`;
+    if (payConfig && payConfig.mode === "test") payBox.querySelectorAll(".pay-test").forEach(x => { x.hidden = false; });
+    const btn = document.getElementById("invPay");
+    if (btn) btn.onclick = async () => {
+      const err = document.getElementById("invErr");
+      btn.disabled = true; err.innerHTML = pm("going");
+      let r = null;
+      try { r = await payCall("/invoice-checkout", { token: payToken, lang: payLang }); } catch (e) {}
+      if (r && r.status === 200 && goStripe(r.data.url)) return;
+      if (r && r.status === 409 && INV_STATES.includes(r.data.error)) { showInvoice(true); return; } // paid, void or processing meanwhile
+      err.innerHTML = pm(r && r.status === 429 ? "rate" : r && r.status === 409 && r.data.error === "busy" ? "busy" : "fail");
+      btn.disabled = false;
+    };
+  }
+
+  let payConfig = null;
+  (async () => {
+    try {
+      const r = await payCall("/config");
+      if (r.status === 200 && r.data && r.data.enabled === true) payConfig = r.data;
+    } catch (e) {}
+    if (payConfig) {
+      document.querySelectorAll(".pay-flag").forEach(x => { x.hidden = false; });
+      showReturn();
+      if (canDialog) document.querySelectorAll(".pay-btn[data-product]").forEach(b => { b.hidden = false; });
+      if (payConfig.mode === "test" && canDialog) document.querySelectorAll(".pay-test").forEach(x => { x.hidden = false; });
+    }
+    if (payToken) {
+      await showInvoice(!!payConfig);
+      paySec.scrollIntoView({ block: "start" });
+    }
+  })();
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" });
+    rv.forEach(el => io.observe(el));
+  } else rv.forEach(el => el.classList.add("in"));
+}
+</script>
+</body>
+</html>
