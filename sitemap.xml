@@ -13,6 +13,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
   <url>
     <loc>https://hansolcpa.com/ko/</loc>
@@ -27,6 +28,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
   <url>
     <loc>https://hansolcpa.com/es/</loc>
@@ -41,6 +43,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
   <url>
     <loc>https://hansolcpa.com/zh/</loc>
@@ -55,6 +58,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
   <url>
     <loc>https://hansolcpa.com/tl/</loc>
@@ -69,6 +73,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
   <url>
     <loc>https://hansolcpa.com/vi/</loc>
@@ -83,6 +88,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
   <url>
     <loc>https://hansolcpa.com/ar/</loc>
@@ -97,6 +103,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
   <url>
     <loc>https://hansolcpa.com/fr/</loc>
@@ -111,6 +118,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
   <url>
     <loc>https://hansolcpa.com/pt/</loc>
@@ -125,6 +133,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
   <url>
     <loc>https://hansolcpa.com/hi/</loc>
@@ -139,5 +148,6 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://hansolcpa.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://hansolcpa.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://hansolcpa.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hansolcpa.com/"/>
   </url>
 </urlset>

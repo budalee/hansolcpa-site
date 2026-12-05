@@ -8,6 +8,14 @@
   // The English page at / is the default. A visitor whose saved choice is another language, or (with no saved choice)
   // whose system language is Korean, is sent to that language's page. Query and fragment (invoice links) are kept.
   if (document.documentElement.getAttribute("data-lang") !== "en" || location.pathname !== "/") return;
+  // Invoice links and the return from Stripe are handled on this page; they never trigger a redirect.
+  if (/[?&](pay|paid)=/.test(location.search) || /^#pay=/.test(location.hash)) return;
+  // "?lang=en" = the visitor chose English (works even where the browser blocks storage).
+  if (/[?&]lang=en(&|$)/.test(location.search)) {
+    try { localStorage.setItem("hansol-lang", "en"); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])lang=en(&|$)/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+    return;
+  }
   var saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
   var want = saved || (/^ko\b/i.test(navigator.language || "") ? "ko" : "en");
   if (want !== "en" && /^(es|zh|tl|vi|ar|fr|ko|pt|hi)$/.test(want)) location.replace("/" + want + "/" + location.search + location.hash);
@@ -84,7 +92,7 @@
   .langmenu summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
   .langmenu[open] summary,.langmenu summary:hover{background:var(--g2);color:#fff}
   .lm-code{display:none}
-  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
+  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;max-height:calc(100vh - 90px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
   [dir=rtl] nav ul.lm-list{right:auto;left:0}
   .lm-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15.5px;color:#26302a}
   .lm-list a:hover{background:#f1f5f1;color:var(--g2)}
@@ -359,9 +367,9 @@
         <li class="hide-m"><a href="#pricing">Preços</a></li>
         <li class="hide-m"><a href="#process">Como funciona</a></li>
         <li class="hide-m"><a href="/portal/">Área do cliente</a></li>
-        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">Português</span><span class="lm-code" aria-hidden="true">PT</span></summary><ul class="lm-list"><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="true">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
+        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">Português</span><span class="lm-code" aria-hidden="true">PT</span></summary><ul class="lm-list"><li><a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="true">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
         <li class="menu-li"><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></li>
-        <li class="hide-m"><a class="nav-cta" href="#inquiry">Fale conosco</a></li>
+        <li class="hide-m"><a class="nav-cta" href="#inquiry">Solicitação</a></li>
       </ul>
     </nav>
   </div>
@@ -371,7 +379,7 @@
     <a href="#intl">Internacional</a>
     <a href="#pricing">Preços</a>
     <a href="#process">Como funciona</a>
-    <a class="mm-cta" href="#inquiry">Fale conosco</a>
+    <a class="mm-cta" href="#inquiry">Solicitação</a>
     <a href="/portal/">Área do cliente: enviar documentos</a>
   </div>
 </header>
@@ -527,7 +535,7 @@
         <h2>Para famílias com vínculos em outro país</h2>
         <p>As dúvidas sobre impostos dos EUA mais comuns quando há dinheiro, bens ou familiares fora dos EUA.</p>
       </div>
-      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>Contas no exterior</b><span class="s">Declaração de contas bancárias e de corretora no exterior (FBAR, Form 8938).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Doações de familiares no exterior</b><span class="s">Quando uma doação de pais ou parentes no exterior precisa ser declarada (Form 3520).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Herança do exterior</b><span class="s">Declaração nos EUA e base fiscal de bens herdados em outro país.</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>Venda de imóvel no exterior</b><span class="s">Imposto dos EUA sobre a venda de uma casa ou terreno em outro país.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Renda tributada em dois países</b><span class="s">Como solicitar o crédito por imposto estrangeiro (foreign tax credit) pelo imposto pago no exterior sobre a mesma renda.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Mudança para os EUA ou saída dos EUA</b><span class="s">Residência fiscal e declaração no ano da mudança.</span></div></a></div>
+      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>Contas no exterior</b><span class="s">Declaração de contas bancárias e de corretora no exterior (FBAR, Form 8938).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Doações de familiares no exterior</b><span class="s">Quando uma doação de pais ou parentes no exterior precisa ser declarada (Form 3520).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Herança do exterior</b><span class="s">Obrigações de declaração nos EUA e base fiscal dos bens recebidos por herança do exterior.</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>Venda de imóvel no exterior</b><span class="s">Imposto dos EUA sobre a venda de uma casa ou terreno em outro país.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Renda tributada em dois países</b><span class="s">Como solicitar o crédito por imposto estrangeiro (foreign tax credit) pelo imposto pago no exterior sobre a mesma renda.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Mudança para os EUA ou saída dos EUA</b><span class="s">Residência fiscal e declaração no ano da mudança.</span></div></a></div>
       <p class="fine">Orientamos sobre impostos dos EUA. Para os impostos e as leis do outro país, trabalhamos em conjunto com o seu consultor de lá.</p>
     </div>
   </section>
@@ -542,12 +550,12 @@
       <p class="pay-off pay-ui" id="payCancelled" role="status" hidden>O pagamento não foi concluído. Nenhum valor foi cobrado.</p>
       <div class="entry">
         <div class="ei">
-          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>Análise da declaração de impostos</b><small>Revisão da declaração do ano passado em busca de economias perdidas e riscos de auditoria. Valor creditado integralmente em um plano contratado em até 60 dias.</small></div><span class="p">$149</span></a>
+          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>Análise da declaração de impostos</b><small>Analisamos a declaração do ano passado para identificar oportunidades de economia não aproveitadas e riscos de auditoria. O valor pago pela análise será abatido integralmente dos honorários de um plano se você assinar a carta de contratação em até 60 dias.</small></div><span class="p">$149</span></a>
           <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="REVIEW" hidden>Pagar online</button>
           <span class="test-note pay-ui pay-test" hidden>Modo de teste — nenhuma cobrança real</span>
         </div>
         <div class="ei">
-          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b>Análise de notificação do IRS</b><small>O que a carta significa, o que enviar e até quando. Valor creditado integralmente na assessoria em auditoria contratada em até 60 dias.</small></div><span class="p">$149</span></a>
+          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b>Análise de notificação do IRS</b><small>Explicamos o que a carta significa, o que enviar e até quando. O valor pago pela análise será abatido integralmente dos honorários de assessoria em auditoria se você assinar a carta de contratação em até 60 dias.</small></div><span class="p">$149</span></a>
           <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="NOTICE" hidden>Pagar online</button>
           <span class="test-note pay-ui pay-test" hidden>Modo de teste — nenhuma cobrança real</span>
         </div>
@@ -583,7 +591,7 @@
         </div>
         <div class="tier rv">
           <h3>Private Client</h3>
-          <p class="who">Várias empresas, planejamento sucessório e de doações, bens em outros países.</p>
+          <p class="who">Várias entidades, planejamento sucessório e de doações, bens em outros países.</p>
           <div class="price"><small>a partir de </small>$6,500</div>
           <p class="per">por ano</p><p class="scope">Declarações individuais incluídas. Declarações de empresas, trusts e de imposto sobre doação são orçadas na carta de contratação.</p>
           <ul>
@@ -597,11 +605,11 @@
         </div>
       </div>
       <div class="loyal">
-        <div><b>Valor para clientes que renovam</b><span>Renove até 31 de janeiro e os seus honorários continuam no valor do ano passado, se você tiver as mesmas declarações, empresas e imóveis do ano passado.</span></div>
+        <div><b>Valor para clientes que renovam</b><span>Renove até 31 de janeiro e mantenha os honorários do ano passado se você tiver as mesmas declarações, entidades e propriedades do ano passado.</span></div>
         <div><b>Renovação anual</b><span>Renove todos os anos com uma nova carta de contratação. Entraremos em contato antes do fim do ano do seu plano.</span></div>
         <div><b>O seu histórico é mantido</b><span>Cada ano começa a partir do arquivo do ano anterior, então você só envia o que mudou.</span></div>
       </div>
-      <p class="fine">Os preços são valores iniciais. Os honorários finais dependem do número de declarações estaduais, de anexos de empresas e de aluguéis, de K-1s, de formulários de declaração de bens no exterior e de pendências de anos anteriores, e são acordados por escrito antes de o trabalho começar. Os honorários publicados são respeitados por pelo menos 30 dias após qualquer alteração. Assessoria em auditorias do IRS, declarações de empresas, trusts e de imposto sobre doação, declaração de contas no exterior, serviços para organizações sem fins lucrativos, registro de empresas e serviço de agente registrado são orçados após a consulta.</p>
+      <p class="fine">Os preços informados são valores iniciais. Os honorários finais dependem do número de declarações estaduais, de anexos de empresas e de aluguéis, de formulários K-1s e de formulários de informações fiscais internacionais, além de questões de anos anteriores. Os honorários são acordados por escrito antes do início do trabalho. Os honorários publicados são respeitados por pelo menos 30 dias após qualquer alteração. A assessoria em auditorias do IRS, as declarações de empresas, trusts e do imposto sobre doações, a declaração de contas no exterior, os serviços para organizações sem fins lucrativos, o registro de empresas e o serviço de agente registrado são orçados após a consulta.</p>
     </div>
   </section>
 
@@ -635,7 +643,7 @@
             <li><span>Você vê a sua lista de documentos assim que enviar.</span></li>
             <li><span>Enviaremos um e-mail para confirmar o horário da ligação, com um link de pagamento.</span></li>
             <li><span>Cartas com prazo de resposta de até 30 dias são analisadas primeiro.</span></li>
-            <li><span>O valor da consulta é creditado integralmente se você contratar em até 60 dias.</span></li>
+            <li><span>O valor da consulta será abatido integralmente dos honorários se você assinar a carta de contratação em até 60 dias.</span></li>
           </ol>
           <p class="ph">Prefere e-mail? <a href="mailto:contact@hansolcpa.com">contact@hansolcpa.com</a></p>
         </aside>
@@ -648,7 +656,7 @@
     <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V96L90 70L170 104L260 52L350 92L450 40L560 88L660 58L760 100L860 46L960 84L1060 60L1160 98L1260 54L1350 86L1440 66V160Z" fill="#0c2116"/></svg>
     <div class="wrap">
       <h2 class="h2" style="text-align:center">Consulta por telefone com o CPA</h2>
-      <p class="sub">Envie uma solicitação e confirmaremos o horário da ligação, com um link de pagamento. O valor da consulta é creditado integralmente nos honorários do serviço se você contratar em até 60 dias.</p>
+      <p class="sub">Envie uma solicitação. Confirmaremos o horário da ligação e enviaremos um link de pagamento. O valor da consulta será abatido integralmente dos honorários do serviço se você assinar a carta de contratação em até 60 dias.</p>
       <div class="calls">
         <div class="call"><b>Ligação rápida · 20 minutos</b><div class="p">$90</div><p class="d">Uma pergunta ou uma primeira análise de uma carta do IRS.</p><a class="btn btn-light" href="#inquiry" data-pay="call20" data-plan="call-20">Solicitar 20 minutos</a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL20" hidden>Pagar online</button><span class="test-note pay-ui pay-test" hidden>Modo de teste — nenhuma cobrança real</span></div>
         <div class="call"><b>Consulta completa · 45 minutos</b><div class="p">$180</div><p class="d">Planejamento, herança e doação, ou estratégia para auditoria.</p><a class="btn btn-light" href="#inquiry" data-pay="call45" data-plan="call-45">Solicitar 45 minutos</a><button type="button" class="btn btn-line pay-btn pay-ui" data-product="CALL45" hidden>Pagar online</button><span class="test-note pay-ui pay-test" hidden>Modo de teste — nenhuma cobrança real</span></div>
@@ -661,7 +669,7 @@
       <div class="sec-head"><div class="bar"></div><h2>Perguntas e respostas (P&amp;R)</h2></div>
       <div class="faq">
         <details><summary>Preciso enviar documentos antes da ligação?</summary><p>Não. Tenha-os em mãos durante a ligação. Depois que você nos contratar, informaremos como compartilhar os documentos com segurança. Por favor, não envie documentos fiscais nem o seu número de Seguro Social (Social Security) por e-mail.</p></details>
-        <details><summary>Recebi uma carta do IRS. O que devo fazer primeiro?</summary><p>Verifique o prazo de resposta na carta e não a ignore. Inicie uma solicitação e escolha "Auditoria ou notificação do IRS". Cartas com prazo de até 30 dias são marcadas para análise prioritária.</p></details>
+        <details><summary>Recebi uma carta do IRS. O que devo fazer primeiro?</summary><p>Verifique o prazo de resposta na carta e não a ignore. Inicie uma solicitação e escolha &quot;Auditoria ou notificação do IRS&quot;. Cartas com prazo de até 30 dias são marcadas para análise prioritária.</p></details>
         <details><summary>Vocês dão consultoria de investimentos?</summary><p>Não. Orientamos sobre as consequências tributárias das decisões de investimento. Não recomendamos valores mobiliários nem administramos recursos, e trabalhamos em conjunto com o seu consultor financeiro.</p></details>
         <details><summary>Vocês atendem clientes fora da Geórgia?</summary><p>Sim. As consultas são feitas por telefone e os documentos são trocados online.</p></details>
       </div>
@@ -700,7 +708,7 @@
       <small>As informações deste site são gerais e não constituem orientação tributária, jurídica, contábil ou de investimentos para a sua situação. Entrar em contato conosco ou pagar por uma consulta não cria uma relação de cliente; ela começa quando uma carta de contratação é assinada. A Hansol CPA não presta serviços jurídicos nem serviços de consultoria de investimentos.</small>
     </div>
     <div>© <span id="yr">2026</span> Hansol CPA LLC</div>
-    <p class="ai-note">Esta página foi traduzida com a ajuda de IA. Se algo não estiver claro, prevalece a versão em inglês, e teremos prazer em explicar em inglês ou coreano. <a href="/" hreflang="en" lang="en" data-lang="en">English</a></p>
+    <p class="ai-note">Esta página foi traduzida com a ajuda de IA. Se algo não estiver claro, prevalece a versão em inglês, e teremos prazer em explicar em inglês ou coreano. <a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></p>
   </div>
 </footer>
 
@@ -757,7 +765,13 @@
   const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
   const setMenu = open => { mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
   menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
-  mmenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  // A menu link closes the menu; focus moves to the section it opened, not to a hidden link.
+  mmenu.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    setMenu(false);
+    const id = a.getAttribute("href") || "";
+    if (id.charAt(0) === "#") { const t = document.getElementById(id.slice(1)); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); setTimeout(() => t.focus({ preventScroll: true }), 0); } }
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
   const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
   wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
@@ -766,7 +780,7 @@
   const langMenu = document.getElementById("langMenu");
   langMenu.addEventListener("toggle", () => { if (langMenu.open) setMenu(false); });
   menuBtn.addEventListener("click", () => { langMenu.open = false; });
-  langMenu.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
+  document.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
   document.addEventListener("click", e => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
 

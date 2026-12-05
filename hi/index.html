@@ -8,6 +8,14 @@
   // The English page at / is the default. A visitor whose saved choice is another language, or (with no saved choice)
   // whose system language is Korean, is sent to that language's page. Query and fragment (invoice links) are kept.
   if (document.documentElement.getAttribute("data-lang") !== "en" || location.pathname !== "/") return;
+  // Invoice links and the return from Stripe are handled on this page; they never trigger a redirect.
+  if (/[?&](pay|paid)=/.test(location.search) || /^#pay=/.test(location.hash)) return;
+  // "?lang=en" = the visitor chose English (works even where the browser blocks storage).
+  if (/[?&]lang=en(&|$)/.test(location.search)) {
+    try { localStorage.setItem("hansol-lang", "en"); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])lang=en(&|$)/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+    return;
+  }
   var saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
   var want = saved || (/^ko\b/i.test(navigator.language || "") ? "ko" : "en");
   if (want !== "en" && /^(es|zh|tl|vi|ar|fr|ko|pt|hi)$/.test(want)) location.replace("/" + want + "/" + location.search + location.hash);
@@ -84,7 +92,7 @@
   .langmenu summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
   .langmenu[open] summary,.langmenu summary:hover{background:var(--g2);color:#fff}
   .lm-code{display:none}
-  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
+  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;max-height:calc(100vh - 90px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
   [dir=rtl] nav ul.lm-list{right:auto;left:0}
   .lm-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15.5px;color:#26302a}
   .lm-list a:hover{background:#f1f5f1;color:var(--g2)}
@@ -359,7 +367,7 @@
         <li class="hide-m"><a href="#pricing">फीस</a></li>
         <li class="hide-m"><a href="#process">प्रक्रिया</a></li>
         <li class="hide-m"><a href="/portal/">क्लाइंट लॉगिन</a></li>
-        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">हिन्दी</span><span class="lm-code" aria-hidden="true">हि</span></summary><ul class="lm-list"><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi" aria-current="true">हिन्दी</a></li></ul></details></li>
+        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="भाषा"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">हिन्दी</span><span class="lm-code" aria-hidden="true">हि</span></summary><ul class="lm-list"><li><a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi" aria-current="true">हिन्दी</a></li></ul></details></li>
         <li class="menu-li"><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="मेनू"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></li>
         <li class="hide-m"><a class="nav-cta" href="#inquiry">संपर्क करें</a></li>
       </ul>
@@ -398,7 +406,7 @@
           Hansol CPA उच्च आय और उच्च नेट वर्थ वाले व्यक्तियों को इनकम टैक्स, विरासत और गिफ्ट टैक्स, और निवेश के फैसलों के टैक्स पहलू के लिए पहले से योजना बनाने में मदद करता है। हम IRS ऑडिट का सामना कर रहे क्लाइंट्स को सलाह भी देते हैं और नॉनप्रॉफिट व बिज़नेस एंटिटी भी बनाते हैं, English या Korean में।
         </p>
         <div class="btns">
-          <a href="#inquiry" class="btn btn-gold">2 मिनट में पूछताछ शुरू करें</a>
+          <a href="#inquiry" class="btn btn-gold">2 मिनट की पूछताछ शुरू करें</a>
           <a href="#consult" class="btn btn-line">फ़ोन कंसल्टेशन बुक करें</a>
         </div>
       </div>
@@ -527,7 +535,7 @@
         <h2>दूसरे देश से जुड़े परिवारों के लिए</h2>
         <p>जब पैसा, संपत्ति या परिवार U.S. के बाहर हो, तब सबसे ज़्यादा उठने वाले U.S. टैक्स सवाल।</p>
       </div>
-      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>विदेश में खाते</b><span class="s">विदेशी बैंक और ब्रोकरेज खातों की रिपोर्टिंग (FBAR, Form 8938)।</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>विदेश में रहने वाले परिवार से गिफ्ट</b><span class="s">विदेश में रहने वाले माता-पिता या रिश्तेदार से मिले गिफ्ट की रिपोर्ट कब करनी होती है (Form 3520)।</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>विदेश से मिली विरासत</b><span class="s">किसी दूसरे देश से विरासत में मिली संपत्ति की U.S. रिपोर्टिंग और टैक्स बेसिस।</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>विदेश में संपत्ति बेचना</b><span class="s">किसी दूसरे देश में घर या ज़मीन की बिक्री पर U.S. टैक्स।</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>दो देशों में टैक्स वाली आय</b><span class="s">एक ही आय पर विदेश में चुकाए गए टैक्स के लिए फॉरेन टैक्स क्रेडिट क्लेम करना।</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>U.S. आना या U.S. छोड़ना</b><span class="s">जिस साल आप शिफ्ट होते हैं, उस साल की टैक्स रेज़िडेंसी और फाइलिंग।</span></div></a></div>
+      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>विदेश में खाते</b><span class="s">विदेशी बैंक और ब्रोकरेज खातों की रिपोर्टिंग (FBAR, Form 8938)।</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>विदेश में रहने वाले परिवार से गिफ्ट</b><span class="s">विदेश में रहने वाले माता-पिता या रिश्तेदार से मिले गिफ्ट की रिपोर्ट कब करनी होती है (Form 3520)।</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>विदेश से मिली विरासत</b><span class="s">किसी दूसरे देश से विरासत में मिली संपत्ति की U.S. रिपोर्टिंग और टैक्स बेसिस।</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>विदेश में संपत्ति बेचना</b><span class="s">किसी दूसरे देश में घर या ज़मीन की बिक्री पर U.S. टैक्स।</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>दो देशों में टैक्स वाली आय</b><span class="s">एक ही आय पर विदेश में चुकाए गए टैक्स के लिए फॉरेन टैक्स क्रेडिट क्लेम करना।</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>रहने के लिए U.S. जाना या U.S. से किसी दूसरे देश में जाना</b><span class="s">जिस साल आप शिफ्ट होते हैं, उस साल की टैक्स रेज़िडेंसी और फाइलिंग।</span></div></a></div>
       <p class="fine">हम U.S. टैक्स पर सलाह देते हैं। दूसरे देश के टैक्स और कानून के लिए हम वहां के आपके सलाहकार के साथ मिलकर काम करते हैं।</p>
     </div>
   </section>
@@ -542,12 +550,12 @@
       <p class="pay-off pay-ui" id="payCancelled" role="status" hidden>भुगतान पूरा नहीं हुआ। आपसे कोई शुल्क नहीं लिया गया है।</p>
       <div class="entry">
         <div class="ei">
-          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>टैक्स रिटर्न समीक्षा</b><small>पिछले साल के रिटर्न की जांच, छूटी हुई बचत और ऑडिट जोखिम के लिए। 60 दिनों के भीतर साइन किए गए प्लान में पूरी राशि क्रेडिट की जाती है।</small></div><span class="p">$149</span></a>
+          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>टैक्स रिटर्न समीक्षा</b><small>पिछले साल के टैक्स रिटर्न की समीक्षा करके देखते हैं कि टैक्स बचाने का कोई मौका छूटा है या ऑडिट का जोखिम है। अगर आप 60 दिनों के भीतर किसी प्लान के लिए समझौते पर हस्ताक्षर करते हैं, तो समीक्षा की पूरी फीस उस प्लान की फीस से घटा दी जाएगी।</small></div><span class="p">$149</span></a>
           <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="REVIEW" hidden>ऑनलाइन भुगतान</button>
           <span class="test-note pay-ui pay-test" hidden>टेस्ट मोड — कोई असली शुल्क नहीं</span>
         </div>
         <div class="ei">
-          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b>IRS नोटिस समीक्षा</b><small>पत्र का क्या मतलब है, क्या भेजना है और कब तक। 60 दिनों के भीतर साइन की गई ऑडिट सलाह में पूरी राशि क्रेडिट की जाती है।</small></div><span class="p">$149</span></a>
+          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b>IRS नोटिस समीक्षा</b><small>जानें कि पत्र का क्या मतलब है, क्या भेजना है और कब तक। अगर आप 60 दिनों के भीतर ऑडिट सलाह सेवा के समझौते पर हस्ताक्षर करते हैं, तो नोटिस की समीक्षा की पूरी फीस उस सेवा की फीस से घटा दी जाएगी।</small></div><span class="p">$149</span></a>
           <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="NOTICE" hidden>ऑनलाइन भुगतान</button>
           <span class="test-note pay-ui pay-test" hidden>टेस्ट मोड — कोई असली शुल्क नहीं</span>
         </div>
@@ -599,7 +607,7 @@
       <div class="loyal">
         <div><b>पुराने क्लाइंट की दर</b><span>31 जनवरी तक रिन्यू करें, और अगर आपके रिटर्न, एंटिटी और संपत्तियां पिछले साल जैसी ही हैं तो आपकी फीस पिछले साल की दर पर ही रहेगी।</span></div>
         <div><b>वार्षिक रिन्यूअल</b><span>हर साल नए एंगेजमेंट लेटर के साथ रिन्यू करें। आपके प्लान का साल खत्म होने से पहले हम आपसे संपर्क करते हैं।</span></div>
-        <div><b>आपकी फाइल आगे जारी रहती है</b><span>हर साल पिछले साल की फाइल से शुरू होता है, इसलिए आपको केवल वही भेजना होता है जो बदला है।</span></div>
+        <div><b>अगले साल भी आपकी मौजूदा फाइल का उपयोग होगा</b><span>हर साल पिछले साल की फाइल से शुरू होता है, इसलिए आपको केवल वही भेजना होता है जो बदला है।</span></div>
       </div>
       <p class="fine">दिखाई गई कीमतें शुरुआती फीस हैं। अंतिम फीस राज्य रिटर्न की संख्या, बिज़नेस और किराये के शेड्यूल, K-1s, विदेशी रिपोर्टिंग फॉर्म और पिछले सालों के मुद्दों पर निर्भर करती है, और काम शुरू होने से पहले लिखित में तय की जाती है। प्रकाशित फीस में किसी भी बदलाव के बाद कम से कम 30 दिनों तक पुरानी फीस लागू रहती है। IRS ऑडिट सलाह, बिज़नेस, ट्रस्ट और गिफ्ट टैक्स रिटर्न, विदेशी खातों की रिपोर्टिंग, नॉनप्रॉफिट सेवाएं, एंटिटी रजिस्ट्रेशन और रजिस्टर्ड एजेंट सेवा की फीस कंसल्टेशन के बाद बताई जाती है।</p>
     </div>
@@ -626,7 +634,7 @@
       <div class="sec-head">
         <div class="bar"></div>
         <h2>पूछताछ</h2>
-        <p>हमें बताएं कि आपको क्या चाहिए। फॉर्म पूरा करते ही आपको तैयार करने वाले दस्तावेज़ों की सूची मिल जाती है।</p>
+        <p>हमें बताएं कि आपको किस सेवा की ज़रूरत है। फ़ॉर्म पूरा करते ही आपको उन दस्तावेज़ों की सूची मिल जाएगी जिन्हें आपको तैयार रखना है।</p>
       </div>
       <div class="inq">
         <aside class="aside rv">
@@ -661,8 +669,8 @@
       <div class="sec-head"><div class="bar"></div><h2>प्रश्न और उत्तर (Q&amp;A)</h2></div>
       <div class="faq">
         <details><summary>क्या कॉल से पहले मुझे दस्तावेज़ भेजने होंगे?</summary><p>नहीं। कॉल के समय उन्हें अपने पास रखें। हमें काम सौंपने के बाद, हम आपको बताएंगे कि दस्तावेज़ सुरक्षित तरीके से कैसे शेयर करें। कृपया टैक्स दस्तावेज़ या अपना Social Security नंबर ईमेल न करें।</p></details>
-        <details><summary>मुझे IRS का पत्र मिला है। सबसे पहले क्या करूं?</summary><p>पत्र पर जवाब की समय-सीमा देखें और उसे नज़रअंदाज़ न करें। पूछताछ शुरू करें और "IRS ऑडिट या नोटिस" चुनें। जिन पत्रों की समय-सीमा 30 दिनों के भीतर है, उन्हें पहले समीक्षा के लिए चिह्नित किया जाता है।</p></details>
-        <details><summary>क्या आप निवेश सलाह देते हैं?</summary><p>नहीं। हम निवेश के फैसलों के टैक्स परिणामों पर सलाह देते हैं। हम सिक्योरिटीज़ की सिफारिश नहीं करते या पैसे का प्रबंधन नहीं करते, और हम आपके फाइनेंशियल एडवाइज़र के साथ मिलकर काम करते हैं।</p></details>
+        <details><summary>मुझे IRS का पत्र मिला है। सबसे पहले क्या करूं?</summary><p>पत्र पर जवाब की समय-सीमा देखें और उसे नज़रअंदाज़ न करें। पूछताछ शुरू करें और &quot;IRS ऑडिट या नोटिस&quot; चुनें। जिन पत्रों की समय-सीमा 30 दिनों के भीतर है, उन्हें पहले समीक्षा के लिए चिह्नित किया जाता है।</p></details>
+        <details><summary>क्या आप निवेश सलाह देते हैं?</summary><p>नहीं। हम निवेश के फैसलों के टैक्स परिणामों पर सलाह देते हैं। हम न तो प्रतिभूतियों की सिफारिश करते हैं, न ही आपके पैसे का प्रबंधन करते हैं। हम आपके वित्तीय सलाहकार के साथ मिलकर काम करते हैं।</p></details>
         <details><summary>क्या आप जॉर्जिया के बाहर के क्लाइंट्स को सेवा देते हैं?</summary><p>हां। कंसल्टेशन फ़ोन पर होते हैं और दस्तावेज़ ऑनलाइन लिए-दिए जाते हैं।</p></details>
       </div>
     </div>
@@ -700,7 +708,7 @@
       <small>इस वेबसाइट पर दी गई जानकारी सामान्य है और यह आपकी स्थिति के लिए टैक्स, कानूनी, अकाउंटिंग या निवेश सलाह नहीं है। हमसे संपर्क करने या कंसल्टेशन के लिए भुगतान करने से क्लाइंट संबंध नहीं बनता; यह एंगेजमेंट लेटर पर हस्ताक्षर होने पर शुरू होता है। Hansol CPA कानूनी सेवाएं या निवेश सलाहकार सेवाएं प्रदान नहीं करता।</small>
     </div>
     <div>© <span id="yr">2026</span> Hansol CPA LLC</div>
-    <p class="ai-note">इस पेज का अनुवाद AI की मदद से किया गया है। अगर कुछ स्पष्ट न हो, तो English पेज मान्य होगा, और हम English या Korean में खुशी से समझाएंगे। <a href="/" hreflang="en" lang="en" data-lang="en">English</a></p>
+    <p class="ai-note">इस पेज का अनुवाद AI की मदद से किया गया है। अगर कुछ स्पष्ट न हो, तो English पेज मान्य होगा, और हम English या Korean में खुशी से समझाएंगे। <a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></p>
   </div>
 </footer>
 
@@ -757,7 +765,13 @@
   const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
   const setMenu = open => { mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
   menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
-  mmenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  // A menu link closes the menu; focus moves to the section it opened, not to a hidden link.
+  mmenu.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    setMenu(false);
+    const id = a.getAttribute("href") || "";
+    if (id.charAt(0) === "#") { const t = document.getElementById(id.slice(1)); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); setTimeout(() => t.focus({ preventScroll: true }), 0); } }
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
   const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
   wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
@@ -766,7 +780,7 @@
   const langMenu = document.getElementById("langMenu");
   langMenu.addEventListener("toggle", () => { if (langMenu.open) setMenu(false); });
   menuBtn.addEventListener("click", () => { langMenu.open = false; });
-  langMenu.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
+  document.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
   document.addEventListener("click", e => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
 

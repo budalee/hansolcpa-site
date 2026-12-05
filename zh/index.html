@@ -8,6 +8,14 @@
   // The English page at / is the default. A visitor whose saved choice is another language, or (with no saved choice)
   // whose system language is Korean, is sent to that language's page. Query and fragment (invoice links) are kept.
   if (document.documentElement.getAttribute("data-lang") !== "en" || location.pathname !== "/") return;
+  // Invoice links and the return from Stripe are handled on this page; they never trigger a redirect.
+  if (/[?&](pay|paid)=/.test(location.search) || /^#pay=/.test(location.hash)) return;
+  // "?lang=en" = the visitor chose English (works even where the browser blocks storage).
+  if (/[?&]lang=en(&|$)/.test(location.search)) {
+    try { localStorage.setItem("hansol-lang", "en"); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])lang=en(&|$)/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+    return;
+  }
   var saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
   var want = saved || (/^ko\b/i.test(navigator.language || "") ? "ko" : "en");
   if (want !== "en" && /^(es|zh|tl|vi|ar|fr|ko|pt|hi)$/.test(want)) location.replace("/" + want + "/" + location.search + location.hash);
@@ -84,7 +92,7 @@
   .langmenu summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
   .langmenu[open] summary,.langmenu summary:hover{background:var(--g2);color:#fff}
   .lm-code{display:none}
-  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
+  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;max-height:calc(100vh - 90px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
   [dir=rtl] nav ul.lm-list{right:auto;left:0}
   .lm-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15.5px;color:#26302a}
   .lm-list a:hover{background:#f1f5f1;color:var(--g2)}
@@ -359,7 +367,7 @@
         <li class="hide-m"><a href="#pricing">收费</a></li>
         <li class="hide-m"><a href="#process">服务流程</a></li>
         <li class="hide-m"><a href="/portal/">客户登录</a></li>
-        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">中文（简体）</span><span class="lm-code" aria-hidden="true">中</span></summary><ul class="lm-list"><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
+        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">中文（简体）</span><span class="lm-code" aria-hidden="true">中</span></summary><ul class="lm-list"><li><a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
         <li class="menu-li"><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></li>
         <li class="hide-m"><a class="nav-cta" href="#inquiry">咨询</a></li>
       </ul>
@@ -407,7 +415,7 @@
         <div class="row"><i>01</i><div><b>前 IRS Revenue Agent（税务稽查员）</b><span class="s">具有执行 IRS 税务稽查的经验</span></div></div>
         <div class="row"><i>02</i><div><b>持牌 CPA</b><span class="s">佐治亚州阿尔法利塔</span></div></div>
         <div class="row"><i>03</i><div><b>由同一位 CPA 全程负责</b><span class="s">与您通话的就是 CPA 本人</span></div></div>
-        <div class="row"><i>04</i><div><b>English · 한국어 + 另外 8 种语言</b><span class="s">可用英语或韩语面谈 · 网站提供 10 种语言</span></div></div>
+        <div class="row"><i>04</i><div><b>English · 한국어 + 另外 8 种语言</b><span class="s">可用英语或韩语沟通 · 网站提供 10 种语言</span></div></div>
       </aside>
     </div>
   </section>
@@ -498,7 +506,7 @@
           <a class="more" href="#inquiry" data-svc="entity">开始咨询 →</a>
         </div>
       </div>
-      <p class="fine">我们也办理个人、企业、信托及赠与税的报税。以下每个年度方案均包含报税服务。我们不起草经营协议、公司章程或其他法律文件；这类文件我们会与您的律师合作完成。</p>
+      <p class="fine">我们也提供个人、企业、信托及赠与税申报服务。以下每个年度方案均包含报税服务。我们不起草经营协议、公司章程或其他法律文件；如涉及这些文件，我们会与您的律师协调。</p>
     </div>
   </section>
 
@@ -597,7 +605,7 @@
         </div>
       </div>
       <div class="loyal">
-        <div><b>老客户费率</b><span>如您的报税表、实体和房产与去年相同，在 1 月 31 日前续约即可沿用去年的费率。</span></div>
+        <div><b>老客户费率</b><span>如果您需要提交的报税表、涉及的企业实体和房产均与去年相同，最迟于 1 月 31 日续约即可沿用去年的费率。</span></div>
         <div><b>年度续约</b><span>每年签订新的委托书续约。在您的方案年度结束前，我们会与您联系。</span></div>
         <div><b>您的档案延续使用</b><span>每年都从去年的档案开始，您只需提供有变化的部分。</span></div>
       </div>
@@ -610,7 +618,7 @@
       <div class="sec-head">
         <div class="bar"></div>
         <h2>服务流程</h2>
-        <p>文书工作已经自动化，您与 CPA 的时间可以用于真正的专业建议，通过电话进行。</p>
+        <p>文书流程已实现自动化，因此您在电话中可以专心向 CPA 咨询实际的税务问题。</p>
       </div>
       <div class="steps">
         <div class="step rv"><b>填写简短问卷</b><span>只需两分钟，暂时不需要任何文件。</span><br><em>自动</em></div>
@@ -700,7 +708,7 @@
       <small>本网站上的信息属于一般性信息，并非针对您个人情况的税务、法律、会计或投资建议。与我们联系或支付咨询费并不构成客户关系；客户关系自签署委托书时开始。Hansol CPA 不提供法律服务或投资顾问服务。</small>
     </div>
     <div>© <span id="yr">2026</span> Hansol CPA LLC</div>
-    <p class="ai-note">本页面借助 AI 翻译。如有任何不清楚之处，以英文页面为准，我们也很乐意用英语或韩语为您解释。 <a href="/" hreflang="en" lang="en" data-lang="en">English</a></p>
+    <p class="ai-note">本页面借助 AI 翻译。如有任何不清楚之处，以英文页面为准，我们也很乐意用英语或韩语为您解释。 <a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></p>
   </div>
 </footer>
 
@@ -757,7 +765,13 @@
   const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
   const setMenu = open => { mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
   menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
-  mmenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  // A menu link closes the menu; focus moves to the section it opened, not to a hidden link.
+  mmenu.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    setMenu(false);
+    const id = a.getAttribute("href") || "";
+    if (id.charAt(0) === "#") { const t = document.getElementById(id.slice(1)); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); setTimeout(() => t.focus({ preventScroll: true }), 0); } }
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
   const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
   wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
@@ -766,7 +780,7 @@
   const langMenu = document.getElementById("langMenu");
   langMenu.addEventListener("toggle", () => { if (langMenu.open) setMenu(false); });
   menuBtn.addEventListener("click", () => { langMenu.open = false; });
-  langMenu.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
+  document.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
   document.addEventListener("click", e => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
 

@@ -3,7 +3,7 @@
    python3 src/build.py . --preview  missing text falls back to English (local checks only)
 Output: index.html (English) and <code>/index.html for every other language, plus _headers and sitemap.xml.
 Prices live in src/prices.json. The questionnaire is the FirmKit widget (its text is in the FirmKit tenant settings)."""
-import base64, datetime, hashlib, json, re, sys, pathlib
+import base64, datetime, hashlib, html, json, re, sys, pathlib
 from urllib.parse import urlsplit
 
 root = pathlib.Path(sys.argv[1]); src = root / "src"
@@ -31,7 +31,7 @@ prices = json.loads((src / "prices.json").read_text())
 EN = json.loads((src / "i18n" / "en.json").read_text(encoding="utf-8"))
 url = lambda c: SITE + "/" if c == "en" else f"{SITE}/{c}/"
 path = lambda c: "/" if c == "en" else f"/{c}/"
-TAG = re.compile(r"</?[a-z]+[^>]*>")
+TAG = re.compile(r"</?[a-zA-Z][^>]*>")
 ALLOWED = {"<b>", "</b>", "<strong>", "</strong>", "<small>", "</small>", "<br>", "<em class=\"it\">", "</em>", "<span class=\"cpa\">", "<span class=\"hl\">", "<span class=\"pay-ui pay-flag\" hidden>", "</span>"}
 
 def flat(d, pre=""):
@@ -65,15 +65,20 @@ def build(code, native, short, html_lang, locale, direction):
     fill(js, "js.")
     def sub(m):
         v = get(m.group(1))
+        before = page[:m.start()]
+        in_tag = before.rfind("<") > before.rfind(">")  # inside a tag: an attribute value, or <title>-like text? see below
+        v = html.escape(html.unescape(v), quote=True)  # sources may hold "&amp;" or "&": encode exactly once
+        if not in_tag and not before.endswith("<title>"):
+            for tag in ALLOWED: v = v.replace(html.escape(tag, quote=True), tag)  # only the allowed tags come back
         return v.replace("{p}", m.group(2)) if m.group(2) is not None else v
     t = re.sub(r"\{\{([a-z0-9_.]+)(?:\|([^}]*))?\}\}", sub, page)
     cur = ' aria-current="true"'
-    lang_list = "".join(f'<li><a href="{path(c)}" hreflang="{hl}" lang="{hl}" data-lang="{c}"{cur if c == code else ""}>{n}</a></li>' for c, n, _, hl, _, _ in LANGS)
+    lang_list = "".join(f'<li><a href="{"/?lang=en" if c == "en" else path(c)}" hreflang="{hl}" lang="{hl}" data-lang="{c}"{cur if c == code else ""}>{n}</a></li>' for c, n, _, hl, _, _ in LANGS)
     hreflang = "\n".join(f'<link rel="alternate" hreflang="{hl}" href="{url(c)}">' for c, _, _, hl, _, _ in LANGS) + f'\n<link rel="alternate" hreflang="x-default" href="{url("en")}">'
-    ai_note = "" if code in HUMAN else f'<p class="ai-note">{get("ai.note")} <a href="/" hreflang="en" lang="en" data-lang="en">English</a></p>'
+    ai_note = "" if code in HUMAN else f'<p class="ai-note">{html.escape(get("ai.note"))} <a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></p>'
     reps = {"__HTML_LANG__": html_lang, "__DIR__": direction, "__LANG__": code, "__LANG_NATIVE__": native, "__LANG_SHORT__": short,
             "__LANG_LIST__": lang_list, "__CANONICAL__": url(code), "__HREFLANG__": hreflang, "__OG_LOCALE__": locale,
-            "__AI_NOTE__": ai_note, "__I18N_JSON__": json.dumps(js, ensure_ascii=False).replace("</", "<\\/")}
+            "__AI_NOTE__": ai_note, "__I18N_JSON__": json.dumps(js, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")}
     for k, v in reps.items(): t = t.replace(k, v)
     for k, v in prices.items(): t = t.replace("__P_%s__" % k, v)
     assert "__" not in t.replace("__proto__", ""), "unfilled placeholder in " + code
@@ -132,6 +137,7 @@ https://:branch.hansolcpa-site.pages.dev/*
 
 today = datetime.date.today().isoformat()
 alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{hl}" href="{url(c)}"/>' for c, _, _, hl, _, _ in LANGS)
+alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url("en")}"/>'
 entries = "".join(f"\n  <url>\n    <loc>{url(c)}</loc>\n    <lastmod>{today}</lastmod>{alts}\n  </url>" for c, *_ in LANGS)
 (root / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{entries}\n</urlset>\n', encoding="utf-8")
 print("built", ", ".join(pages))

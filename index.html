@@ -8,6 +8,14 @@
   // The English page at / is the default. A visitor whose saved choice is another language, or (with no saved choice)
   // whose system language is Korean, is sent to that language's page. Query and fragment (invoice links) are kept.
   if (document.documentElement.getAttribute("data-lang") !== "en" || location.pathname !== "/") return;
+  // Invoice links and the return from Stripe are handled on this page; they never trigger a redirect.
+  if (/[?&](pay|paid)=/.test(location.search) || /^#pay=/.test(location.hash)) return;
+  // "?lang=en" = the visitor chose English (works even where the browser blocks storage).
+  if (/[?&]lang=en(&|$)/.test(location.search)) {
+    try { localStorage.setItem("hansol-lang", "en"); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])lang=en(&|$)/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+    return;
+  }
   var saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
   var want = saved || (/^ko\b/i.test(navigator.language || "") ? "ko" : "en");
   if (want !== "en" && /^(es|zh|tl|vi|ar|fr|ko|pt|hi)$/.test(want)) location.replace("/" + want + "/" + location.search + location.hash);
@@ -84,7 +92,7 @@
   .langmenu summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
   .langmenu[open] summary,.langmenu summary:hover{background:var(--g2);color:#fff}
   .lm-code{display:none}
-  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
+  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;max-height:calc(100vh - 90px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
   [dir=rtl] nav ul.lm-list{right:auto;left:0}
   .lm-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15.5px;color:#26302a}
   .lm-list a:hover{background:#f1f5f1;color:var(--g2)}
@@ -359,7 +367,7 @@
         <li class="hide-m"><a href="#pricing">Pricing</a></li>
         <li class="hide-m"><a href="#process">How It Works</a></li>
         <li class="hide-m"><a href="/portal/">Client Login</a></li>
-        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">English</span><span class="lm-code" aria-hidden="true">EN</span></summary><ul class="lm-list"><li><a href="/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
+        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">English</span><span class="lm-code" aria-hidden="true">EN</span></summary><ul class="lm-list"><li><a href="/?lang=en" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
         <li class="menu-li"><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></li>
         <li class="hide-m"><a class="nav-cta" href="#inquiry">Inquiry</a></li>
       </ul>
@@ -528,7 +536,7 @@
         <p>The U.S. tax questions that come up most when money, property or family is outside the U.S.</p>
       </div>
       <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>Accounts abroad</b><span class="s">Reporting foreign bank and brokerage accounts (FBAR, Form 8938).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Gifts from family abroad</b><span class="s">When a gift from a parent or relative abroad must be reported (Form 3520).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Inheritance from abroad</b><span class="s">U.S. reporting and tax basis for property inherited from another country.</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>Selling property abroad</b><span class="s">U.S. tax on the sale of a home or land in another country.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Income taxed in two countries</b><span class="s">Claiming a foreign tax credit for tax paid abroad on the same income.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Moving to or from the U.S.</b><span class="s">Tax residency and filing in the year you move.</span></div></a></div>
-      <p class="fine">We advise on U.S. tax. For the other country's tax and law, we work alongside your advisor there.</p>
+      <p class="fine">We advise on U.S. tax. For the other country&#x27;s tax and law, we work alongside your advisor there.</p>
     </div>
   </section>
 
@@ -542,7 +550,7 @@
       <p class="pay-off pay-ui" id="payCancelled" role="status" hidden>Payment was not completed. You have not been charged.</p>
       <div class="entry">
         <div class="ei">
-          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>Tax Return Review</b><small>Last year's return checked for missed savings and audit exposure. Credited in full toward a plan signed within 60 days.</small></div><span class="p">$149</span></a>
+          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>Tax Return Review</b><small>Last year&#x27;s return checked for missed savings and audit exposure. Credited in full toward a plan signed within 60 days.</small></div><span class="p">$149</span></a>
           <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="REVIEW" hidden>Pay online</button>
           <span class="test-note pay-ui pay-test" hidden>Test mode — no real charge</span>
         </div>
@@ -597,9 +605,9 @@
         </div>
       </div>
       <div class="loyal">
-        <div><b>Returning-client rate</b><span>Renew by January 31 and your fee stays at last year's rate if you have the same returns, entities and properties as last year.</span></div>
+        <div><b>Returning-client rate</b><span>Renew by January 31 and your fee stays at last year&#x27;s rate if you have the same returns, entities and properties as last year.</span></div>
         <div><b>Annual renewal</b><span>Renew each year with a new engagement letter. We contact you before your plan year ends.</span></div>
-        <div><b>Your file carries over</b><span>Each year starts from last year's file, so you only send what changed.</span></div>
+        <div><b>Your file carries over</b><span>Each year starts from last year&#x27;s file, so you only send what changed.</span></div>
       </div>
       <p class="fine">Prices are starting fees. The final fee depends on the number of state returns, business and rental schedules, K-1s, foreign reporting forms and prior-year issues, and is agreed in writing before work begins. Published fees are honored for at least 30 days after any change. IRS audit advisory, business, trust and gift tax returns, foreign account reporting, nonprofit services, entity registration and registered agent service are quoted after the consultation.</p>
     </div>
@@ -661,7 +669,7 @@
       <div class="sec-head"><div class="bar"></div><h2>Questions &amp; Answers (Q&amp;A)</h2></div>
       <div class="faq">
         <details><summary>Do I need to send documents before the call?</summary><p>No. Have them at hand for the call. After you engage us, we tell you how to share documents securely. Please do not email tax documents or your Social Security number.</p></details>
-        <details><summary>I received an IRS letter. What should I do first?</summary><p>Check the response deadline on the letter and do not ignore it. Start an inquiry and choose "IRS audit or notice". Letters with a deadline within 30 days are flagged for first review.</p></details>
+        <details><summary>I received an IRS letter. What should I do first?</summary><p>Check the response deadline on the letter and do not ignore it. Start an inquiry and choose &quot;IRS audit or notice&quot;. Letters with a deadline within 30 days are flagged for first review.</p></details>
         <details><summary>Do you give investment advice?</summary><p>No. We advise on the tax results of investment decisions. We do not recommend securities or manage money, and we work alongside your financial advisor.</p></details>
         <details><summary>Do you serve clients outside Georgia?</summary><p>Yes. Consultations are by phone and documents are exchanged online.</p></details>
       </div>
@@ -710,7 +718,7 @@
     <div class="item"><b id="payItem"></b><span class="amt" id="payAmt"></span></div>
     <div class="field"><label for="p_name">Full name</label><input id="p_name" autocomplete="name" maxlength="120"></div>
     <div class="field"><label for="p_email">Email</label><input id="p_email" type="email" autocomplete="email" maxlength="200"></div>
-    <p class="secure">You will be taken to Stripe's secure payment page. Card details are entered there, not on this site.</p>
+    <p class="secure">You will be taken to Stripe&#x27;s secure payment page. Card details are entered there, not on this site.</p>
     <span class="test-note pay-ui pay-test" hidden>Test mode — no real charge</span>
     <div class="err" id="payErr" role="alert"></div>
     <div class="wnav"><button type="button" class="btn btn-ghost" id="payClose">Cancel</button><button type="submit" class="btn btn-primary" id="paySubmit">Continue to payment</button></div>
@@ -757,7 +765,13 @@
   const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
   const setMenu = open => { mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
   menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
-  mmenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  // A menu link closes the menu; focus moves to the section it opened, not to a hidden link.
+  mmenu.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    setMenu(false);
+    const id = a.getAttribute("href") || "";
+    if (id.charAt(0) === "#") { const t = document.getElementById(id.slice(1)); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); setTimeout(() => t.focus({ preventScroll: true }), 0); } }
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
   const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
   wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
@@ -766,7 +780,7 @@
   const langMenu = document.getElementById("langMenu");
   langMenu.addEventListener("toggle", () => { if (langMenu.open) setMenu(false); });
   menuBtn.addEventListener("click", () => { langMenu.open = false; });
-  langMenu.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
+  document.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
   document.addEventListener("click", e => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
 

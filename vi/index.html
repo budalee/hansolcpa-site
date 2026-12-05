@@ -8,13 +8,21 @@
   // The English page at / is the default. A visitor whose saved choice is another language, or (with no saved choice)
   // whose system language is Korean, is sent to that language's page. Query and fragment (invoice links) are kept.
   if (document.documentElement.getAttribute("data-lang") !== "en" || location.pathname !== "/") return;
+  // Invoice links and the return from Stripe are handled on this page; they never trigger a redirect.
+  if (/[?&](pay|paid)=/.test(location.search) || /^#pay=/.test(location.hash)) return;
+  // "?lang=en" = the visitor chose English (works even where the browser blocks storage).
+  if (/[?&]lang=en(&|$)/.test(location.search)) {
+    try { localStorage.setItem("hansol-lang", "en"); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])lang=en(&|$)/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+    return;
+  }
   var saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
   var want = saved || (/^ko\b/i.test(navigator.language || "") ? "ko" : "en");
   if (want !== "en" && /^(es|zh|tl|vi|ar|fr|ko|pt|hi)$/.test(want)) location.replace("/" + want + "/" + location.search + location.hash);
 })();
 </script>
 <title>Hansol CPA — Hoạch định thuế bởi CPA và cựu IRS Revenue Agent (thanh tra thuế của IRS)</title>
-<meta name="description" content="Hansol CPA LLC, Alpharetta, Georgia. Hoạch định thuế cho cá nhân có thu nhập và tài sản lớn, hoạch định thuế thừa kế và thuế quà tặng, tư vấn thuế đầu tư, tư vấn kiểm toán của IRS, dịch vụ cho tổ chức phi lợi nhuận và tổ chức miễn thuế, và đăng ký pháp nhân kinh doanh, do một CPA và cựu IRS Revenue Agent (thanh tra thuế của IRS) thực hiện.">
+<meta name="description" content="Hansol CPA LLC tại Alpharetta, Georgia. Một CPA từng làm IRS Revenue Agent (thanh tra thuế của IRS) cung cấp dịch vụ hoạch định thuế cho cá nhân có giá trị tài sản ròng cao, hoạch định thuế thừa kế và thuế quà tặng, tư vấn thuế đầu tư, tư vấn khi bị IRS kiểm tra thuế, dịch vụ cho tổ chức phi lợi nhuận và về miễn thuế, cùng dịch vụ đăng ký pháp nhân kinh doanh.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="canonical" href="https://hansolcpa.com/vi/">
 <link rel="alternate" hreflang="en" href="https://hansolcpa.com/">
@@ -84,7 +92,7 @@
   .langmenu summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
   .langmenu[open] summary,.langmenu summary:hover{background:var(--g2);color:#fff}
   .lm-code{display:none}
-  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
+  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;max-height:calc(100vh - 90px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
   [dir=rtl] nav ul.lm-list{right:auto;left:0}
   .lm-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15.5px;color:#26302a}
   .lm-list a:hover{background:#f1f5f1;color:var(--g2)}
@@ -359,9 +367,9 @@
         <li class="hide-m"><a href="#pricing">Bảng giá</a></li>
         <li class="hide-m"><a href="#process">Quy trình</a></li>
         <li class="hide-m"><a href="/portal/">Đăng nhập</a></li>
-        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">Tiếng Việt</span><span class="lm-code" aria-hidden="true">VI</span></summary><ul class="lm-list"><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
+        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">Tiếng Việt</span><span class="lm-code" aria-hidden="true">VI</span></summary><ul class="lm-list"><li><a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
         <li class="menu-li"><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></li>
-        <li class="hide-m"><a class="nav-cta" href="#inquiry">Liên hệ</a></li>
+        <li class="hide-m"><a class="nav-cta" href="#inquiry">Yêu cầu tư vấn</a></li>
       </ul>
     </nav>
   </div>
@@ -371,7 +379,7 @@
     <a href="#intl">Quốc tế</a>
     <a href="#pricing">Bảng giá</a>
     <a href="#process">Quy trình</a>
-    <a class="mm-cta" href="#inquiry">Liên hệ</a>
+    <a class="mm-cta" href="#inquiry">Yêu cầu tư vấn</a>
     <a href="/portal/">Khách hàng đăng nhập: tải tài liệu lên</a>
   </div>
 </header>
@@ -527,7 +535,7 @@
         <h2>Dành cho các gia đình có liên hệ với quốc gia khác</h2>
         <p>Những câu hỏi về thuế Hoa Kỳ thường gặp nhất khi tiền bạc, tài sản hoặc gia đình ở ngoài Hoa Kỳ.</p>
       </div>
-      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>Tài khoản ở nước ngoài</b><span class="s">Khai báo tài khoản ngân hàng và tài khoản chứng khoán ở nước ngoài (FBAR, Form 8938).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Quà tặng từ gia đình ở nước ngoài</b><span class="s">Khi nào phải khai báo quà tặng từ cha mẹ hoặc người thân ở nước ngoài (Form 3520).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Thừa kế từ nước ngoài</b><span class="s">Khai báo tại Hoa Kỳ và giá vốn tính thuế (tax basis) của tài sản thừa kế từ một quốc gia khác.</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>Bán tài sản ở nước ngoài</b><span class="s">Thuế Hoa Kỳ khi bán nhà hoặc đất ở một quốc gia khác.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Thu nhập bị đánh thuế ở hai quốc gia</b><span class="s">Yêu cầu khấu trừ thuế nước ngoài (foreign tax credit) cho khoản thuế đã nộp ở nước ngoài trên cùng một khoản thu nhập.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Chuyển đến hoặc rời khỏi Hoa Kỳ</b><span class="s">Tình trạng cư trú thuế và việc khai thuế trong năm Quý khách chuyển đi.</span></div></a></div>
+      <div class="grid"><a class="issue rv" href="#inquiry" data-svc="filing"><span class="flag">INTL</span><div><b>Tài khoản ở nước ngoài</b><span class="s">Khai báo tài khoản ngân hàng và tài khoản chứng khoán ở nước ngoài (FBAR, Form 8938).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Quà tặng từ gia đình ở nước ngoài</b><span class="s">Khi nào phải khai báo quà tặng từ cha mẹ hoặc người thân ở nước ngoài (Form 3520).</span></div></a><a class="issue rv" href="#inquiry" data-svc="estate"><span class="flag">INTL</span><div><b>Thừa kế từ nước ngoài</b><span class="s">Khai báo tại Hoa Kỳ và giá vốn tính thuế (tax basis) của tài sản thừa kế từ một quốc gia khác.</span></div></a><a class="issue rv" href="#inquiry" data-svc="investment"><span class="flag">INTL</span><div><b>Bán tài sản ở nước ngoài</b><span class="s">Thuế Hoa Kỳ khi bán nhà hoặc đất ở một quốc gia khác.</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Thu nhập bị đánh thuế ở hai quốc gia</b><span class="s">Yêu cầu tính khoản thuế đã nộp ở nước ngoài trên cùng một khoản thu nhập vào số thuế được trừ trực tiếp khỏi thuế phải nộp tại Hoa Kỳ (foreign tax credit).</span></div></a><a class="issue rv" href="#inquiry" data-svc="planning"><span class="flag">US</span><div><b>Chuyển đến hoặc rời khỏi Hoa Kỳ</b><span class="s">Tình trạng cư trú thuế và việc khai thuế trong năm Quý khách chuyển đến hoặc rời Hoa Kỳ.</span></div></a></div>
       <p class="fine">Chúng tôi tư vấn về thuế Hoa Kỳ. Đối với thuế và luật của quốc gia kia, chúng tôi phối hợp cùng cố vấn của Quý khách tại đó.</p>
     </div>
   </section>
@@ -597,11 +605,11 @@
         </div>
       </div>
       <div class="loyal">
-        <div><b>Mức phí cho khách hàng cũ</b><span>Gia hạn trước ngày 31 tháng 1 và mức phí của Quý khách sẽ giữ nguyên như năm trước nếu Quý khách có cùng các tờ khai, pháp nhân và bất động sản như năm trước.</span></div>
+        <div><b>Mức phí cho khách hàng cũ</b><span>Nếu các tờ khai, pháp nhân và bất động sản của Quý khách không thay đổi so với năm trước, Quý khách sẽ được giữ nguyên mức phí năm trước khi gia hạn chậm nhất vào ngày 31 tháng 1.</span></div>
         <div><b>Gia hạn hằng năm</b><span>Gia hạn mỗi năm bằng một thư thỏa thuận dịch vụ mới. Chúng tôi sẽ liên hệ Quý khách trước khi năm dịch vụ kết thúc.</span></div>
         <div><b>Hồ sơ của Quý khách được chuyển tiếp</b><span>Mỗi năm bắt đầu từ hồ sơ của năm trước, nên Quý khách chỉ cần gửi những gì đã thay đổi.</span></div>
       </div>
-      <p class="fine">Giá niêm yết là mức phí khởi điểm. Mức phí cuối cùng tùy thuộc vào số lượng tờ khai tiểu bang, các bảng kê kinh doanh và cho thuê, số K-1s, các mẫu khai báo nước ngoài và các vấn đề từ năm trước, và được thỏa thuận bằng văn bản trước khi công việc bắt đầu. Mức phí đã công bố được giữ nguyên ít nhất 30 ngày sau bất kỳ thay đổi nào. Tư vấn kiểm toán của IRS, tờ khai doanh nghiệp, quỹ tín thác và thuế quà tặng, khai báo tài khoản nước ngoài, dịch vụ phi lợi nhuận, đăng ký pháp nhân và dịch vụ đại diện đăng ký được báo giá sau buổi tư vấn.</p>
+      <p class="fine">Giá niêm yết là mức phí khởi điểm. Mức phí cuối cùng phụ thuộc vào số lượng tờ khai thuế tiểu bang, các phụ lục về hoạt động kinh doanh và cho thuê, số biểu K-1s, các biểu mẫu khai báo liên quan đến nước ngoài và các vấn đề từ những năm trước. Mức phí này được thỏa thuận bằng văn bản trước khi bắt đầu công việc. Mức phí đã công bố vẫn được áp dụng trong ít nhất 30 ngày sau mỗi lần thay đổi. Dịch vụ tư vấn khi bị IRS kiểm tra thuế, lập tờ khai thuế cho doanh nghiệp và quỹ tín thác, lập tờ khai thuế quà tặng, khai báo tài khoản nước ngoài, dịch vụ cho tổ chức phi lợi nhuận, đăng ký pháp nhân và dịch vụ đại diện đăng ký đều được báo giá sau buổi tư vấn.</p>
     </div>
   </section>
 
@@ -610,7 +618,7 @@
       <div class="sec-head">
         <div class="bar"></div>
         <h2>Quy trình làm việc</h2>
-        <p>Giấy tờ được tự động hóa, nên thời gian của Quý khách với CPA được dành cho việc tư vấn thực chất, qua điện thoại.</p>
+        <p>Quy trình xử lý giấy tờ được tự động hóa, để Quý khách có thể dành thời gian trao đổi qua điện thoại với CPA cho việc tư vấn thuế.</p>
       </div>
       <div class="steps">
         <div class="step rv"><b>Trả lời một bảng câu hỏi ngắn</b><span>Hai phút, chưa cần tài liệu.</span><br><em>Tự động</em></div>
@@ -661,7 +669,7 @@
       <div class="sec-head"><div class="bar"></div><h2>Hỏi &amp; Đáp (Q&amp;A)</h2></div>
       <div class="faq">
         <details><summary>Tôi có cần gửi tài liệu trước cuộc gọi không?</summary><p>Không. Quý khách chỉ cần để sẵn tài liệu khi gọi. Sau khi Quý khách ký thỏa thuận dịch vụ với chúng tôi, chúng tôi sẽ hướng dẫn cách chia sẻ tài liệu an toàn. Vui lòng không gửi tài liệu thuế hoặc số An sinh Xã hội (Social Security number) qua email.</p></details>
-        <details><summary>Tôi nhận được thư của IRS. Tôi nên làm gì trước tiên?</summary><p>Kiểm tra hạn phản hồi trên lá thư và đừng bỏ qua. Hãy gửi yêu cầu và chọn "Kiểm toán hoặc thông báo của IRS". Những lá thư có hạn chót trong vòng 30 ngày sẽ được đánh dấu để xem xét trước.</p></details>
+        <details><summary>Tôi nhận được thư của IRS. Tôi nên làm gì trước tiên?</summary><p>Kiểm tra hạn phản hồi trên lá thư và đừng bỏ qua. Hãy gửi yêu cầu và chọn &quot;Kiểm toán hoặc thông báo của IRS&quot;. Những lá thư có hạn chót trong vòng 30 ngày sẽ được đánh dấu để xem xét trước.</p></details>
         <details><summary>Văn phòng có cung cấp tư vấn đầu tư không?</summary><p>Không. Chúng tôi tư vấn về kết quả thuế của các quyết định đầu tư. Chúng tôi không khuyến nghị chứng khoán hay quản lý tiền, và chúng tôi phối hợp cùng cố vấn tài chính của Quý khách.</p></details>
         <details><summary>Văn phòng có phục vụ khách hàng ngoài Georgia không?</summary><p>Có. Buổi tư vấn diễn ra qua điện thoại và tài liệu được trao đổi trực tuyến.</p></details>
       </div>
@@ -700,7 +708,7 @@
       <small>Thông tin trên trang web này là thông tin chung và không phải là tư vấn thuế, pháp lý, kế toán hoặc đầu tư cho trường hợp của Quý khách. Việc liên hệ với chúng tôi hoặc thanh toán cho một buổi tư vấn không tạo ra quan hệ khách hàng; quan hệ này bắt đầu khi thư thỏa thuận dịch vụ được ký. Hansol CPA không cung cấp dịch vụ pháp lý hoặc dịch vụ tư vấn đầu tư.</small>
     </div>
     <div>© <span id="yr">2026</span> Hansol CPA LLC</div>
-    <p class="ai-note">Trang này được dịch với sự hỗ trợ của AI. Nếu có điều gì chưa rõ, trang tiếng Anh sẽ là bản chính thức, và chúng tôi sẵn lòng giải thích bằng tiếng Anh hoặc tiếng Hàn. <a href="/" hreflang="en" lang="en" data-lang="en">English</a></p>
+    <p class="ai-note">Trang này được dịch với sự hỗ trợ của AI. Nếu có điều gì chưa rõ, trang tiếng Anh sẽ là bản chính thức, và chúng tôi sẵn lòng giải thích bằng tiếng Anh hoặc tiếng Hàn. <a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></p>
   </div>
 </footer>
 
@@ -757,7 +765,13 @@
   const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
   const setMenu = open => { mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
   menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
-  mmenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  // A menu link closes the menu; focus moves to the section it opened, not to a hidden link.
+  mmenu.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    setMenu(false);
+    const id = a.getAttribute("href") || "";
+    if (id.charAt(0) === "#") { const t = document.getElementById(id.slice(1)); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); setTimeout(() => t.focus({ preventScroll: true }), 0); } }
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
   const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
   wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
@@ -766,7 +780,7 @@
   const langMenu = document.getElementById("langMenu");
   langMenu.addEventListener("toggle", () => { if (langMenu.open) setMenu(false); });
   menuBtn.addEventListener("click", () => { langMenu.open = false; });
-  langMenu.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
+  document.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
   document.addEventListener("click", e => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
 

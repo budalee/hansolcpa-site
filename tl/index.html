@@ -8,6 +8,14 @@
   // The English page at / is the default. A visitor whose saved choice is another language, or (with no saved choice)
   // whose system language is Korean, is sent to that language's page. Query and fragment (invoice links) are kept.
   if (document.documentElement.getAttribute("data-lang") !== "en" || location.pathname !== "/") return;
+  // Invoice links and the return from Stripe are handled on this page; they never trigger a redirect.
+  if (/[?&](pay|paid)=/.test(location.search) || /^#pay=/.test(location.hash)) return;
+  // "?lang=en" = the visitor chose English (works even where the browser blocks storage).
+  if (/[?&]lang=en(&|$)/.test(location.search)) {
+    try { localStorage.setItem("hansol-lang", "en"); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])lang=en(&|$)/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+    return;
+  }
   var saved = null; try { saved = localStorage.getItem("hansol-lang"); } catch (e) {}
   var want = saved || (/^ko\b/i.test(navigator.language || "") ? "ko" : "en");
   if (want !== "en" && /^(es|zh|tl|vi|ar|fr|ko|pt|hi)$/.test(want)) location.replace("/" + want + "/" + location.search + location.hash);
@@ -84,7 +92,7 @@
   .langmenu summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none;flex:none}
   .langmenu[open] summary,.langmenu summary:hover{background:var(--g2);color:#fff}
   .lm-code{display:none}
-  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
+  nav ul.lm-list{position:absolute;right:0;top:calc(100% + 8px);display:block;max-height:calc(100vh - 90px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:6px;min-width:200px;list-style:none;z-index:30}
   [dir=rtl] nav ul.lm-list{right:auto;left:0}
   .lm-list a{display:block;padding:11px 12px;border-radius:8px;font-size:15.5px;color:#26302a}
   .lm-list a:hover{background:#f1f5f1;color:var(--g2)}
@@ -359,7 +367,7 @@
         <li class="hide-m"><a href="#pricing">Presyo</a></li>
         <li class="hide-m"><a href="#process">Paano Ito Gumagana</a></li>
         <li class="hide-m"><a href="/portal/">Client Login</a></li>
-        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Wika"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">Tagalog</span><span class="lm-code" aria-hidden="true">TL</span></summary><ul class="lm-list"><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl" aria-current="true">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
+        <li class="lang-li"><details class="langmenu" id="langMenu"><summary aria-label="Wika"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg><span class="lm-name">Tagalog</span><span class="lm-code" aria-hidden="true">TL</span></summary><ul class="lm-list"><li><a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文（简体）</a></li><li><a href="/tl/" hreflang="tl" lang="tl" data-lang="tl" aria-current="true">Tagalog</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li></ul></details></li>
         <li class="menu-li"><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></li>
         <li class="hide-m"><a class="nav-cta" href="#inquiry">Magtanong</a></li>
       </ul>
@@ -460,7 +468,7 @@
           <ul>
             <li>Real estate, 1031 exchange, depreciation</li>
             <li>Private fund at kitang K-1</li>
-            <li>Capital gains sa malalaking hawak ng iisang stock</li>
+            <li>Capital gains sa mga pamumuhunang nakasentro sa iilang asset</li>
           </ul>
           <a class="more" href="#inquiry" data-svc="investment">Magtanong →</a>
         </div>
@@ -539,15 +547,15 @@
         <h2>Taunang plano, flat fee</h2>
         <p>Magsimula sa isang review, pagkatapos ay pumili ng taunang plano. Kasama sa bawat plano ang inyong tax return.</p>
       </div>
-      <p class="pay-off pay-ui" id="payCancelled" role="status" hidden>Hindi natapos ang pagbabayad. Wala kayong sinisingil.</p>
+      <p class="pay-off pay-ui" id="payCancelled" role="status" hidden>Hindi natapos ang pagbabayad. Hindi kayo nasingil.</p>
       <div class="entry">
         <div class="ei">
-          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>Pagsusuri ng Tax Return</b><small>Sinusuri ang return noong nakaraang taon para sa mga napalampas na matitipid at panganib ng audit. Buong ibabawas sa planong pipirmahan sa loob ng 60 araw.</small></div><span class="p">$149</span></a>
+          <a href="#inquiry" data-plan="return-review" data-svc="filing"><div><b>Pagsusuri ng Tax Return</b><small>Susuriin ang tax return ninyo noong nakaraang taon para matukoy kung may napalampas na pagkakataong makatipid sa buwis o may panganib na ma-audit. Ibabawas ang buong bayad sa pagsusuri mula sa bayad para sa planong pipirmahan ninyo sa loob ng 60 araw.</small></div><span class="p">$149</span></a>
           <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="REVIEW" hidden>Magbayad online</button>
           <span class="test-note pay-ui pay-test" hidden>Test mode — walang totoong singil</span>
         </div>
         <div class="ei">
-          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b>Pagsusuri ng IRS Notice</b><small>Ano ang ibig sabihin ng sulat, ano ang ipapadala at hanggang kailan. Buong ibabawas sa audit advisory na pipirmahan sa loob ng 60 araw.</small></div><span class="p">$149</span></a>
+          <a href="#inquiry" data-plan="notice-review" data-svc="audit"><div><b>Pagsusuri ng IRS Notice</b><small>Alamin ang ibig sabihin ng sulat, kung ano ang kailangang ipadala, at kung kailan ito dapat ipadala. Ibabawas ang buong bayad sa pagsusuri mula sa bayad para sa serbisyong pagpapayo sa audit kung pipirma kayo sa kasunduan sa loob ng 60 araw.</small></div><span class="p">$149</span></a>
           <button type="button" class="btn btn-ghost pay-btn pay-ui" data-product="NOTICE" hidden>Magbayad online</button>
           <span class="test-note pay-ui pay-test" hidden>Test mode — walang totoong singil</span>
         </div>
@@ -583,7 +591,7 @@
         </div>
         <div class="tier rv">
           <h3>Private Client</h3>
-          <p class="who">Maraming negosyo, pagpaplano ng estate at regalo, ari-arian sa iba't ibang bansa.</p>
+          <p class="who">Maraming negosyo, pagpaplano ng estate at regalo, ari-arian sa iba&#x27;t ibang bansa.</p>
           <div class="price"><small>mula </small>$6,500</div>
           <p class="per">bawat taon</p><p class="scope">Kasama ang mga indibidwal na return. Ang presyo ng return ng negosyo, trust at gift tax ay nakasaad sa engagement letter.</p>
           <ul>
@@ -591,7 +599,7 @@
             <li>Plano sa buwis sa mana at regalo, ina-update taun-taon</li>
             <li>Tawag kada quarter</li>
             <li>Pakikipag-ugnayan sa inyong abogado at financial advisor</li>
-            <li>Unang tugon, karaniwan sa loob ng isang business day</li>
+            <li>Uunahin ang pagsagot sa inyo, karaniwan sa loob ng isang araw ng trabaho</li>
           </ul>
           <a href="#inquiry" class="btn btn-ghost" data-plan="private" data-svc="estate">Piliin ang Private Client</a>
         </div>
@@ -599,9 +607,9 @@
       <div class="loyal">
         <div><b>Presyo para sa bumabalik na kliyente</b><span>Mag-renew bago o sa Enero 31 at mananatili ang inyong bayad sa presyo noong nakaraang taon kung pareho pa rin ang inyong mga return, negosyo at ari-arian.</span></div>
         <div><b>Taunang pag-renew</b><span>Mag-renew taun-taon gamit ang bagong engagement letter. Makikipag-ugnayan kami sa inyo bago matapos ang taon ng inyong plano.</span></div>
-        <div><b>Dala-dala ang inyong file</b><span>Nagsisimula ang bawat taon sa file noong nakaraang taon, kaya ang ipapadala lang ninyo ay ang nagbago.</span></div>
+        <div><b>Gagamitin pa rin ang inyong file sa susunod na taon</b><span>Nagsisimula ang bawat taon sa file noong nakaraang taon, kaya ang ipapadala lang ninyo ay ang nagbago.</span></div>
       </div>
-      <p class="fine">Ang mga presyo ay panimulang bayad. Ang huling bayad ay nakadepende sa bilang ng state return, mga schedule ng negosyo at paupahan, mga K-1s, mga form sa pag-uulat ng foreign account, at mga isyu mula sa mga nakaraang taon, at napagkakasunduan nang nakasulat bago magsimula ang trabaho. Ang mga nakalathalang presyo ay igagalang nang hindi bababa sa 30 araw pagkatapos ng anumang pagbabago. Ang IRS audit advisory, mga return ng negosyo, trust at gift tax, pag-uulat ng foreign account, serbisyo para sa nonprofit, pagrehistro ng negosyo at serbisyo bilang registered agent ay binibigyan ng presyo pagkatapos ng konsultasyon.</p>
+      <p class="fine">Panimulang bayad ang mga nakasaad na presyo. Ang pinal na bayad ay depende sa bilang ng mga state return, mga schedule para sa negosyo at paupahan, mga K-1s, mga form para sa pag-uulat ng mga bagay na may kinalaman sa ibang bansa, at mga isyu mula sa mga nakaraang taon. Pagkakasunduan ito nang nakasulat bago magsimula ang trabaho. Mananatiling may bisa ang mga inilathalang presyo nang hindi bababa sa 30 araw matapos ang anumang pagbabago. Ibibigay pagkatapos ng konsultasyon ang presyo para sa pagpapayo sa IRS audit, mga tax return ng negosyo at trust, mga gift tax return, pag-uulat ng mga account sa ibang bansa, mga serbisyo para sa nonprofit, pagpaparehistro ng negosyo, at serbisyo bilang registered agent.</p>
     </div>
   </section>
 
@@ -661,7 +669,7 @@
       <div class="sec-head"><div class="bar"></div><h2>Mga Tanong at Sagot (Q&amp;A)</h2></div>
       <div class="faq">
         <details><summary>Kailangan ko bang magpadala ng dokumento bago ang tawag?</summary><p>Hindi po. Ihanda lang ang mga ito sa oras ng tawag. Pagkatapos ninyo kaming kunin, sasabihin namin kung paano ligtas na ibahagi ang mga dokumento. Mangyaring huwag mag-email ng mga dokumento sa buwis o ng inyong Social Security number.</p></details>
-        <details><summary>Nakatanggap ako ng sulat mula sa IRS. Ano ang una kong dapat gawin?</summary><p>Tingnan ang deadline ng pagtugon sa sulat at huwag itong balewalain. Magsimula ng inquiry at piliin ang "IRS audit o notice". Ang mga sulat na may deadline sa loob ng 30 araw ay minamarkahan para unang masuri.</p></details>
+        <details><summary>Nakatanggap ako ng sulat mula sa IRS. Ano ang una kong dapat gawin?</summary><p>Tingnan ang deadline ng pagtugon sa sulat at huwag itong balewalain. Magsimula ng inquiry at piliin ang &quot;IRS audit o notice&quot;. Ang mga sulat na may deadline sa loob ng 30 araw ay minamarkahan para unang masuri.</p></details>
         <details><summary>Nagbibigay ba kayo ng payo sa pamumuhunan?</summary><p>Hindi po. Nagpapayo kami tungkol sa epekto sa buwis ng mga desisyon sa pamumuhunan. Hindi kami nagrerekomenda ng securities o namamahala ng pera, at nakikipagtulungan kami sa inyong financial advisor.</p></details>
         <details><summary>Naglilingkod ba kayo sa mga kliyente sa labas ng Georgia?</summary><p>Opo. Sa telepono ang mga konsultasyon at online ang palitan ng mga dokumento.</p></details>
       </div>
@@ -700,7 +708,7 @@
       <small>Ang impormasyon sa website na ito ay pangkalahatan at hindi payo sa buwis, legal, accounting o pamumuhunan para sa inyong sitwasyon. Ang pakikipag-ugnayan sa amin o pagbabayad para sa konsultasyon ay hindi lumilikha ng ugnayang kliyente; nagsisimula ito kapag napirmahan ang engagement letter. Ang Hansol CPA ay hindi nagbibigay ng legal na serbisyo o serbisyo sa pagpapayo sa pamumuhunan.</small>
     </div>
     <div>© <span id="yr">2026</span> Hansol CPA LLC</div>
-    <p class="ai-note">Isinalin ang pahinang ito sa tulong ng AI. Kung may hindi malinaw, ang English na pahina ang masusunod, at ikalulugod naming magpaliwanag sa English o Korean. <a href="/" hreflang="en" lang="en" data-lang="en">English</a></p>
+    <p class="ai-note">Isinalin ang pahinang ito sa tulong ng AI. Kung may hindi malinaw, ang English na pahina ang masusunod, at ikalulugod naming magpaliwanag sa English o Korean. <a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a></p>
   </div>
 </footer>
 
@@ -757,7 +765,13 @@
   const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
   const setMenu = open => { mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); };
   menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
-  mmenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  // A menu link closes the menu; focus moves to the section it opened, not to a hidden link.
+  mmenu.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    setMenu(false);
+    const id = a.getAttribute("href") || "";
+    if (id.charAt(0) === "#") { const t = document.getElementById(id.slice(1)); if (t) { if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1"); setTimeout(() => t.focus({ preventScroll: true }), 0); } }
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
   const st = { name: "", email: "" }; // pay dialog prefill, filled from the inquiry form below
   wiz.addEventListener("firmkit:intake", e => { if (e.detail && e.detail.name) st.name = e.detail.name; if (e.detail && e.detail.email) st.email = e.detail.email; });
@@ -766,7 +780,7 @@
   const langMenu = document.getElementById("langMenu");
   langMenu.addEventListener("toggle", () => { if (langMenu.open) setMenu(false); });
   menuBtn.addEventListener("click", () => { langMenu.open = false; });
-  langMenu.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
+  document.querySelectorAll("a[data-lang]").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("hansol-lang", a.dataset.lang); } catch (e) {} }));
   document.addEventListener("click", e => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
 
