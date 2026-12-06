@@ -609,7 +609,9 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     const amount = s.amount_total;
     const currency = String(s.currency ?? "").toLowerCase();
     if (amount !== p.amount_cents || currency !== p.currency) {
-      await db.updatePayment(p.id, ["created", "processing"], { status: "mismatch", stripe_payment_intent: intent });
+      // "expired" too: Stripe can complete a page after the row was closed, and a paid amount that
+      // does not match is a fact that needs a person either way (the flag was missing there — audit follow-up).
+      await db.updatePayment(p.id, ["created", "processing", "expired"], { status: "mismatch", stripe_payment_intent: intent });
       const now = await db.getPayment(p.id);
       console.error("pay: amount mismatch", p.id);
       if (now?.status === "mismatch") {

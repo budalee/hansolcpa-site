@@ -686,6 +686,36 @@ Deno.test("webhook: amount mismatch marks mismatch, alerts owner, invoice stays 
   await webhook(h2, "checkout.session.completed", session(p2, { currency: "eur" }));
   assertEquals(h2.db.payments.get(p2.id)!.status, "mismatch");
 });
+Deno.test("webhook: amount mismatch on an expired attempt is flagged and alerted; the invoice stays open", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h, 125000);
+  assertEquals((await invoiceCheckout(h, inv.token)).status, 200);
+  const p = [...h.db.payments.values()][0];
+  await webhook(h, "checkout.session.expired", session(p, { payment_status: "unpaid" }));
+  assertEquals(h.db.payments.get(p.id)!.status, "expired");
+  // Stripe completes the page anyway, with an amount that does not match: the row must not stay "expired".
+  await webhook(h, "checkout.session.completed", session(p, { amount_total: 100 }));
+  assertEquals(h.db.payments.get(p.id)!.status, "mismatch");
+  assertEquals(h.db.invoices.get(inv.id)!.status, "open");
+  assertEquals(h.emails.length, 1);
+  assertEquals(h.emails[0].to, [OWNER]);
+  assert(h.emails[0].subject.includes("mismatch"));
+  // A second event for the same session changes nothing and does not email twice (idempotency key, as Resend dedups).
+  await webhook(h, "checkout.session.completed", session(p, { amount_total: 100 }));
+  assertEquals(h.db.payments.get(p.id)!.status, "mismatch");
+  assertEquals(h.emails.length, 1);
+});
+Deno.test("webhook: an expired attempt with the matching amount is still paid", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h);
+  await invoiceCheckout(h, inv.token);
+  const p = [...h.db.payments.values()][0];
+  await webhook(h, "checkout.session.expired", session(p, { payment_status: "unpaid" }));
+  assertEquals(h.db.payments.get(p.id)!.status, "expired");
+  await webhook(h, "checkout.session.completed", session(p));
+  assertEquals(h.db.payments.get(p.id)!.status, "paid");
+  assertEquals(h.db.invoices.get(inv.id)!.status, "paid");
+});
 Deno.test("webhook: invoice paid flow marks invoice paid and blocks a second checkout", async () => {
   const h = setup();
   const inv = await makeInvoice(h);
