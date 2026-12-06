@@ -611,21 +611,32 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     if (amount !== p.amount_cents || currency !== p.currency) {
       // "expired" too: Stripe can complete a page after the row was closed, and a paid amount that
       // does not match is a fact that needs a person either way (the flag was missing there — audit follow-up).
-      await db.updatePayment(p.id, ["created", "processing", "expired"], { status: "mismatch", stripe_payment_intent: intent });
+      // The conditional update is the notification gate: only the write that flips the row sends the
+      // alert, and no transition returns a row to a from-state, so exactly one alert is sent per
+      // payment and the row itself is the durable per-payment notification state. The Resend
+      // idempotency key is only a second line of defence. That removes both retry hazards: a replay -
+      // same or new event id, also after the key's 24h expiry - finds the row already mismatched and
+      // sends nothing, so no key is ever reused with a changed payload (Resend answers 409 to that)
+      // and nothing is delivered twice. Known residual: a crash between the flag write and the send
+      // loses the alert email; the flag is what the audit item is about, and the row stays visible in
+      // the dashboard either way.
+      const moved = await db.updatePayment(p.id, ["created", "processing", "expired"], { status: "mismatch", stripe_payment_intent: intent });
       console.error("pay: amount mismatch", p.id);
-      // Alert unconditionally, without re-reading the row: a full refund that raced in may already have
-      // moved it to "refunded", and a crash before this point must not silence the alert on Stripe's
-      // retry either. Duplicate alerts are collapsed by the Resend idempotency key (the mechanism
-      // notifyPaid already relies on).
+      if (!moved) return;
       const inv = p.invoice_id ? await db.getInvoice(p.invoice_id) : null;
+      // Claim only what the rows show: an explicit invoice status ("paid" here means the invoice is
+      // paid, not that THIS session settled it - a later attempt may have), never the payment row's
+      // own state (a refund racing in can move it on before the owner reads the mail), and no claim
+      // at all when the invoice is missing or in a state outside the schema's three.
       const invNote = !p.invoice_id ? ""
-        : inv?.status === "paid" ? " and the invoice was paid by a later attempt"
-        : inv?.status === "void" ? " and the invoice was voided"
-        : " and the invoice was left open";
+        : inv?.status === "paid" ? " The invoice is paid."
+        : inv?.status === "void" ? " The invoice is void."
+        : inv?.status === "open" ? " The invoice is open."
+        : "";
       await alertOwner("Payment amount mismatch — check Stripe", [
-        `Checkout session ${s.id} was paid, but the amount does not match what was stored.`,
+        `Checkout session ${s.id} reported a payment that does not match what was stored.`,
         `Expected ${p.amount_cents} ${p.currency}; Stripe reported ${amount} ${currency}.`,
-        `Client: ${p.name} (${p.email}). The payment is marked "mismatch"${invNote}.`,
+        `Client: ${p.name} (${p.email}).${invNote}`,
         "Review the payment in the Stripe dashboard and refund or reconcile it by hand.",
       ], `hansol-mismatch-${p.id}`, isLive(p.livemode));
       return;
