@@ -700,10 +700,17 @@ Deno.test("webhook: amount mismatch on an expired attempt is flagged and alerted
   assertEquals(h.emails.length, 1);
   assertEquals(h.emails[0].to, [OWNER]);
   assert(h.emails[0].subject.includes("mismatch"));
-  // A second event for the same session changes nothing and does not email twice (idempotency key, as Resend dedups).
-  await webhook(h, "checkout.session.completed", session(p, { amount_total: 100 }));
+  // The alert states the open invoice as such while the invoice is still open.
+  const mail = h.emails.find((m) => m.key === `hansol-mismatch-${p.id}`)!;
+  assert(mail.html.includes("left open"));
+  // A second event for the same session changes nothing and does not email twice. The Resend
+  // idempotency key collapses the retry's alert: the second send is attempted and deduplicated,
+  // not skipped by an early return (the mismatch branch no longer re-reads the row).
+  const r2 = await webhook(h, "checkout.session.completed", session(p, { amount_total: 100 }));
+  assertEquals(r2.status, 200);
   assertEquals(h.db.payments.get(p.id)!.status, "mismatch");
   assertEquals(h.emails.length, 1);
+  assertEquals(h.emailCalls.filter((c) => c.headers["idempotency-key"] === `hansol-mismatch-${p.id}`).length, 2);
 });
 Deno.test("webhook: an expired attempt with the matching amount is still paid", async () => {
   const h = setup();
@@ -715,6 +722,46 @@ Deno.test("webhook: an expired attempt with the matching amount is still paid", 
   await webhook(h, "checkout.session.completed", session(p));
   assertEquals(h.db.payments.get(p.id)!.status, "paid");
   assertEquals(h.db.invoices.get(inv.id)!.status, "paid");
+});
+Deno.test("webhook: a mismatch arriving after a later attempt paid the invoice does not claim the invoice is open", async () => {
+  const h = setup();
+  const inv = await makeInvoice(h, 125000);
+  assertEquals((await invoiceCheckout(h, inv.token)).status, 200);
+  const p = [...h.db.payments.values()][0];
+  await webhook(h, "checkout.session.expired", session(p, { payment_status: "unpaid" }));
+  // The client checks out again and the new attempt pays before the old mismatched completion arrives.
+  assertEquals((await invoiceCheckout(h, inv.token)).status, 200);
+  const p2 = [...h.db.payments.values()].at(-1)!;
+  await webhook(h, "checkout.session.completed", session(p2));
+  assertEquals([h.db.payments.get(p2.id)!.status, h.db.invoices.get(inv.id)!.status], ["paid", "paid"]);
+  await webhook(h, "checkout.session.completed", session(p, { amount_total: 100 }));
+  assertEquals(h.db.payments.get(p.id)!.status, "mismatch");
+  assertEquals(h.db.invoices.get(inv.id)!.status, "paid");
+  assertEquals(h.emails.length, 3); // the two paid receipts plus the one mismatch alert
+  const mail = h.emails.find((m) => m.key === `hansol-mismatch-${p.id}`)!;
+  assert(mail.subject.includes("mismatch"));
+  assert(mail.html.includes("paid by a later attempt"));
+  assert(!mail.html.includes("left open"));
+});
+Deno.test("webhook: the mismatch alert survives a refund that moved the row on; a retry re-alerts instead of going silent", async () => {
+  const h = setup();
+  const p = await checkoutProduct(h);
+  await webhook(h, "checkout.session.completed", session(p, { amount_total: 100 }));
+  assertEquals(h.db.payments.get(p.id)!.status, "mismatch");
+  assertEquals(h.emails.length, 1);
+  // A full refund arrives and moves the row on; a concurrent one can land before the alert is sent
+  // (the mismatch branch used to re-read the row and skip the alert in that window).
+  await webhook(h, "charge.refunded", { id: "ch_1", payment_intent: session(p).payment_intent, refunded: true });
+  assertEquals(h.db.payments.get(p.id)!.status, "refunded");
+  assertEquals(h.emails.length, 1);
+  // Stripe retries the completed event (new event id, same session). The row no longer moves, but the
+  // alert must not go silent just because a refund touched the row first: the send is re-attempted and
+  // collapsed by the idempotency key, so the owner still receives exactly one mismatch email.
+  const r = await webhook(h, "checkout.session.completed", session(p, { amount_total: 100 }));
+  assertEquals(r.status, 200);
+  assertEquals(h.db.payments.get(p.id)!.status, "refunded");
+  assertEquals(h.emails.length, 1);
+  assertEquals(h.emailCalls.filter((c) => c.headers["idempotency-key"] === `hansol-mismatch-${p.id}`).length, 2);
 });
 Deno.test("webhook: invoice paid flow marks invoice paid and blocks a second checkout", async () => {
   const h = setup();

@@ -612,16 +612,22 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       // "expired" too: Stripe can complete a page after the row was closed, and a paid amount that
       // does not match is a fact that needs a person either way (the flag was missing there — audit follow-up).
       await db.updatePayment(p.id, ["created", "processing", "expired"], { status: "mismatch", stripe_payment_intent: intent });
-      const now = await db.getPayment(p.id);
       console.error("pay: amount mismatch", p.id);
-      if (now?.status === "mismatch") {
-        await alertOwner("Payment amount mismatch — check Stripe", [
-          `Checkout session ${s.id} was paid, but the amount does not match what was stored.`,
-          `Expected ${p.amount_cents} ${p.currency}; Stripe reported ${amount} ${currency}.`,
-          `Client: ${p.name} (${p.email}). The payment is marked "mismatch"${p.invoice_id ? " and the invoice was left open" : ""}.`,
-          "Review the payment in the Stripe dashboard and refund or reconcile it by hand.",
-        ], `hansol-mismatch-${p.id}`, isLive(p.livemode));
-      }
+      // Alert unconditionally, without re-reading the row: a full refund that raced in may already have
+      // moved it to "refunded", and a crash before this point must not silence the alert on Stripe's
+      // retry either. Duplicate alerts are collapsed by the Resend idempotency key (the mechanism
+      // notifyPaid already relies on).
+      const inv = p.invoice_id ? await db.getInvoice(p.invoice_id) : null;
+      const invNote = !p.invoice_id ? ""
+        : inv?.status === "paid" ? " and the invoice was paid by a later attempt"
+        : inv?.status === "void" ? " and the invoice was voided"
+        : " and the invoice was left open";
+      await alertOwner("Payment amount mismatch — check Stripe", [
+        `Checkout session ${s.id} was paid, but the amount does not match what was stored.`,
+        `Expected ${p.amount_cents} ${p.currency}; Stripe reported ${amount} ${currency}.`,
+        `Client: ${p.name} (${p.email}). The payment is marked "mismatch"${invNote}.`,
+        "Review the payment in the Stripe dashboard and refund or reconcile it by hand.",
+      ], `hansol-mismatch-${p.id}`, isLive(p.livemode));
       return;
     }
     if (p.status !== "paid") {
