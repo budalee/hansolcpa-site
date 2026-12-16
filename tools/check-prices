@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+case $0 in */*) cd "${0%/*}/..";; *) exit 2;; esac
+if [ "${HANSOL_RUST:-1}" = 1 ] && [ ! -e tools/STOP-RUST ] && [ -x tools/bin/hansol ]; then
+  if [ -f tools/bin/hansol.sha256 ] && digest=$(/usr/bin/openssl dgst -sha256 tools/price-native/{Cargo.toml,Cargo.lock,src/bin/hansol.rs} tools/check_prices.py tools/bin/hansol) && [ "$digest" = "$(<tools/bin/hansol.sha256)" ]; then
+    rc=0; tools/bin/hansol || rc=$?
+    case $rc in 0|1) exit "$rc";; 75) echo 'Rust input unsupported (75); using Python validator' >&2;; *) echo "Native validation aborted: $rc" >&2; exit "$rc";; esac
+  else echo 'Native build changed or unverified; using Python validator' >&2; fi
+fi
+exec python3 -I tools/check_prices.py

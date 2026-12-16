@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "${0%/*}/.."
+mkdir -p tools/bin
+D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
+cargo build --manifest-path tools/price-native/Cargo.toml --target-dir "$D" --locked --offline --release --bin hansol
+install -m 755 "$D/release/hansol" "tools/bin/.hansol.$$"
+mv "tools/bin/.hansol.$$" tools/bin/hansol
+/usr/bin/openssl dgst -sha256 tools/price-native/Cargo.toml tools/price-native/Cargo.lock tools/price-native/src/bin/hansol.rs tools/check_prices.py tools/bin/hansol > "tools/bin/.hash.$$"
+mv "tools/bin/.hash.$$" tools/bin/hansol.sha256

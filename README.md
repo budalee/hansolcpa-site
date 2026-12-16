@@ -22,13 +22,13 @@ How it works:
 8. Test and live are kept apart: every payment and invoice row stores `livemode`; invoices from the other mode are "not found", and events from the other mode are ignored. With a test key, emails meant for clients go to `OWNER_EMAIL` only, marked `[TEST]`. The mode comes only from the key's prefix: `sk_live_`/`rk_live_` is live, `sk_test_`/`rk_test_` is test, and anything else (unset, quoted, a `pk_` publishable key, a typo) means payments are OFF: `/config` reports `enabled: false`, checkout is refused, and creating an invoice returns `payments_not_configured` without storing or emailing anything.
 9. Records are in `pay_payments`, `pay_invoices`, `pay_events` and `pay_request_log` (the pay function's own rate-limit log, so it never counts against the inquiry form). Only the service role can read them.
    Rate limits (per address per hour: 10 checkouts, 30 invoice lookups, 10 invoice checkouts, 10 wrong admin tokens) are counted and recorded in one database step (`pay_rate_hit`), so simultaneous requests cannot slip past them, and a refused request writes nothing. There are also ceilings across all addresses per hour (200 checkouts, 600 invoice lookups, 200 invoice checkouts); reaching one refuses further requests of that kind for the rest of the hour and emails you once. The address comes from one header set by the gateway, `CF-Connecting-IP` (change with the optional secret `PAY_IP_HEADER` only if Supabase's gateway changes); `X-Forwarded-For` and `X-Real-IP` are ignored. After each deploy, check that a caller cannot change it with `tools/check_rate_limit.sh`: a lookup with a made-up `CF-Connecting-IP` must be refused by the gateway (403, it never reaches the function), and 31 lookups with a different made-up `X-Forwarded-For` / `X-Real-IP` each time must end with HTTP 429 (checked on the live function 2026-12-04).
-10. `prices.ts` must match `src/prices.json`: run `python3 tools/check_prices.py` before each deploy.
+10. `prices.ts` must match `src/prices.json`: run `tools/check-prices` before each deploy. Run `tools/build-price-validator` once to build the native checker. Set `HANSOL_RUST=0` to use Python. A validation error is never retried as a pass.
 
 Supabase secrets to set (names only): `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ADMIN_TOKEN` (at least 32 characters, e.g. `openssl rand -hex 32`; a shorter or missing token disables the admin routes). Already used by intake: `RESEND_API_KEY`, `MAIL_FROM`, `OWNER_EMAIL`. Optional: `SITE_URL` (default `https://hansolcpa.com`). `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided by Supabase.
 
 Before each deploy, then apply the migration and deploy (the webhook and the public page send no Supabase JWT, so JWT checking is off for this function, like intake):
 
-    python3 tools/check_prices.py        # must print ok for every item
+    tools/check-prices        # must print ok for every item
     deno test supabase/functions/pay/pay_test.ts
     # Order matters (2026-12-04 pay hardening). Each step leaves payments working:
     #  1. deploy the site (index.html and _headers together): the page opens old (?pay=) and new (#pay=) invoice links
@@ -78,5 +78,5 @@ Before going live:
 2. Turn on Stripe "Successful payments" customer emails (Settings → Customer emails), so clients get a receipt.
 3. Confirm in the Stripe Dashboard that bank debits (US bank account / ACH) are off unless you want them; the site promises card payment only.
 4. Void or delete the test invoices; test rows stay in the tables but are hidden from live mode.
-5. Set the live `STRIPE_SECRET_KEY` (`sk_live_...` or `rk_live_...`) and the live webhook endpoint's `STRIPE_WEBHOOK_SECRET` (with the endpoint's API version equal to `STRIPE_VERSION`), and run `python3 tools/check_prices.py`.
+5. Set the live `STRIPE_SECRET_KEY` (`sk_live_...` or `rk_live_...`) and the live webhook endpoint's `STRIPE_WEBHOOK_SECRET` (with the endpoint's API version equal to `STRIPE_VERSION`), and run `tools/check-prices`.
 6. Then merge the PR.
