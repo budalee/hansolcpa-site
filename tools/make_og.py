@@ -45,9 +45,9 @@ if mark.exists():
     x += 120
 d.text((x, 82), "HANSOL CPA", font=font(56), fill=CREAM)
 d.text((x + 2, 150), "HANSOL CPA LLC  ·  ALPHARETTA, GEORGIA", font=font(22, False), fill=SAGE)
-d.text((80, 240), "Tax planning by a CPA and", font=font(46), fill=CREAM)
-d.text((80, 300), "former IRS Revenue Agent", font=font(46), fill=GOLD)
-d.text((80, 380), "English and Korean consultation", font=font(28, False), fill=SAGE)
+d.text((80, 240), "Private Client Tax Advisory", font=font(46), fill=CREAM)
+d.text((80, 300), "Commercial Real Estate", font=font(46), fill=GOLD)
+d.text((80, 380), "U.S. tax in English and Korean", font=font(28, False), fill=SAGE)
 
 out = root / "og.png"
 img.save(out, optimize=True)
