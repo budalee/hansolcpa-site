@@ -3,7 +3,7 @@
    python3 src/build.py . --preview  missing text falls back to English (local checks only)
 Output: index.html (English) and <code>/index.html for every other language, plus _headers and sitemap.xml.
 Prices live in src/prices.json. The questionnaire is the FirmKit widget (its text is in the FirmKit tenant settings)."""
-import base64, datetime, hashlib, html, json, re, sys, pathlib
+import base64, hashlib, html, json, re, sys, pathlib
 from urllib.parse import urlsplit
 
 root = pathlib.Path(sys.argv[1]); src = root / "src"
@@ -135,9 +135,8 @@ https://:branch.hansolcpa-site.pages.dev/*
   X-Robots-Tag: noindex
 """ % csp, encoding="utf-8")
 
-today = datetime.date.today().isoformat()
 alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{hl}" href="{url(c)}"/>' for c, _, _, hl, _, _ in LANGS)
 alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url("en")}"/>'
-entries = "".join(f"\n  <url>\n    <loc>{url(c)}</loc>\n    <lastmod>{today}</lastmod>{alts}\n  </url>" for c, *_ in LANGS)
+entries = "".join(f"\n  <url>\n    <loc>{url(c)}</loc>{alts}\n  </url>" for c, *_ in LANGS)
 (root / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{entries}\n</urlset>\n', encoding="utf-8")
 print("built", ", ".join(pages))
